@@ -22,7 +22,7 @@ SYLLABLE_SAMPLER = WORKSHOP_ROOT / "tools" / "syllable_overlap_pull.py"
 WORD_SAMPLER = WORKSHOP_ROOT / "tools" / "word_rhyme_pull.py"
 ALLOWED_KEYS = {
     "schema_version", "operation", "per_hopper", "volume_mix",
-    "seed", "rhyme_rate", "no_rhyme",
+    "seed", "rhyme_rate", "no_rhyme", "json_mode",
 }
 
 
@@ -62,7 +62,7 @@ def main() -> None:
     volume_mix = request.get("volume_mix", 0.5)
     seed = request.get("seed")
     rhyme_rate = request.get("rhyme_rate", 0.65)
-    no_rhyme = request.get("no_rhyme", False)
+    no_rhyme = request.get("no_rhyme", False)\n    json_mode = request.get("json_mode", "structured")
 
     if isinstance(per_hopper, bool) or not isinstance(per_hopper, int) or not 1 <= per_hopper <= 500:
         fail("per_hopper must be an integer from 1 to 500")
@@ -84,7 +84,7 @@ def main() -> None:
     if operation == "document_pair_word_rhyme":
         if seed is None:
             fail("document_pair_word_rhyme requires an explicit integer seed")
-        cmd = [sys.executable, str(WORD_SAMPLER), "--corpus", str(corpus), "--out", str(out), "--seed", str(seed)]
+        cmd = [sys.executable, str(WORD_SAMPLER), "--corpus", str(corpus), "--out", str(out), "--seed", str(seed), "--json-mode", json_mode]
     elif operation == "document_pair_syllable_rhyme":
         if seed is None:
             fail("document_pair_syllable_rhyme requires an explicit integer seed")
