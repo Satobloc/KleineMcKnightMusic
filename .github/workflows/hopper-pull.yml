@@ -4,10 +4,6 @@ on:
   push:
     paths:
       - "SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/requests/hopper_pull_request.json"
-      - "SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/run_hopper_pull_request.py"
-      - "SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/rhyme_association_pull.py"
-      - "corpus/**"
-      - ".github/workflows/hopper-pull.yml"
 
 permissions:
   contents: read
