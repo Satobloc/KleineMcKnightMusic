@@ -9,6 +9,7 @@ EXCLUDED={"NO-PULL_REF_HOPPER"}
 SKIP={".ds_store","thumbs.db","desktop.ini","gitignore.txt"}
 MAX_BYTES=25*1024*1024
 TOKEN_RE=re.compile(r"\S+")
+UNIT_RE=re.compile(r"[^_\s]+")
 WORD_RE=re.compile(r"[A-Za-z]+(?:['’-][A-Za-z]+)*")
 VOWELS={"AA","AE","AH","AO","AW","AY","EH","ER","EY","IH","IY","OW","OY","UH","UW"}
 
@@ -43,10 +44,10 @@ def format_line(line):
     line=re.sub(r'["“”]',"",line)
     # Strip quote delimiters while preserving apostrophes inside words.
     line=re.sub(r"(?<![A-Za-z])['‘’]|['‘’](?![A-Za-z])","",line)
-    line=re.sub(r"\\s+([,;:!?\\.])",r"\\1",line)
-    line=re.sub(r"([\\[({])\\s+",r"\\1",line)
-    line=re.sub(r"\\s+([\\])}])",r"\\1",line)
-    return re.sub(r"\\s+"," ",line).strip()
+    line=re.sub(r'\s+([,;:!?\.])',r'\1',line)
+    line=re.sub(r'([\[({])\s+',r'\1',line)
+    line=re.sub(r'\s+(\]|\)|})',r'\1',line)
+    return re.sub(r'\s+'," ",line).strip()
 
 def collect(text,cmu):
     # Underscores split lexical units for matching and context-window counting.
