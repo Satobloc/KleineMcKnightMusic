@@ -27,6 +27,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install syllable-analysis dependencies
+        run: python -m pip install cmudict pyphen
+
       - name: Execute bounded hopper-pull request
         run: |
           python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/run_hopper_pull_request.py \
