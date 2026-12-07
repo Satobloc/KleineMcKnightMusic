@@ -19,6 +19,7 @@ WORKSHOP_ROOT = Path(__file__).resolve().parents[1]
 REPO_ROOT = WORKSHOP_ROOT.parents[1]
 SAMPLER = WORKSHOP_ROOT / "tools" / "rhyme_association_pull.py"
 SYLLABLE_SAMPLER = WORKSHOP_ROOT / "tools" / "syllable_overlap_pull.py"
+WORD_SAMPLER = WORKSHOP_ROOT / "tools" / "word_rhyme_pull.py"
 ALLOWED_KEYS = {
     "schema_version", "operation", "per_hopper", "volume_mix",
     "seed", "rhyme_rate", "no_rhyme",
@@ -53,7 +54,7 @@ def main() -> None:
         fail(f"unsupported request keys: {', '.join(unknown)}")
     if request.get("schema_version") != 1:
         fail("schema_version must be 1")
-    if request.get("operation") not in {"sentence_pull", "document_pair_syllable_rhyme"}:
+    if request.get("operation") not in {"sentence_pull", "document_pair_syllable_rhyme", "document_pair_word_rhyme"}:
         fail("unsupported operation")
 
     operation = request.get("operation")
@@ -80,7 +81,11 @@ def main() -> None:
 
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
-    if operation == "document_pair_syllable_rhyme":
+    if operation == "document_pair_word_rhyme":
+        if seed is None:
+            fail("document_pair_word_rhyme requires an explicit integer seed")
+        cmd = [sys.executable, str(WORD_SAMPLER), "--corpus", str(corpus), "--out", str(out), "--seed", str(seed)]
+    elif operation == "document_pair_syllable_rhyme":
         if seed is None:
             fail("document_pair_syllable_rhyme requires an explicit integer seed")
         cmd = [sys.executable, str(SYLLABLE_SAMPLER), "--corpus", str(corpus), "--out", str(out), "--seed", str(seed)]
