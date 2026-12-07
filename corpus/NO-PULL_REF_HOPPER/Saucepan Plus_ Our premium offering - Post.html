@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="
+      default-src 'self';
+      script-src 'self' 'wasm-unsafe-eval' https://w.soundcloud.com
+        https://plausible.saucepan.ai
+        https://a.grubs.ai
+        https://o4509099082907648.ingest.us.sentry.io
+        https://static.cloudflareinsights.com;
+      worker-src 'self' blob:;
+      style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+      img-src 'self' data: blob: https://saucepan.ai https://saucepan.ai;
+      media-src 'self' blob:
+        %VITE_BACKEND_URL%
+        https://api.saucepan.ai
+        https://audio.saucepan.ai;
+      font-src 'self' https://fonts.gstatic.com;
+      connect-src 'self' data: blob: chrome-extension:
+        %VITE_BACKEND_URL%
+        https://saucepan.ai
+        https://saucepan.ai
+        ws://localhost:5173
+        https://plausible.saucepan.ai
+        https://a.grubs.ai
+        https://api.saucepan.ai
+        https://audio.saucepan.ai
+        https://saucepan.ai
+        https://fonts.googleapis.com
+        https://fonts.gstatic.com
+        https://o4509099082907648.ingest.us.sentry.io
+        https://static.cloudflareinsights.com;
+      frame-src 'self' https://w.soundcloud.com https://plausible.saucepan.ai https://a.grubs.ai http://localhost:6700 https://skimmer.grubs.ai;
+      object-src 'none';
+      base-uri 'none';
+      form-action 'self';
+    "
+    />
+    <meta charset="UTF-8" />
+    <meta name="saucepan-build-time" content="261205114647" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <!-- Theme colors controlled by app theme, not system theme -->
+    <meta name="theme-color" content="hsl(15, 39%, 98%)" />
+    <meta name="background-color" content="hsl(15, 39%, 98%)" />
+    <!-- Paint the saved theme background before the app bundle loads, so the
+         page is never blank white while the bundle downloads. -->
+    <script src="/boot-theme.js"></script>
+
+    <link rel="icon" type="image/png" href="/favicon-32x32.png" />
+    <!-- Resize fixed chat layouts with the Android keyboard instead of relying
+         on focus-time visual viewport panning. -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content"
+    />
+    <title>Saucepan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    
+    
+    
+    
+    
+    <meta
+      name="keywords"
+      content="AI companions, chatbots, artificial intelligence, custom AI, chat, conversation, spicy, nsfw, unfiltered, free, unlimited, uncensored"
+    />
+    <script type="module" crossorigin src="/assets/index-6aCcVQgT.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-core-Bcc_sgW0.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-routing-BEKuXiS1.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-query-DIafA7Vw.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-notifications-JLKoXbEk.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-validation-Kv342qJA.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-utils-DOKV64gA.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-carousel-DbgeX1sH.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-ui-base-DKk4H5NB.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-state-CjYK_dBj.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-jszip-CJvuu9u3.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-crypto-BDGuTC0u.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-forms-YHFVZjs8.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-tokenizer-2CwXVLpN.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-responsive-BsbjzPzM.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-analytics-DU219ACX.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-animation-kAO6PZAn.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-images-HQtrJdl9.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-dnd-CiLoeHIa.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-emoji-DiIM3KRl.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-textarea-code-editor-2v5cv_MO.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-charts-7ub7DOMD.js">
+    <link rel="stylesheet" crossorigin href="/assets/vendor-utils-Cg6lcjUC.css">
+    <link rel="stylesheet" crossorigin href="/assets/vendor-textarea-code-editor-D93C6ejO.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CfrXhT27.css">
+  <meta property="og:title" content="Saucepan&#32;Plus:&#32;Our&#32;premium&#32;offering | Saucepan" /><meta property="og:description" content="Unlimited, free AI companions on Saucepan. Completely unfiltered, slightly unhinged." /><meta property="og:image" content="https://saucepan.ai/cdn/a7cedb0a-d193-4b2a-8491-19dfd6110100/card" /><meta property="og:type" content="website" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="Saucepan&#32;Plus:&#32;Our&#32;premium&#32;offering | Saucepan" /><meta name="twitter:description" content="Unlimited, free AI companions on Saucepan. Completely unfiltered, slightly unhinged." /><meta name="twitter:image" content="https://saucepan.ai/cdn/a7cedb0a-d193-4b2a-8491-19dfd6110100/card" /><meta name="description" content="Unlimited, free AI companions on Saucepan. Completely unfiltered, slightly unhinged." />
+</head>
+  <body>
+    <div id="root"></div>
+    <script src="/translation-fix.js"></script>
+    <!-- Privacy-friendly analytics by Plausible (self-hosted at plausible.saucepan.ai) -->
+    <script defer src="/plausible-init.js"></script>
+    <script
+      async
+      src="https://plausible.saucepan.ai/js/pa-x6fnxMjTMKsZCs13-NhhZ.js"
+    ></script>
+  </body>
+</html>

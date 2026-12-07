@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <!-- v28298 -->
+
+
+  <title>Lorebooks &ndash; C.AI Help Center</title>
+
+  
+
+  <meta name="description" content="A Lorebook is a reusable collection of world entries — side characters, locations, rules — that activate when their keywords come up in..." /><meta property="og:image" content="https://support.character.ai/hc/theming_assets/01KQFDG4AQMF75WMYQG861KYW8" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="C.AI Help Center" />
+<meta property="og:title" content="Lorebooks" />
+<meta property="og:description" content="A Lorebook is a reusable collection of world entries — side characters, locations, rules — that activate when their keywords come up in chat. Link one Lorebook to multiple Characters to keep a shar..." />
+<meta property="og:url" content="https://support.character.ai/hc/en-us/articles/52739596326811-Lorebooks" />
+<link rel="canonical" href="https://support.character.ai/hc/en-us/articles/52739596326811-Lorebooks">
+<link rel="alternate" hreflang="en-us" href="https://support.character.ai/hc/en-us/articles/52739596326811-Lorebooks">
+<link rel="alternate" hreflang="x-default" href="https://support.character.ai/hc/en-us/articles/52739596326811-Lorebooks">
+
+  <link rel="stylesheet" href="//static.zdassets.com/hc/assets/application-3904866c8eaf942dcbb80414afe7895a.css" media="all" id="stylesheet" />
+  <link rel="stylesheet" type="text/css" href="/hc/theming_assets/16324424/12595774472731/style.css?digest=54095382335515">
+
+  <link rel="icon" type="image/x-icon" href="/hc/theming_assets/01KREM2TKH94V87WWSSW608S67">
+
+    
+
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+<meta name="theme-color" content="#195EFF" />
+<meta name="color-scheme" content="light" />
+
+<link rel="icon" href="/hc/theming_assets/01KREM2TKH94V87WWSSW608S67" />
+
+<!-- Preload the brand fonts so type doesn't flash during page load -->
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/hc/theming_assets/01KQFDG22V639G62T849JQYMYS" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/hc/theming_assets/01KQFDG20DFYVS3SRSKXMR891X" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/hc/theming_assets/01KQFDG1Z2K504S7ZEZV7W3FZ4" />
+
+<!-- Open Graph / Twitter preview cards — article pages populate with
+     the real article title and excerpt; everything else falls back to
+     the help center name. -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="character.ai help center" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@character_ai" />
+
+<!-- Make the translated search clear button label available for use in JS -->
+<!-- See buildClearSearchButton() in script.js -->
+<script type="text/javascript">window.searchClearButtonLabelLocalized = "Clear search";</script>
+<script type="text/javascript">
+  // Load ES module polyfill only for browsers that don't support ES modules
+  if (!(HTMLScriptElement.supports && HTMLScriptElement.supports('importmap'))) {
+    document.write('<script async src="/hc/theming_assets/01KQFDG379G6DJ41TXGEDSV7CW"><\/script>');
+  }
+</script>
+<script type="importmap">
+{
+  "imports": {
+    "new-request-form": "/hc/theming_assets/01KQFDG3BHRQ9B8ERG7DC1VGB6",
+    "flash-notifications": "/hc/theming_assets/01KQFDG3APND5EC1Z5PRB430G4",
+    "service-catalog": "/hc/theming_assets/01KQFDG3ARMA11Y589CZRVFK6G",
+    "approval-requests": "/hc/theming_assets/01KQFDG3BMCD73DDF3DP6V634D",
+    "approval-requests-translations": "/hc/theming_assets/01KQFDG3AN7NQ0BWH3J09PJQMP",
+    "new-request-form-translations": "/hc/theming_assets/01KQFDG3AXV7WS29VN04TKKFT5",
+    "service-catalog-translations": "/hc/theming_assets/01KQFDG3AVB6XE9JRGQW8YT1V2",
+    "shared": "/hc/theming_assets/01KQFDG3E0P69ACXQ42138GPNB",
+    "ticket-fields": "/hc/theming_assets/01KQFDG3AK1K4RZTZJK0TN33NS",
+    "wysiwyg": "/hc/theming_assets/01KQFDG3FMBYA1YM0HKDYJSMQP"
+  }
+}
+</script>
+<script type="module">
+  import { renderFlashNotifications } from "flash-notifications";
+
+  const settings = {"brand_color":"#000000","brand_text_color":"#FFFFFF","text_color":"#000000","link_color":"#000000","hover_link_color":"#D90082","visited_link_color":"#000000","background_color":"#FFFFFF","heading_font":"-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif","text_font":"-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif","logo":"/hc/theming_assets/01KQFDG4AQMF75WMYQG861KYW8","show_brand_name":true,"favicon":"/hc/theming_assets/01KREM2TKH94V87WWSSW608S67","homepage_background_image":"/hc/theming_assets/01KQFDG52HCMDYE56SXHBZW0C7","community_background_image":"/hc/theming_assets/01KQFDG5EYFXZJR2FKCQM4254A","community_image":"/hc/theming_assets/01KQFDG5TH2SMPH7YJ9V86BEEV","service_catalog_hero_image":"/hc/theming_assets/01KQFDG6627E0H9WCDK5KN0EXP","instant_search":true,"scoped_kb_search":true,"scoped_community_search":true,"show_recent_activity":true,"show_articles_in_section":true,"show_article_summary":true,"show_article_author":true,"show_article_comments":true,"show_follow_article":true,"show_recently_viewed_articles":true,"show_related_articles":true,"show_article_sharing":true,"show_follow_section":true,"show_follow_post":true,"show_post_sharing":true,"show_follow_topic":true,"show_suggested_articles":true};
+  const baseLocale = "en-us";
+
+  renderFlashNotifications(settings, baseLocale);
+</script>
+
+  
+</head>
+<body class="">
+  
+  
+  
+
+  <a class="skip-navigation" href="#main-content">Skip to main content</a>
+
+<header class="header">
+ <div class="header-inner">
+  <div class="logo">
+    <a title="Home" href="/hc/en-us">
+      <span class="visibility-hidden">C.AI Help Center Help Center home page</span>
+      <svg class="logo-mark" width="839" height="129" viewBox="0 0 839 129" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M664.031 91.1367C657.522 91.1367 652.881 95.9106 652.881 102.714C652.881 109.518 657.515 113.865 664.031 113.865C670.548 113.865 675.028 109.238 675.028 102.714C675.028 96.1905 670.541 91.1367 664.031 91.1367Z" fill="currentColor"/>
+        <path d="M777.015 7.90283C771.079 7.90283 767.026 11.9627 767.026 17.8915C767.026 23.8203 771.086 27.8801 777.015 27.8801C782.944 27.8801 787.004 23.8203 787.004 17.8915C787.004 11.9627 782.944 7.90283 777.015 7.90283Z" fill="currentColor"/>
+        <path d="M784.974 39.1777H768.909V113.004H784.974V39.1777Z" fill="currentColor"/>
+        <path d="M724.531 38.3096C706.142 38.3096 694.565 47.4233 693.263 63.2077H708.9C709.768 55.683 715.41 51.3431 724.097 51.3431C732.783 51.3431 737.851 55.403 737.851 62.7807C737.851 66.5396 736.696 67.5545 731.628 68.4225C719.61 70.3054 710.496 71.4604 704.707 73.3503C695.293 76.3882 690.239 83.052 690.239 92.6067C690.239 105.78 699.352 113.886 714.409 113.886C724.398 113.886 732.937 109.539 738.005 101.72H738.586V113.011H753.93V66.8336C753.93 48.4452 743.36 38.3166 724.545 38.3166H724.523L724.531 38.3096ZM737.851 80.8611C737.851 92.2987 729.164 100.985 717.44 100.985C710.349 100.985 706.443 97.7935 706.443 92.0117C706.443 87.2378 708.76 84.333 713.534 82.751C718.308 81.1551 732.209 80.4341 737.851 78.6911V80.8611Z" fill="currentColor"/>
+        <path d="M163.899 38.3095C154.289 38.3095 146.54 42.5094 141.528 49.8871H140.954V8.77759H125.037V112.997H140.954V71.5934C140.954 58.1328 146.12 51.9101 157.452 51.9101C168.785 51.9101 173.811 57.9929 173.811 71.5934V112.997H189.728V71.5934C189.728 49.7331 180.552 38.2955 163.913 38.2955H163.906L163.899 38.3095Z" fill="currentColor"/>
+        <path d="M235.304 38.3096C217.083 38.3096 205.611 47.4233 204.323 63.2077H219.82C220.681 55.676 226.267 51.3431 234.877 51.3431C243.486 51.3431 248.505 55.403 248.505 62.7807C248.505 66.5396 247.364 67.5545 242.338 68.4225C230.432 70.3054 221.395 71.4604 215.662 73.3503C206.339 76.3882 201.32 83.052 201.32 92.6067C201.32 105.78 210.35 113.886 225.273 113.886C235.164 113.886 243.633 109.539 248.652 101.72H249.233V113.011H264.43V66.8336C264.43 48.4452 253.958 38.3166 235.318 38.3166H235.297L235.304 38.3096ZM248.498 80.8611C248.498 92.2987 239.888 100.985 228.276 100.985C221.248 100.985 217.377 97.7935 217.377 92.0117C217.377 87.2378 219.673 84.333 224.405 82.751C229.137 81.1551 242.905 80.4341 248.498 78.6911V80.8611Z" fill="currentColor"/>
+        <path d="M294.627 52.0642H294.046V39.1777H278.842V113.004H294.76V76.9554C294.76 59.876 303.229 53.9402 316.424 53.9402H321.45V38.3027C306.96 38.3027 298.218 44.5255 294.627 52.0573V52.0642Z" fill="currentColor"/>
+        <path d="M359.248 38.3096C341.028 38.3096 329.556 47.4233 328.268 63.2077H343.765C344.626 55.676 350.219 51.3431 358.821 51.3431C367.424 51.3431 372.45 55.403 372.45 62.7807C372.45 66.5396 371.302 67.5545 366.283 68.4225C354.377 70.3054 345.34 71.4604 339.607 73.3503C330.276 76.3882 325.265 83.052 325.265 92.6067C325.265 105.78 334.294 113.886 349.211 113.886C359.108 113.886 367.571 109.539 372.597 101.72H373.178V113.011H388.374V66.8336C388.374 48.4452 377.903 38.3166 359.262 38.3166H359.241L359.248 38.3096ZM372.443 80.8611C372.443 92.2987 363.833 100.985 352.221 100.985C345.193 100.985 341.322 97.7935 341.322 92.0117C341.322 87.2378 343.618 84.333 348.35 82.751C353.082 81.1551 366.85 80.4341 372.443 78.6911V80.8611Z" fill="currentColor"/>
+        <path d="M435.378 100.845C422.463 100.845 414.721 91.7318 414.721 76.2343C414.721 60.7369 422.33 51.3362 435.378 51.3362C445.275 51.3362 451.155 55.683 452.737 65.2377H468.235C466.8 49.1733 453.892 38.3167 435.392 38.3167C413.447 38.3167 398.531 53.6601 398.531 76.2483C398.531 98.8365 413.021 113.879 435.392 113.879C454.613 113.879 467.087 103.022 468.949 86.9579H453.458C451.309 96.9466 445.709 100.859 435.378 100.859V100.845Z" fill="currentColor"/>
+        <path d="M504.535 17.4644H489.332V34.1168C489.332 37.3087 487.47 39.1846 484.306 39.1846H474.695V51.9171H488.611V92.0117C488.611 105.612 495.926 113.004 509.414 113.004H523.61V100.271H511.703C507.118 100.271 504.535 97.6675 504.535 93.0337V51.9171H523.617V39.1846H504.535V17.4644Z" fill="currentColor"/>
+        <path d="M566.686 38.3097C544.161 38.3097 529.685 53.0792 529.685 76.2414C529.685 99.4036 544.175 113.872 566.686 113.872C586.047 113.872 598.101 103.883 600.103 89.8419H584.605C583.023 96.3517 577.438 100.839 566.679 100.839C554.345 100.839 547.178 93.6008 546.023 81.4422H600.383V76.0874C600.383 52.7852 587.468 38.3027 566.679 38.3027L566.686 38.3097ZM546.177 69.7246C547.612 57.706 554.639 51.3363 566.686 51.3363C577.158 51.3363 584.045 58.287 584.759 69.7246H546.177Z" fill="currentColor"/>
+        <path d="M654.575 38.3097C640.086 38.3097 631.343 44.5325 627.752 52.0642H627.178V39.1777H611.975V113.004H627.892V76.9554C627.892 59.876 636.355 53.9402 649.556 53.9402H654.582V38.3027L654.575 38.3097Z" fill="currentColor"/>
+        <path d="M79.4263 100.845C66.5117 100.845 58.777 91.7318 58.777 76.2343C58.777 60.7369 66.3858 51.3362 79.4263 51.3362C89.3239 51.3362 95.2037 55.683 96.7857 65.2377H112.283C110.848 49.1733 97.9406 38.3167 79.4403 38.3167C57.4961 38.3167 42.5796 53.6601 42.5796 76.2483C42.5796 98.8365 57.0691 113.879 79.4403 113.879C98.6616 113.879 111.135 103.022 113.004 86.9579H97.5067C95.3577 96.9466 89.7579 100.859 79.4333 100.859V100.845H79.4263Z" fill="currentColor"/>
+        <path d="M817.151 0C829.674 15.5115 838.452 40.3116 838.557 64.4607C838.445 88.6239 829.667 113.41 817.151 128.921L802.627 128.858C815.486 112.017 821.813 88.6379 821.925 64.4607C821.813 40.2766 815.486 16.9044 802.627 0.0629978L817.151 0Z" fill="currentColor"/>
+        <path d="M35.9227 0.125986C23.0642 16.9674 16.7364 40.3466 16.6244 64.5237C16.7364 88.7079 23.0642 112.08 35.9227 128.921L21.3982 128.984C8.88969 113.466 0.111996 88.6869 0 64.5237C0.104996 40.3746 8.88269 15.5744 21.4052 0.0629883L35.9297 0.125986H35.9227Z" fill="currentColor"/>
+      </svg>
+    </a>
+  </div>
+
+  <div class="header-actions">
+    <button type="button" class="menu-button-mobile" aria-controls="user-nav-mobile" aria-expanded="false" aria-label="">
+      <svg class="hamburger-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
+      </svg>
+      <svg class="x-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
+      </svg>
+    </button>
+
+    <nav id="user-nav-mobile" class="header-nav" aria-expanded="false" aria-label="Site">
+      <a class="submit-ticket-btn" href="/hc/en-us/requests/new">Submit a ticket</a>
+
+      
+        <a class="user-menu-signin" rel="nofollow" data-auth-action="signin" title="Opens a dialog" role="button" href="/hc/en-us/signin?return_to=https%3A%2F%2Fsupport.character.ai%2Fhc%2Fen-us%2Farticles%2F52739596326811-Lorebooks">Sign in</a>
+      
+    </nav>
+  </div>
+ </div>
+</header>
+
+
+  <main role="main">
+    <section id="main-content" class="sub-content sub-content-article">
+  <div class="sub-content-inner">
+    <div class="article-layout" id="article-container">
+      <article class="article ">
+        <header class="article-header">
+          <nav class="article-breadcrumbs sub-breadcrumbs" aria-label="breadcrumb" data-article-title="Lorebooks">
+            <nav aria-label="Breadcrumb">
+  <ol class="breadcrumbs">
+    
+      <li>
+        
+          <a href="/hc/en-us">C.AI Help Center</a>
+        
+      </li>
+    
+      <li>
+        
+          <a href="/hc/en-us/categories/15097346523803-Guides">Guides</a>
+        
+      </li>
+    
+      <li>
+        
+          <a href="/hc/en-us/sections/51616139408027-Creator-Tools">Creator Tools</a>
+        
+      </li>
+    
+  </ol>
+</nav>
+
+          </nav>
+
+          <h1 title="Lorebooks" class="article-title">
+            Lorebooks
+            
+          </h1>
+
+          <div class="article-author">
+            <div class="article-author-info">
+              <div class="article-avatar" aria-hidden="true">
+                <img src="/hc/theming_assets/01KQFDG22HW5170BQ231BE5579" alt="" class="user-avatar"/>
+              </div>
+              <span class="article-author-link">character.ai</span>
+              <span class="article-meta-sep" aria-hidden="true"></span>
+              <span class="meta-data">
+                
+                  Updated <time datetime="2026-09-17T09:03:59Z" title="2026-09-17T09:03:59Z" data-datetime="relative">September 17, 2026 09:03</time>
+                
+              </span>
+            </div>
+            
+              <div class="article-subscribe"><div data-helper="subscribe" data-json="{&quot;item&quot;:&quot;article&quot;,&quot;url&quot;:&quot;/hc/en-us/articles/52739596326811-Lorebooks/subscription.json&quot;,&quot;follow_label&quot;:&quot;Follow&quot;,&quot;unfollow_label&quot;:&quot;Unfollow&quot;,&quot;following_label&quot;:&quot;Following&quot;,&quot;can_subscribe&quot;:true,&quot;is_subscribed&quot;:false}"></div></div>
+            
+          </div>
+        </header>
+
+        <hr class="article-divider" aria-hidden="true" />
+
+        <div class="article-body"><blockquote><p class="wysiwyg-indent0.8333333333333334">A Lorebook is a reusable collection of world entries — side characters, locations, rules — that activate when their keywords come up in chat. Link one Lorebook to multiple Characters to keep a shared world consistent. Lorebooks are in beta and available to (c.ai+) subscribers.</p></blockquote><h2 id="h_01KX03ZCEC981C3NZWNWBR70HY"><strong>What is a Lorebook?</strong></h2><p>A Lorebook is a collection of information your Character can reference in chat, such as places, side characters, items, and events.</p><p>Each piece of information is stored as an entry with keywords. When you or your Character mentions one of those keywords, the relevant entry becomes available, and your Character can reference it naturally in its response.</p><p><span style="color: #666666;"><em>Lorebooks are currently in beta: features, access, and availability may change as we improve them. Early access to creating and editing Lorebooks requires a (c.ai+) subscription.</em></span></p><figure class="wysiwyg-media"><div data-oembed-url="https://www.youtube.com/watch?v=NTQ1bM44vmk"><iframe src="//www.youtube-nocookie.com/embed/NTQ1bM44vmk" frameborder="0" allowfullscreen="" allow="encrypted-media" style="width: 100%; aspect-ratio: 16 / 9;"></iframe></div></figure><h2 id="h_01KX03Z62BA0GBZWWWNZY04CSJ"><strong>Why use a Lorebook?</strong></h2><p>Your Character can only hold so much context at once. Details written into the Character Definition take up space in every response, whether they're relevant or not.</p><p>A Lorebook keeps those details on standby: an entry stays out of the way until one of its keywords comes up in chat, then helps shape the Character's next response. You get a deeper world without loading every detail into every reply.</p><h2 id="h_01KX03Z62CDWVEZBMGQZNMVXBT"><strong>Lorebook or Character Definition?</strong></h2><p>Lorebooks and Character Definitions work best together.</p><div><figure class="wysiwyg-table" style="width: 100%;"><table class="wysiwyg-table-resized">
+<colgroup>
+<col style="width: 43%;">
+<col style="width: 57%;">
+</colgroup>
+<tbody>
+<tr>
+<td><strong>Put it in the Character Definition if…</strong></td>
+<td><strong>Put it in a Lorebook entry if…</strong></td>
+</tr>
+<tr>
+<td>The Character must always remember it</td>
+<td>It's only needed when its keywords come up</td>
+</tr>
+<tr>
+<td>It's core identity: motivation, voice, or behavior</td>
+<td>It's a world detail: side character, location, faction, event, or rule</td>
+</tr>
+<tr>
+<td>It's specific to this one Character</td>
+<td>It can be shared across multiple Characters</td>
+</tr>
+</tbody>
+</table></figure></div><p>The rule of thumb: <strong>always relevant goes in the Definition, sometimes relevant goes in the Lorebook.</strong></p><h2 id="h_01KX03Z62FY30EQH1C9H4PKBW8"><strong>Creating a Lorebook&nbsp;</strong></h2><figure class="wysiwyg-image"><img style="aspect-ratio: 1920/1080;" src="/hc/article_attachments/53316244029723" width="1920" height="1080"></figure><ol>
+<li data-list-item-id="eeea26e2d38004a55e84b61e9aff7d4e9">Select <strong>Create → Lorebook</strong>,&nbsp; or directly from the lorebook section in Character's creation or edit screen.</li>
+<li data-list-item-id="ee66391d30dbc8d1d827918d3886dd7e9">Choose <strong>+ New empty lorebook</strong> to start blank, or pick a template for a pre-built structure.</li>
+<li data-list-item-id="ee4b2ff9c89acab8f072246df93272888">Add entries with content and keywords.</li>
+<li data-list-item-id="e93275c9602c86081998280db04675a36">Attach it to one or more Characters. Link the same Lorebook to multiple Characters so they all reference the same people, places, rules, and events.</li>
+<li data-list-item-id="e6a7faf8a2058c5e10a052fb7a0faf0bc">Hit publish and start chatting.</li>
+</ol><p>On Web, standalone creation starts from <strong>+ Create</strong> in the left sidebar; on App, from the <strong>+</strong> button in the bottom navigation.&nbsp;</p><p>Your Lorebook autosaves as you work. Find drafts under the <strong>Lorebook</strong> tab on <strong>your profile</strong>.</p><h2 id="h_01KX03Z62HEPY8FMTPMNZTXA5F"><strong>Lorebook settings</strong></h2><p>Select <strong>Lorebook Settings</strong> in the left-hand panel to edit your Lorebook's main details:</p><ul>
+<li data-list-item-id="ed2f451fd6fe5bcd2f1291d2994e92922">
+<strong>Cover image</strong> — generate one from a text prompt or upload your own.</li>
+<li data-list-item-id="e39b064ac940d8a8397415cf2fb8c5581">
+<strong>Lorebook title</strong> — give your Lorebook a clear name.</li>
+<li data-list-item-id="e61cde4a95cc3022889c69f4544f389ee">
+<strong>Description</strong> — what you want other people to know about your Lorebook. Think of it as an author's note.</li>
+<li data-list-item-id="e2bef7de792800a91858fc1b383223bda">
+<strong>Visibility</strong> —<strong> </strong>controls who can find and use your Lorebook.<ul>
+<li data-list-item-id="e120f88299a4fac10ea12e2706e715ffc">
+<strong>Public</strong> - searchable and visible to everyone. Other creators can link it to their Characters if you turn on <strong>Let others link their Characters</strong> in your Lorebook settings.</li>
+<li data-list-item-id="e2c9036c414a3e48143521a332e91a09e">
+<strong>Private</strong> - only you can view it and use it with your private Characters. Private Lorebooks don't appear on your public profile or in search.<strong> Private Lorebooks are only available for (c.ai+) subscribers.</strong>
+</li>
+</ul>
+</li>
+<li data-list-item-id="eeba7f25dada3ba20866405aef732de39">
+<strong>Entry Details</strong> (public Lorebooks only) — controls what other users can see of your entries in chat and on your profile. It doesn't affect how the Lorebook works in chat.<ul>
+<li data-list-item-id="e73c86559dcc8cff49dc2dba613940661">
+<strong>Full Details</strong> - others can see each entry's title, keywords, and content.</li>
+<li data-list-item-id="e27db05b7a02a781a8d6b90e4b05c4ee4">
+<strong>Hint Only</strong> - others can see only titles and keywords. The content stays hidden.</li>
+</ul>
+</li>
+<li data-list-item-id="eaef24af15b3774aeb344fec7a47b5e23">
+<strong>Let others link their Characters </strong>— when on, other creators can link this Lorebook to their own Characters. You'll always be credited as the Lorebook author, and only you can edit the entries. Only available for Public Lorebooks.</li>
+</ul><h2 id="h_01KX03Z62MBD5JPEXH4XM2YCX5"><strong>Lorebook Entries</strong></h2><p><strong>Every entry has three parts:</strong></p><ul>
+<li data-list-item-id="e1dc057360902224f50926cf610ba2371">
+<strong>Title</strong> — a label for the entry, like "The Corner Café" or "Rules of magic." Titles are just for you and anyone browsing your Lorebook — the Character never sees them.</li>
+<li data-list-item-id="eb29aefe54204789224d988d234be5e48">
+<strong>Content</strong> — what the Character learns when the entry activates. Characters already know plenty about the real world, so focus on what's unique to yours: private backstory, world rules, relationships, secrets, invented lore.</li>
+<li data-list-item-id="edbbff91f62299ba69b7d76fdabfd3995">
+<strong>Keywords</strong> — the words that activate the entry. When you or the Character mentions one, the Character reads the content and can reference it in the response. Choosing them well matters, so they get their own section below.</li>
+</ul><p><strong>Using {{user}} and {{char}} in entries:</strong></p><p dir="ltr" data-sourcepos="64:1-64:73;4015-4087">Lorebook entries support the same placeholders as <a href="/hc/en-us/articles/50609183646875">Character Definitions</a>:</p><ul dir="ltr" data-sourcepos="66:1-67:169;4089-4426">
+<li data-sourcepos="66:1-66:169;4089-4257" data-list-item-id="e3c922f52d2d9c81b6c4c66b9271c9cf1">
+<strong>{{char}}</strong> is replaced with the linked Character currently chatting. If a Lorebook is linked to multiple Characters, {{char}} means each of them in their own chats.</li>
+<li data-sourcepos="67:1-67:169;4258-4426" data-list-item-id="e7a4b984aa84e21d15b2cfa27aca88ef2">
+<strong>{{user}}</strong> is replaced with the information of the Persona currently chatting. It makes an entry personal to whoever is in the conversation.</li>
+</ul><p dir="ltr" data-sourcepos="69:1-69:197;4428-4624">For example, an entry could say: <em>"The regulars of the Velvet Tavern have already heard rumors about {{user}} arriving in the city."</em> In chat, the Character treats that as true of the actual person they're talking to.</p><h3 id="h_01KX03Z62NN69TF8JGMCMJDAQ1"><strong>Adding an entry</strong></h3><p>Select <strong>+ Add a new entry</strong> and write anything in the content field. If you'd like a starting point, entry templates live under the <strong>+ Add a new entry</strong> button:</p><div><figure class="wysiwyg-table" style="width: 100%;"><table class="wysiwyg-table-resized">
+<colgroup>
+<col style="width: 42%;">
+<col style="width: 58%;">
+</colgroup>
+<thead><tr>
+<th scope="col"><strong>Entry template</strong></th>
+<th scope="col"><strong>Good for</strong></th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Side character</td>
+<td>Supporting characters that shape the story and world</td>
+</tr>
+<tr>
+<td>Location</td>
+<td>Places, environments, landmarks, and important settings</td>
+</tr>
+<tr>
+<td>Item</td>
+<td>Important objects, relics, or weapons, and their effects</td>
+</tr>
+<tr>
+<td>Event</td>
+<td>Major events that shaped the world's history</td>
+</tr>
+<tr>
+<td>Faction/group</td>
+<td>Groups, alliances, governments, or organizations</td>
+</tr>
+<tr>
+<td>System / rules</td>
+<td>Mechanics governing the world: magic, technology, power levels</td>
+</tr>
+<tr>
+<td>Culture &amp; Religion</td>
+<td>Cultural norms, belief systems, gods, rituals, and spiritual practices</td>
+</tr>
+<tr>
+<td>Species</td>
+<td>Races, creatures, or intelligent lifeforms</td>
+</tr>
+</tbody>
+</table></figure></div><h3 id="h_01KX03Z62T532FZ3H6FRA7K5TX"><strong>Delete an Entry</strong></h3><p>To delete an entry, select the three dots on the entry, choose <strong>Delete</strong>, then confirm.</p><h3 id="h_01KX03Z62XT6EX0RXBN5RG9PH5"><strong>Choosing keywords</strong></h3><p>Keywords decide whether an entry activates. You can add up to 8 per entry.</p><ul>
+<li data-list-item-id="ebdabcc9c1bed7ea03040ebf681802d77">✅ <strong>Specific to the entry's subject:</strong> names, nicknames, titles, places, important phrases, and questions users actually type — "what do you look like," "how old are you."</li>
+<li data-list-item-id="eaf2819fd7c5763923d51ad8398c54444">❌ <strong>Too common to mean anything:</strong> words like "the," "you," or "is" appear in every other sentence and will fire the entry constantly.</li>
+</ul><p>A keyword that fires constantly spends space on details that aren't relevant. A keyword nobody types never fires at all.</p><h2 id="h_01KX03Z62Y3V79FSFPAV0D9Y6M"><strong>Publishing &amp; Sharing</strong></h2><p><strong>Draft vs. Published</strong></p><p>A new Lorebook starts as a <strong>Draft</strong>. While it's a Draft, you cannot use the Lorebook in chat - you can only work on the details of the Lorebook like the description, image, entries, and visibility settings.</p><p>When you're ready to start testing or release it to the world, select <strong>Publish</strong>. Your Lorebook goes through a brief, near-instant review, then it's live: any public Character linked to it will use the published version in chat for everyone.</p><p>Editing a published Lorebook highlights your changed entries in yellow until you decide what to do with them:</p><ul>
+<li data-list-item-id="edd5113575ded8a402d9e3ce078ff62a7">
+<strong>Discard changes</strong> — drop your edits and keep the previously published version live.</li>
+<li data-list-item-id="e60d739a07ec6d74351d7732f5f4215af">
+<strong>Update</strong> — publish your edits. Everyone who chats with your Character gets the latest content.</li>
+</ul><h3 id="h_01M2Q5N3B4P8BX28YXM8JAB1YH"><strong>Ownership and linking</strong></h3><p>Only you can edit your Lorebook.&nbsp;</p><p>If you turn on <strong>Let others link their Characters</strong>, other creators can link your published, public Lorebook to their own Characters.&nbsp;</p><p>You're always credited as the author, and they can't change your entries. You can turn linking off anytime; Characters already linked will lose access to it.</p><h3 id="h_01KX03Z630X1QXK0ZMPXTV6EXQ"><strong>Linking your Lorebook to your Character</strong></h3><ol>
+<li data-list-item-id="e8be487ff9f6ef51b5c56c06a59d95777">In the Lorebook workspace, find <strong>Linked Characters</strong> in the left-hand panel.</li>
+<li data-list-item-id="ed7652fe4568a9f4d73636f64e6d196c0">Select <strong>Add Character</strong> to open the Character selection panel.</li>
+<li data-list-item-id="ee6169bac1556aca1c965358ed1fc007f">Browse the Characters you own, find the one you want to connect, then link it.</li>
+</ol><p>Once linked, the Character can use the Lorebook whenever relevant keywords appear in chat. Link the same Lorebook to one Character or a whole cast — they'll all pull from the same canon.</p><h3 id="h_01M2Q64SHY9C88B4ZAVS43S75S"><strong>Linking another creator's Lorebook to your Character</strong></h3><ol>
+<li data-list-item-id="e93199761876f6aec8bba56dc132c3101">Open your Character's edit page and go to the Lorebook section</li>
+<li data-list-item-id="e48e7ae4bdab9b8e4261aa459a9dd9ca5">Search for a Lorebook under the Community Lorebook section</li>
+<li data-list-item-id="e3815f56d1249e8797a50abc7dd31274b">Link it and your Character will use its entries in chat.&nbsp;</li>
+</ol><p>You can link it to public Characters and unlink it anytime. Linking other creators' Lorebooks is available to (c.ai+) subscribers.</p><h3 id="h_01KX03Z62ZDQH6J6V87X1B44KQ"><strong>Delete a Lorebook</strong></h3><p>Go to the <strong>Lorebook</strong> tab on your profile.</p><ul>
+<li data-list-item-id="e4b9e8cebb7904fc1569a299a1285b24e">On <strong>Web</strong>, click the three dots next to the Lorebook, then <strong>Delete</strong>.</li>
+<li data-list-item-id="e7989ea5bf3a6dabc48f44de827c3b234">In the <strong>Mobile App</strong>, long-press the Lorebook, then <strong>Delete</strong>.</li>
+</ul><h2 id="h_01KX03Z6317FS63P8R6QZ2A20N"><strong>Lorebooks in chat</strong></h2><figure class="wysiwyg-image"><img style="aspect-ratio: 1920/1080;" src="/hc/article_attachments/53316238138907" width="1920" height="1080"></figure><h3 id="h_01KX03Z631V4BYF528MWRMCM6J"><strong>Finding Lore-tagged Characters</strong></h3><p>When searching for Characters, you can filter by whether they have a Lorebook. Characters with an active Lorebook also get a <strong>+Lore</strong> tag on their profile and on discovery surfaces — a signal that you're stepping into a deeper, world-guided experience.</p><h3 id="h_01KX03Z631T87A0T24DMBYYX49"><strong>Chatting</strong></h3><p>You don't need to do anything special. When you or the Character mentions a keyword, the Character automatically knows the relevant entry's content.</p><h3 id="h_01KX03Z631FP4CH35VKD0YDD42"><strong>Viewing lore in chat</strong></h3><p>In any chat with a Lore-tagged Character, open the Lorebook viewer from the chat menu to see the active world without breaking the scene.</p><p>If you own the Lorebook, a pencil icon lets you edit entries right from the viewer — so if you catch the Character drifting mid-conversation, you can fix the entry on the spot and keep going.</p><p>Reading well-made Lorebooks is also one of the fastest ways to learn how other creators structure entries, choose keywords, and organize shared worlds.</p></div>
+
+        
+          <section class="content-tags">
+            <p class="content-tags-label">related to:</p>
+            <ul class="content-tag-list">
+              
+                <li class="content-tag-item" data-content-tag-id="01GZD0R04V44THPX3490VVHW0V">
+                  <a title="Search results" href="/hc/en-us/search?content_tags=01GZD0R04V44THPX3490VVHW0V&amp;utf8=%E2%9C%93">Guides</a>
+                </li>
+              
+            </ul>
+          </section>
+          <hr class="article-divider" aria-hidden="true" />
+        
+
+        
+
+        
+          <section class="article-votes">
+            <h2 class="article-votes-question" id="article-votes-label">Was this article helpful?</h2>
+            <div class="article-votes-controls" role="group" aria-labelledby="article-votes-label">
+              <button type="button" class="article-vote article-vote-up" data-helper="vote" data-item="article" data-type="up" data-id="52739596326811" data-upvote-count="234" data-vote-count="333" data-vote-sum="135" data-vote-url="/hc/en-us/articles/52739596326811/vote" data-value="null" data-label="234 out of 333 found this helpful" data-selected-class="is-selected" data-as="button" aria-label="This article was helpful" aria-pressed="false">Yes</button>
+              <button type="button" class="article-vote article-vote-down" data-helper="vote" data-item="article" data-type="down" data-id="52739596326811" data-upvote-count="234" data-vote-count="333" data-vote-sum="135" data-vote-url="/hc/en-us/articles/52739596326811/vote" data-value="null" data-label="234 out of 333 found this helpful" data-selected-class="is-selected" data-as="button" aria-label="This article was not helpful" aria-pressed="false">No</button>
+            </div>
+            <small class="article-votes-count">
+              <span class="article-vote-label" data-helper="vote" data-item="article" data-type="label" data-id="52739596326811" data-upvote-count="234" data-vote-count="333" data-vote-sum="135" data-vote-url="/hc/en-us/articles/52739596326811/vote" data-value="null" data-label="234 out of 333 found this helpful">234 out of 333 found this helpful</span>
+            </small>
+          </section>
+        
+
+        <hr class="article-divider" aria-hidden="true" />
+
+        <div class="article-footer-row">
+          
+            <div class="article-share-group">
+              <span class="article-share-label">Share via:</span>
+              <div class="article-share">
+  <ul class="share">
+    <li>
+      <a href="https://www.facebook.com/share.php?title=Lorebooks&u=https%3A%2F%2Fsupport.character.ai%2Fhc%2Fen-us%2Farticles%2F52739596326811-Lorebooks" class="share-facebook" aria-label="Facebook">
+        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" focusable="false" viewBox="0 0 12 12" aria-label="Share this page on Facebook">
+          <path fill="currentColor" d="M6 0a6 6 0 01.813 11.945V7.63h1.552l.244-1.585H6.812v-.867c0-.658.214-1.242.827-1.242h.985V2.55c-.173-.024-.538-.075-1.23-.075-1.444 0-2.29.767-2.29 2.513v1.055H3.618v1.585h1.484v4.304A6.001 6.001 0 016 0z"/>
+        </svg>
+      </a>
+    </li>
+    <li>
+      <a href="https://twitter.com/share?lang=en&text=Lorebooks&url=https%3A%2F%2Fsupport.character.ai%2Fhc%2Fen-us%2Farticles%2F52739596326811-Lorebooks" class="share-twitter" aria-label="X Corp">
+        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" focusable="false" viewBox="0 0 12 12" aria-label="Share this page on X Corp">
+          <path fill="currentColor" d="M.0763914 0 3.60864 0 6.75369 4.49755 10.5303 0 11.6586 0 7.18498 5.11431 12 12 8.46775 12 5.18346 7.30333 1.12825 12 0 12 4.7531 6.6879z"/>
+        </svg>
+      </a>
+    </li>
+    <li>
+      <a href="https://www.linkedin.com/shareArticle?mini=true&source=Character.AI+Help+Center&title=Lorebooks&url=https%3A%2F%2Fsupport.character.ai%2Fhc%2Fen-us%2Farticles%2F52739596326811-Lorebooks" class="share-linkedin" aria-label="LinkedIn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" focusable="false" viewBox="0 0 12 12" aria-label="Share this page on LinkedIn">
+          <path fill="currentColor" d="M10.8 0A1.2 1.2 0 0112 1.2v9.6a1.2 1.2 0 01-1.2 1.2H1.2A1.2 1.2 0 010 10.8V1.2A1.2 1.2 0 011.2 0h9.6zM8.09 4.356a1.87 1.87 0 00-1.598.792l-.085.133h-.024v-.783H4.676v5.727h1.778V7.392c0-.747.142-1.47 1.068-1.47.913 0 .925.854.925 1.518v2.785h1.778V7.084l-.005-.325c-.05-1.38-.456-2.403-2.13-2.403zm-4.531.142h-1.78v5.727h1.78V4.498zm-.89-2.846a1.032 1.032 0 100 2.064 1.032 1.032 0 000-2.064z"/>
+        </svg>
+      </a>
+    </li>
+  </ul>
+
+</div>
+            </div>
+          
+          <a href="#article-container" class="article-return-to-top" aria-label="return to top">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M6 11l6-6 6 6"/>
+            </svg>
+          </a>
+        </div>
+      </article>
+
+      <aside class="article-sidebar" aria-labelledby="section-articles-title">
+        <div class="sub-hero-search article-sidebar-search">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" class="search-icon" aria-hidden="true">
+            <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M17 17l-4.5-4.5"/>
+          </svg>
+          <form role="search" class="search" data-search="" action="/hc/en-us/search" accept-charset="UTF-8" method="get"><input type="hidden" name="utf8" value="&#x2713;" autocomplete="off" /><input type="hidden" name="category" id="category" value="15097346523803" autocomplete="off" />
+<input type="search" name="query" id="query" placeholder="Search" aria-label="Search" />
+<input type="submit" name="commit" value="Search" /></form>
+        </div>
+
+        
+          <div class="collapsible-sidebar">
+            <button type="button" class="collapsible-sidebar-toggle" aria-labelledby="section-articles-title" aria-expanded="false">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 12 12" aria-hidden="true" class="collapsible-sidebar-toggle-icon chevron-icon">
+                <path fill="none" stroke="currentColor" stroke-linecap="round" d="M3 4.5l2.6 2.6c.2.2.5.2.7 0L9 4.5"/>
+              </svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 12 12" aria-hidden="true" class="collapsible-sidebar-toggle-icon x-icon">
+                <path stroke="currentColor" stroke-linecap="round" d="M3 9l6-6m0 6L3 3"/>
+              </svg>
+            </button>
+            <span id="section-articles-title" class="collapsible-sidebar-title sidenav-title">
+              Articles in this section:
+            </span>
+            <div class="collapsible-sidebar-body">
+              <ul class="article-sidebar-list">
+                
+                  <li>
+                    <a href="/hc/en-us/articles/41918454359451-Scene-Creation-Quickstart-Guide"
+                       class="sidenav-item "
+                       >
+                      Scene Creation Quickstart Guide
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a href="/hc/en-us/articles/54400390862875-Creating-Comics"
+                       class="sidenav-item "
+                       >
+                      Creating Comics
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a href="/hc/en-us/articles/54347105439515-Importing-Lorebooks"
+                       class="sidenav-item "
+                       >
+                      Importing Lorebooks
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a href="/hc/en-us/articles/52739683169179-What-makes-a-good-Lorebook"
+                       class="sidenav-item "
+                       >
+                      What makes a good Lorebook?
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a href="/hc/en-us/articles/52739596326811-Lorebooks"
+                       class="sidenav-item current-article"
+                       aria-current="page">
+                      Lorebooks
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a href="/hc/en-us/articles/51616603958427-Creator-Leaderboard"
+                       class="sidenav-item "
+                       >
+                      Creator Leaderboard
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a href="/hc/en-us/articles/51616603738395-Creator-Insights"
+                       class="sidenav-item "
+                       >
+                      Creator Insights
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a href="/hc/en-us/articles/24327914463003-Pinned-Memories"
+                       class="sidenav-item "
+                       >
+                      Pinned Memories
+                    </a>
+                  </li>
+                
+              </ul>
+              <a class="article-sidebar-see-more" href="/hc/en-us/sections/51616139408027-Creator-Tools">More articles</a>
+            </div>
+          </div>
+        
+
+      </aside>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="footer">
+  <div class="footer-card">
+    <div class="footer-row">
+      <p class="footer-tagline">Get the help you need to make the most of Character.ai. Browse guides, troubleshoot issues, and reach out anytime.</p>
+
+      <div class="footer-cols">
+        <div class="footer-col">
+          <p class="footer-col-title">Product</p>
+          <ul>
+            <li><a href="https://apps.apple.com/us/app/character-ai-chat-talk-text/id1671705818">Download for iOS</a></li>
+            <li><a href="https://play.google.com/store/apps/details?id=ai.character.app">Download for Android</a></li>
+            <li><a href="https://character.ai">Web app</a></li>
+            <li><a href="https://status.character.ai/">Status</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Company</p>
+          <ul>
+            <li><a href="https://character.ai/about">About</a></li>
+            <li><a href="https://jobs.ashbyhq.com/character/">Careers</a></li>
+            <li><a href="https://blog.character.ai">Blog</a></li>
+            <li><a href="https://character.ai/tos">Terms</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Community</p>
+          <ul>
+            <li><a href="https://discord.gg/characterai">Discord</a></li>
+            <li><a href="https://reddit.com/r/CharacterAI/">Reddit</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-wordmark" aria-hidden="true">
+      <svg class="logo-mark" width="839" height="129" viewBox="0 0 839 129" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M664.031 91.1367C657.522 91.1367 652.881 95.9106 652.881 102.714C652.881 109.518 657.515 113.865 664.031 113.865C670.548 113.865 675.028 109.238 675.028 102.714C675.028 96.1905 670.541 91.1367 664.031 91.1367Z" fill="currentColor"/>
+        <path d="M777.015 7.90283C771.079 7.90283 767.026 11.9627 767.026 17.8915C767.026 23.8203 771.086 27.8801 777.015 27.8801C782.944 27.8801 787.004 23.8203 787.004 17.8915C787.004 11.9627 782.944 7.90283 777.015 7.90283Z" fill="currentColor"/>
+        <path d="M784.974 39.1777H768.909V113.004H784.974V39.1777Z" fill="currentColor"/>
+        <path d="M724.531 38.3096C706.142 38.3096 694.565 47.4233 693.263 63.2077H708.9C709.768 55.683 715.41 51.3431 724.097 51.3431C732.783 51.3431 737.851 55.403 737.851 62.7807C737.851 66.5396 736.696 67.5545 731.628 68.4225C719.61 70.3054 710.496 71.4604 704.707 73.3503C695.293 76.3882 690.239 83.052 690.239 92.6067C690.239 105.78 699.352 113.886 714.409 113.886C724.398 113.886 732.937 109.539 738.005 101.72H738.586V113.011H753.93V66.8336C753.93 48.4452 743.36 38.3166 724.545 38.3166H724.523L724.531 38.3096ZM737.851 80.8611C737.851 92.2987 729.164 100.985 717.44 100.985C710.349 100.985 706.443 97.7935 706.443 92.0117C706.443 87.2378 708.76 84.333 713.534 82.751C718.308 81.1551 732.209 80.4341 737.851 78.6911V80.8611Z" fill="currentColor"/>
+        <path d="M163.899 38.3095C154.289 38.3095 146.54 42.5094 141.528 49.8871H140.954V8.77759H125.037V112.997H140.954V71.5934C140.954 58.1328 146.12 51.9101 157.452 51.9101C168.785 51.9101 173.811 57.9929 173.811 71.5934V112.997H189.728V71.5934C189.728 49.7331 180.552 38.2955 163.913 38.2955H163.906L163.899 38.3095Z" fill="currentColor"/>
+        <path d="M235.304 38.3096C217.083 38.3096 205.611 47.4233 204.323 63.2077H219.82C220.681 55.676 226.267 51.3431 234.877 51.3431C243.486 51.3431 248.505 55.403 248.505 62.7807C248.505 66.5396 247.364 67.5545 242.338 68.4225C230.432 70.3054 221.395 71.4604 215.662 73.3503C206.339 76.3882 201.32 83.052 201.32 92.6067C201.32 105.78 210.35 113.886 225.273 113.886C235.164 113.886 243.633 109.539 248.652 101.72H249.233V113.011H264.43V66.8336C264.43 48.4452 253.958 38.3166 235.318 38.3166H235.297L235.304 38.3096ZM248.498 80.8611C248.498 92.2987 239.888 100.985 228.276 100.985C221.248 100.985 217.377 97.7935 217.377 92.0117C217.377 87.2378 219.673 84.333 224.405 82.751C229.137 81.1551 242.905 80.4341 248.498 78.6911V80.8611Z" fill="currentColor"/>
+        <path d="M294.627 52.0642H294.046V39.1777H278.842V113.004H294.76V76.9554C294.76 59.876 303.229 53.9402 316.424 53.9402H321.45V38.3027C306.96 38.3027 298.218 44.5255 294.627 52.0573V52.0642Z" fill="currentColor"/>
+        <path d="M359.248 38.3096C341.028 38.3096 329.556 47.4233 328.268 63.2077H343.765C344.626 55.676 350.219 51.3431 358.821 51.3431C367.424 51.3431 372.45 55.403 372.45 62.7807C372.45 66.5396 371.302 67.5545 366.283 68.4225C354.377 70.3054 345.34 71.4604 339.607 73.3503C330.276 76.3882 325.265 83.052 325.265 92.6067C325.265 105.78 334.294 113.886 349.211 113.886C359.108 113.886 367.571 109.539 372.597 101.72H373.178V113.011H388.374V66.8336C388.374 48.4452 377.903 38.3166 359.262 38.3166H359.241L359.248 38.3096ZM372.443 80.8611C372.443 92.2987 363.833 100.985 352.221 100.985C345.193 100.985 341.322 97.7935 341.322 92.0117C341.322 87.2378 343.618 84.333 348.35 82.751C353.082 81.1551 366.85 80.4341 372.443 78.6911V80.8611Z" fill="currentColor"/>
+        <path d="M435.378 100.845C422.463 100.845 414.721 91.7318 414.721 76.2343C414.721 60.7369 422.33 51.3362 435.378 51.3362C445.275 51.3362 451.155 55.683 452.737 65.2377H468.235C466.8 49.1733 453.892 38.3167 435.392 38.3167C413.447 38.3167 398.531 53.6601 398.531 76.2483C398.531 98.8365 413.021 113.879 435.392 113.879C454.613 113.879 467.087 103.022 468.949 86.9579H453.458C451.309 96.9466 445.709 100.859 435.378 100.859V100.845Z" fill="currentColor"/>
+        <path d="M504.535 17.4644H489.332V34.1168C489.332 37.3087 487.47 39.1846 484.306 39.1846H474.695V51.9171H488.611V92.0117C488.611 105.612 495.926 113.004 509.414 113.004H523.61V100.271H511.703C507.118 100.271 504.535 97.6675 504.535 93.0337V51.9171H523.617V39.1846H504.535V17.4644Z" fill="currentColor"/>
+        <path d="M566.686 38.3097C544.161 38.3097 529.685 53.0792 529.685 76.2414C529.685 99.4036 544.175 113.872 566.686 113.872C586.047 113.872 598.101 103.883 600.103 89.8419H584.605C583.023 96.3517 577.438 100.839 566.679 100.839C554.345 100.839 547.178 93.6008 546.023 81.4422H600.383V76.0874C600.383 52.7852 587.468 38.3027 566.679 38.3027L566.686 38.3097ZM546.177 69.7246C547.612 57.706 554.639 51.3363 566.686 51.3363C577.158 51.3363 584.045 58.287 584.759 69.7246H546.177Z" fill="currentColor"/>
+        <path d="M654.575 38.3097C640.086 38.3097 631.343 44.5325 627.752 52.0642H627.178V39.1777H611.975V113.004H627.892V76.9554C627.892 59.876 636.355 53.9402 649.556 53.9402H654.582V38.3027L654.575 38.3097Z" fill="currentColor"/>
+        <path d="M79.4263 100.845C66.5117 100.845 58.777 91.7318 58.777 76.2343C58.777 60.7369 66.3858 51.3362 79.4263 51.3362C89.3239 51.3362 95.2037 55.683 96.7857 65.2377H112.283C110.848 49.1733 97.9406 38.3167 79.4403 38.3167C57.4961 38.3167 42.5796 53.6601 42.5796 76.2483C42.5796 98.8365 57.0691 113.879 79.4403 113.879C98.6616 113.879 111.135 103.022 113.004 86.9579H97.5067C95.3577 96.9466 89.7579 100.859 79.4333 100.859V100.845H79.4263Z" fill="currentColor"/>
+        <path d="M817.151 0C829.674 15.5115 838.452 40.3116 838.557 64.4607C838.445 88.6239 829.667 113.41 817.151 128.921L802.627 128.858C815.486 112.017 821.813 88.6379 821.925 64.4607C821.813 40.2766 815.486 16.9044 802.627 0.0629978L817.151 0Z" fill="currentColor"/>
+        <path d="M35.9227 0.125986C23.0642 16.9674 16.7364 40.3466 16.6244 64.5237C16.7364 88.7079 23.0642 112.08 35.9227 128.921L21.3982 128.984C8.88969 113.466 0.111996 88.6869 0 64.5237C0.104996 40.3746 8.88269 15.5744 21.4052 0.0629883L35.9297 0.125986H35.9297Z" fill="currentColor"/>
+      </svg>
+    </div>
+  </div>
+</footer>
+
+
+
+  <!-- / -->
+
+  
+  <script src="//static.zdassets.com/hc/assets/en-us.5357a97777d7f77bdf0a.js"></script>
+  
+
+  <script type="text/javascript">
+  /*
+
+    Greetings sourcecode lurker!
+
+    This is for internal Zendesk and legacy usage,
+    we don't support or guarantee any of these values
+    so please don't build stuff on top of them.
+
+  */
+
+  HelpCenter = {};
+  HelpCenter.account = {"subdomain":"characterai","environment":"production","name":"Character.AI Help Center"};
+  HelpCenter.user = {"identifier":"da39a3ee5e6b4b0d3255bfef95601890afd80709","email":null,"name":"","role":"anonymous","avatar_url":"https://assets.zendesk.com/hc/assets/default_avatar.png","is_admin":false,"external_id":null,"organizations":[],"groups":[]};
+  HelpCenter.internal = {"asset_url":"//static.zdassets.com/hc/assets/","web_widget_asset_composer_url":"https://static.zdassets.com/ekr/snippet.js","current_session":{"locale":"en-us","csrf_token":null,"shared_csrf_token":null},"usage_tracking":{"event":"article_viewed","data":"BAh7CDoLbG9jYWxlSSIKZW4tdXMGOgZFVDoPYXJ0aWNsZV9pZGwrCJuX52T3LzoKX21ldGF7DDoPYWNjb3VudF9pZGkDSBf5OhNoZWxwX2NlbnRlcl9pZGwrCJv6JL2iDToNYnJhbmRfaWRsKwgbwqmudAs6DHVzZXJfaWQwOhN1c2VyX3JvbGVfbmFtZUkiDkFOT05ZTU9VUwY7BlQ7AEkiCmVuLXVzBjsGVDoaYW5vbnltb3VzX3RyYWNraW5nX2lkMA==--821c1d3eea2fa3bb965bafb61675847d9ee6ad6e","url":"https://support.character.ai/hc/activity"},"current_record_id":"52739596326811","current_record_url":"/hc/en-us/articles/52739596326811-Lorebooks","current_record_title":"Lorebooks","current_text_direction":"ltr","current_brand_id":12595774472731,"current_brand_name":"Character.AI Help Center","current_brand_url":"https://characterai.zendesk.com","current_brand_active":true,"current_path":"/hc/en-us/articles/52739596326811-Lorebooks","show_autocomplete_breadcrumbs":true,"user_info_changing_enabled":false,"has_user_profiles_enabled":true,"has_end_user_attachments":true,"user_aliases_enabled":false,"has_anonymous_kb_voting":true,"has_multi_language_help_center":true,"show_at_mentions":false,"embeddables_config":{"embeddables_web_widget":true,"embeddables_help_center_auth_enabled":false,"embeddables_connect_ipms":false},"answer_bot_subdomain":"static","gather_plan_state":"subscribed","has_article_verification":false,"has_gather":true,"has_ckeditor":true,"has_community_enabled":false,"has_community_badges":true,"has_community_post_content_tagging":false,"has_gather_content_tags":true,"has_guide_content_tags":true,"has_user_segments":true,"has_answer_bot_web_form_enabled":false,"has_garden_modals":false,"has_auth_email_less_sso":false,"theming_cookie_key":"hc-da39a3ee5e6b4b0d3255bfef95601890afd80709-2-preview","is_preview":false,"has_search_settings_in_plan":true,"theming_api_version":4,"theming_settings":{"brand_color":"#000000","brand_text_color":"#FFFFFF","text_color":"#000000","link_color":"#000000","hover_link_color":"#D90082","visited_link_color":"#000000","background_color":"#FFFFFF","heading_font":"-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif","text_font":"-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif","logo":"/hc/theming_assets/01KQFDG4AQMF75WMYQG861KYW8","show_brand_name":true,"favicon":"/hc/theming_assets/01KREM2TKH94V87WWSSW608S67","homepage_background_image":"/hc/theming_assets/01KQFDG52HCMDYE56SXHBZW0C7","community_background_image":"/hc/theming_assets/01KQFDG5EYFXZJR2FKCQM4254A","community_image":"/hc/theming_assets/01KQFDG5TH2SMPH7YJ9V86BEEV","service_catalog_hero_image":"/hc/theming_assets/01KQFDG6627E0H9WCDK5KN0EXP","instant_search":true,"scoped_kb_search":true,"scoped_community_search":true,"show_recent_activity":true,"show_articles_in_section":true,"show_article_summary":true,"show_article_author":true,"show_article_comments":true,"show_follow_article":true,"show_recently_viewed_articles":true,"show_related_articles":true,"show_article_sharing":true,"show_follow_section":true,"show_follow_post":true,"show_post_sharing":true,"show_follow_topic":true,"show_suggested_articles":true},"has_pci_credit_card_custom_field":false,"help_center_restricted":false,"is_assuming_someone_else":false,"flash_messages":[],"user_photo_editing_enabled":true,"user_preferred_locale":"en-us","base_locale":"en-us","login_url":"https://characterai.zendesk.com/access?locale=en-us\u0026brand_id=12595774472731\u0026return_to=https%3A%2F%2Fsupport.character.ai%2Fhc%2Fen-us%2Farticles%2F52739596326811-Lorebooks","has_alternate_templates":false,"has_custom_statuses_enabled":true,"has_hc_generative_answers_setting_enabled":true,"has_suggested_initial_questions_enabled":false,"has_contentful_eap":false,"has_contentful_eap_eligible":false,"has_pdf_ingestion_eap":true,"has_pdf_ingestion_eap_eligible":true,"has_saas_management":true,"has_knowledge_category_translation_modal":false,"has_guide_service_catalog":true,"has_csat_reverse_2_scale_in_mobile":false,"has_knowledge_locale_display_names":true,"has_csat_bet365_branding":false,"has_csat_flora":false,"has_csat_theming_integration_phase_1":false,"has_help_center_gen_search_follow_up_conversation":true,"chat_page_renderable":false,"version":"v28298","dev_mode":false};
+</script>
+
+  
+  
+  <script src="//static.zdassets.com/hc/assets/hc_enduser-172006fd72dd3b103a1e6945228f8dbe.js"></script>
+  <script type="text/javascript" src="/hc/theming_assets/16324424/12595774472731/script.js?digest=54095382335515"></script>
+  
+</body>
+</html>

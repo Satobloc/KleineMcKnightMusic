@@ -1,0 +1,2505 @@
+
+A pan with sauce in it, the logo of saucepan.ai
+Saucepan
+🫖
+
+
+
+
+Back to Post Search
+💡
+Guide / Tips
+Chatbot Settings
+21 min read
+@AxiomOfStrangeness
+13 days ago
+
+
+Chatbot Settings Simplified
+These settings control how the AI chooses the next word when it writes. They do not make the model smarter or better at following your character. They only change how carefully or randomly it picks from the list of possible next words.
+Main Settings
+Temperature: Main randomness dial. Lower = safer and more predictable. Higher = more word variety, more chance of going off track.
+Top P: Cuts the rarest words by cumulative probability. Lower = tighter. Around 0.9 is normal.
+Top K: Cuts to a fixed number of top words. Most people leave this off.
+Min P: Cuts words that are much weaker than the best word. Scales with confidence. Common with higher temperature.
+Repetition Penalty: Reduces repeating words or phrases. 1.0 = off. Higher = stronger push against repetition.
+Frequency Penalty / Presence Penalty: Other ways to reduce repetition. Frequency cares how many times a word appeared. Presence only cares if it appeared at all.
+Less Common Settings
+Typical P: Prefers words close to average information content. Usually left off.
+Top A: Another way to cut weak words. Usually left off.
+TFS: Older method that cuts the low-probability tail. Usually left off.
+Mirostat: Advanced system that tries to keep a steady level of unpredictability. Usually left off.
+Smoothing Factor: Boosts strong words and suppresses weak ones. Usually left off.
+Dynamic Temperature: Automatically adjusts temperature based on confidence. Usually left off.
+Other Controls
+Seed: Makes replies more repeatable when the same number is used.
+Max Tokens: Hard limit on reply length. Does not affect word choice.
+Stop Sequences: Forces the AI to stop when a set string appears.
+Sampler Order: Changes the order the samplers run. Advanced. Leave on default.
+Repetition Penalty Range: How far back the repetition penalty looks.
+Repetition Penalty Slope: How the repetition penalty weakens over distance.
+Simple Starting Point
+Temperature: 0.85–1.0
+Top P: 0.9–0.95
+Min P: 0.05 (or 0)
+Repetition Penalty: 1.0 or 1.05
+Everything else: leave at default / off
+Change one setting at a time. These knobs only control word choice. They will not fix a weak character card, a bad prompt, or a model that already struggles.
+Chatbot Settings Explained
+These settings control how the AI chooses the next word when it writes. They do not make the model smarter or better at following your character. They only change how carefully or randomly it picks from the list of possible next words.
+The examples below use different short scenes for each setting so the differences are easier to see. Real effects usually become clearer over longer replies.
+Temperature
+Controls how willing the AI is to pick less likely words. It reshapes the probability distribution before a word is chosen.
+Lower temperature (around 0.7): Sticks closer to the most expected words. Simple and safe.
+Example: The man opened the door and stepped outside. The street was quiet. He walked down the sidewalk and looked at the houses.
+Medium temperature (around 0.95): Slightly more variety while still staying normal.
+Example: The man opened the door and stepped outside. The street was mostly empty. He walked along the sidewalk and glanced at the houses as he passed.
+Higher temperature (around 1.2): More willing to pick less common words. Can feel more vivid or start to drift.
+Example: The man pushed the door open and stepped into the cool air. The street lay quiet under the dim streetlights. He moved along the sidewalk, his eyes drifting over the dark windows of the houses.
+Lower temperature = more predictable. Higher temperature = more word variety, but also more chance the writing starts to feel off.
+Top P
+Cuts off the rarest possible words. It only keeps the smallest group of top words that together cover the percentage you set. Everything rarer than that gets removed before the AI picks.
+Top P at 0.3 (very tight): Almost no choice. Forced to the safest wording.
+Example: She sat at the table and opened her notebook. She wrote down the date. Then she started working on the first problem.
+Top P at 0.7 (medium): Some word changes are allowed. Clear differences appear.
+Example: She sat at the table and opened her notebook. She wrote the date at the top of the page. Then she began working on the first problem.
+Top P at 0.9 (normal): Noticeably more freedom. Bigger wording and phrasing changes appear.
+Example: She sat down at the table and flipped open her notebook. She jotted the date at the top of the page. Then she started on the first problem, pen moving quickly across the paper.
+At 0.3 the paragraph is locked. At 0.7 visible changes show up. At 0.9 the differences are clearer. That is what Top P controls.
+Top K
+Only keeps a fixed number of the highest-scoring words and ignores everything else. It does not care about probability percentage like Top P. It just cuts the list at a set number.
+Top K at 5 (very tight): Almost no choice. The paragraph stays locked to the most obvious words.
+Example: The dog ran across the yard and barked at the fence. The owner called its name. The dog ran back to the house.
+Top K at 40 (medium): More words are allowed. Clear differences appear in the wording and flow.
+Example: The dog ran across the yard and barked at the fence. The owner called its name from the porch. The dog turned and ran back toward the house.
+Top K at 90 (loose): Noticeably more freedom. Bigger wording and phrasing changes show up.
+Example: The dog tore across the yard and barked sharply at the fence. The owner called its name from the porch. The dog spun around and raced back toward the house.
+At 5 the paragraph is locked. At 40 visible changes show up. At 90 the differences are clearer. Most people leave Top K off (set to 0) and use Top P or Min P instead because a fixed number does not adapt well. That is what Top K controls.
+Min P
+Removes words that are much weaker than the single best word. If Min P is 0.05, any word that is less than 5% as likely as the top word gets removed. It scales with how confident the model is.
+Min P at 0.2 (very tight): Almost no choice. Forced to the strongest words only.
+Example: He stood in the kitchen and poured a cup of coffee. He took a drink. Then he looked out the window.
+Min P at 0.08 (medium): Some word changes are allowed. Clear differences appear.
+Example: He stood in the kitchen and poured a cup of coffee. He took a slow drink. Then he looked out the window at the street.
+Min P at 0.03 (loose / common): Noticeably more freedom. Bigger wording and phrasing changes show up.
+Example: He stood in the kitchen and poured himself a cup of coffee. He took a slow drink and set the cup down. Then he looked out the window at the quiet street.
+At 0.2 the paragraph is locked. At 0.08 visible changes show up. At 0.03 the differences are clearer. Many people use a low Min P (around 0.03–0.08) especially with higher temperature. That is what Min P controls.
+Repetition Penalty
+Makes the AI less likely to repeat words or phrases it just used. At 1.0 it does nothing. Higher numbers push harder against repeating the same structure or wording.
+Repetition Penalty at 1.0 (off): No effect. The AI can repeat sentence patterns freely.
+Example: The woman walked into the room and looked around. The woman walked over to the window and looked outside. The woman walked back to the table and sat down.
+Repetition Penalty at 1.08 (medium): Light push against repeating the same structure. Sentence patterns shift.
+Example: The woman walked into the room and looked around. She moved over to the window and glanced outside. Then she returned to the table and sat down.
+Repetition Penalty at 1.15 (stronger): Stronger push against repetition. The sentence flow changes more noticeably and avoids reusing the same phrasing.
+Example: The woman entered the room and scanned the space. She crossed to the window and looked outside. After a moment she returned to the table and took a seat.
+At 1.0 there is no change. At 1.08 the sentence patterns start to shift. At 1.15 the differences are clearer. Many people leave this at 1.0 or very low because a high value can also stop the AI from repeating things you actually want (like a character’s name). That is what Repetition Penalty controls.
+Typical P
+Tries to prefer words whose information content (how surprising they are) is close to the average expected by the model, instead of always the most extreme high or low scoring ones. Set to 1 to turn it off.
+Typical P at 1.0 (off): No effect. The AI picks normally from the full list.
+Example: The boy picked up the ball and threw it across the field. His friend caught it and threw it back. They kept playing until it got dark.
+Typical P at 0.7 (medium): Prefers words closer to expected information content. Clear differences appear in the wording.
+Example: The boy picked up the ball and threw it across the field. His friend caught it and threw it back to him. They kept playing until the light faded.
+Typical P at 0.4 (stronger): Stronger preference for more typical word choices. The sentence flow and word choices shift more.
+Example: The boy grabbed the ball and threw it across the open field. His friend caught it cleanly and sent it back. They continued playing until the sky grew dark.
+At 1.0 there is no change. At 0.7 visible changes show up. At 0.4 the differences are clearer. Most people leave this at 1 (off). That is what Typical P controls.
+Top A
+Removes words that are too weak compared to the best word. It sets a threshold based on the square of the top word’s probability. Set to 0 to turn it off.
+Top A at 0 (off): No effect. The AI picks normally.
+Example: The car drove down the empty road. The driver kept both hands on the wheel. The road stretched ahead into the distance.
+Top A at 0.4 (medium): Cuts weaker words. Clear differences appear in the wording.
+Example: The car drove down the empty road. The driver kept both hands on the wheel and watched the road. The road stretched ahead into the distance.
+Top A at 0.8 (stronger): Stronger cut on weak words. The sentence flow and word choices shift more.
+Example: The car rolled down the empty road. The driver kept both hands steady on the wheel and watched the road ahead. The road stretched far into the distance.
+At 0 there is no change. At 0.4 visible changes show up. At 0.8 the differences are clearer. Most people leave this at 0 (off) and use Min P instead. That is what Top A controls.
+TFS (Tail Free Sampling)
+Looks at how fast the scores drop off and cuts the low-probability tail automatically. It uses the shape of the probability curve instead of a fixed percentage or fixed number. Set to 1 to turn it off.
+TFS at 1.0 (off): No effect. The AI picks normally.
+Example: She opened the book and started reading. The story was interesting. She kept reading for a long time.
+TFS at 0.7 (medium): Cuts more of the weak tail. Clear differences appear in the wording.
+Example: She opened the book and started reading. The story was interesting and she kept going. She continued reading for a long time.
+TFS at 0.4 (stronger): Stronger cut on the low-probability tail. The sentence flow and word choices shift more.
+Example: She opened the book and began reading. The story held her attention. She stayed with it for a long time.
+At 1.0 there is no change. At 0.7 visible changes show up. At 0.4 the differences are clearer. Most people leave this at 1 (off) and use Top P or Min P instead. That is what TFS controls.
+Mirostat
+An advanced system that tries to keep the writing at a steady “difficulty” or unpredictability level. When turned on, it usually overrides Top P, Top K, Min P, and Typical P. Most people leave it off.
+Mirostat off: No effect. The AI picks normally using the other settings.
+Example: The man sat on the bench and watched the park. People walked past him. He stayed there until evening.
+Mirostat on (medium): Tries to keep a steady level of variety. Clear differences appear in the wording.
+Example: The man sat on the bench and watched the park. People passed by in small groups. He remained there until the light began to fade.
+Mirostat on (stronger): Much more unpredictable. The wording becomes more varied and can start to feel less natural.
+Example: The man settled onto the bench and watched the park. Figures moved past him in the fading light. He stayed rooted there as evening slowly settled over the trees.
+Most people leave Mirostat off because it overrides the other settings. That is what Mirostat controls.’
+Smoothing Factor
+Boosts high-scoring words and suppresses low-scoring ones using a different math method. It works best when the normal cut-off settings (Top P, Min P, etc.) are turned off. Set to 0 to turn it off.
+Smoothing Factor at 0 (off): No effect. The AI picks normally.
+Example: The girl walked to the store and bought some bread. She paid for it and left. Then she walked home.
+Smoothing Factor at 1.5 (medium): Boosts stronger words. Clear differences appear in the wording and flow.
+Example: The girl walked to the store and bought some bread. She paid for it at the counter and left. Then she walked back home.
+Smoothing Factor at 3 (stronger): Much stronger effect. The wording becomes more forced and can feel less natural.
+Example: The girl made her way to the store and purchased some bread. She completed the payment and departed. Then she returned home along the path.
+Most people leave this at 0 (off). That is what Smoothing Factor controls.
+Dynamic Temperature
+Automatically raises or lowers temperature depending on how confident the top word is. It aims to give some creativity without full chaos. Most people leave it off.
+Dynamic Temperature off: No effect. The AI uses the fixed temperature you set.
+Example: He stood at the edge of the water and looked across the lake. The surface was calm. He waited for a moment then turned away.
+Dynamic Temperature on (medium): Adjusts temperature based on confidence. Clear differences appear in the wording.
+Example: He stood at the edge of the water and looked across the lake. The surface was calm and still. He waited for a moment then turned and walked away.
+Dynamic Temperature on (stronger): Bigger automatic swings. The wording becomes more unpredictable and can feel less controlled.
+Example: He stood at the edge of the water and stared across the quiet lake. The surface lay flat and dark. He stayed there a little longer then turned and moved back up the path.
+Most people leave Dynamic Temperature off and just set a fixed temperature. That is what Dynamic Temperature controls.
+Seed
+Makes replies more repeatable. If you use the same seed number, the same settings, and the same prompt, you are more likely to get the same (or very similar) reply. Useful for testing. Most people leave it random.
+Seed random (default): Every reply can be different. The AI picks freely within the other settings.
+Example (first run): The cat jumped onto the table and knocked over the glass. The water spilled across the surface. The owner quickly picked up the cat.
+Example (second run): The cat leaped onto the table and sent the glass crashing. Water spread across the wood. The owner reached over and grabbed the cat.
+Same Seed used twice: The reply stays much closer to the same wording. Small differences can still appear, but it is far more consistent.
+Example (first run): The cat jumped onto the table and knocked over the glass. The water spilled across the surface. The owner quickly picked up the cat.
+Example (second run with same seed): The cat jumped onto the table and knocked over the glass. The water spilled across the surface. The owner quickly picked up the cat.
+Seed does not change how creative or safe the writing is. It only makes the same choices more likely to repeat when everything else stays the same. That is what Seed controls.
+Max Tokens / Response Length
+Hard limit on how long the AI’s reply can be. It does not change how the AI picks words. It only stops the reply once it reaches the set length. A low limit forces the AI to cut itself off mid-sentence or mid-scene. A medium limit is usually enough for normal replies. A high limit gives the AI room to keep writing if it wants, but it can also make replies longer and cost more. Max Tokens only controls length. It does not make the writing better, worse, more creative, or more consistent. That is what Max Tokens controls.
+Frequency Penalty / Presence Penalty
+These are other ways to reduce repetition. Frequency Penalty lowers the chance of a word based on how many times it has already appeared. Presence Penalty lowers the chance of a word if it has appeared at all, no matter how many times.
+Both at 0 (off): No effect. The AI can repeat words and sentence patterns freely.
+Example: She opened the door and stepped inside. She looked around the room. She closed the door behind her.
+Light values (around 0.2): Mild push against repeating the same words. Clear differences appear in the wording.
+Example: She opened the door and stepped inside. She glanced around the room. She shut the door behind her.
+Higher values (around 0.5): Stronger push against repetition. The sentence flow and word choices shift more.
+Example: She pushed the door open and entered. She scanned the space quickly. She pulled the door shut behind her.
+Many people leave these at 0 or very low because a high value can also stop the AI from repeating things you actually want (like a character’s name). That is what Frequency Penalty and Presence Penalty control.
+Stop Sequences
+Strings that force the AI to stop generating as soon as they appear. Useful for controlling formatting or cutting replies at a certain point.
+No stop sequence: The AI finishes the full paragraph normally.
+Example: The boy walked to the river and skipped a stone across the water. The stone bounced three times before it sank. He picked up another stone and tried again.
+Stop sequence set to a period: The AI stops at the first period. The reply gets cut short.
+Example: The boy walked to the river and skipped a stone across the water.
+Stop sequence set to a specific word: The AI stops as soon as that word appears. The rest of the paragraph is cut off.
+Example: The boy walked to the river and skipped a stone across the water. The stone bounced three times before it
+Stop sequences do not change how the AI picks words. They only force it to stop writing at a set point. That is what Stop Sequences control.
+Sampler Order
+Controls the exact sequence the samplers are applied in. Changing the order can change how the other settings interact. Most people leave this on the default order.
+Default order: The samplers run in the normal sequence. The paragraph stays close to what the other settings produce.
+Example: The woman stood on the hill and looked down at the town. The streets were quiet. She stayed there until the sun started to set.
+Temperature applied last: Temperature reshapes the list after the cuts. The wording shifts more than expected.
+Example: The woman stood on the hill and looked down at the town. The streets lay quiet below her. She remained there as the sun began to sink.
+Temperature applied first: Temperature flattens the list before the cuts. The result becomes less controlled and can turn odd.
+Example: The woman stood on the hill and looked down at the town below. The streets were quiet in the late light. She stayed there while the sun slowly dropped behind the buildings.
+Changing sampler order is advanced. Most people leave it alone because the wrong order can make the other settings behave strangely. That is what Sampler Order controls.
+Repetition Penalty Range
+Controls how far back the Repetition Penalty looks when deciding which words to penalize. A short range only looks at recent words. A long range looks further back in the text.
+Short range (64): Only recent words are penalized. The paragraph stays close to the original.
+Example: He opened the window and felt the cool air. He closed the window again. He sat down and opened his book.
+Medium range (256): Looks further back. Clear differences appear in the wording.
+Example: He opened the window and felt the cool air. He shut the window again. He sat down and opened his book.
+Long range (1024): Looks much further back. The sentence flow and word choices shift more.
+Example: He opened the window and felt the cool air on his face. He pulled the window shut. He sat down and opened the book in front of him.
+A longer range makes the penalty affect more of the text. Most people leave this at the default. Setting it too high can also penalize common words like “the” or “a”. That is what Repetition Penalty Range controls.
+Repetition Penalty Slope
+Controls how the Repetition Penalty weakens over distance. A higher slope means recent words are penalized more strongly while older words are penalized less. A lower slope makes the penalty more even across the range.
+Slope at 0: The penalty is even across the whole range. The paragraph stays close to the original.
+Example: She walked into the shop and looked at the shelves. She picked up a jar and checked the price. She put the jar back and left the shop.
+Slope at 0.5: Recent words are penalized more. Clear differences appear in the wording.
+Example: She walked into the shop and looked at the shelves. She picked up a jar and checked the price. She set the jar down and left the shop.
+Slope at 1.0: Stronger focus on recent words. The sentence flow and word choices shift more.
+Example: She entered the shop and scanned the shelves. She lifted a jar and checked the price. She placed the jar back and walked out of the shop.
+Most people leave Slope at the default. That is what Repetition Penalty Slope controls.
+Final Notes
+These settings only control how the AI picks the next word. They do not make the model smarter, better at following instructions, or more consistent with a character card. A weak prompt, a thin character card, or a model that already struggles will still struggle no matter how you set the samplers.
+Recommended starting point for most local frontends:
+Temperature: 0.85–1.0
+Top P: 0.9–0.95
+Min P: 0.05 (or 0)
+Repetition Penalty: 1.0 or 1.05
+Everything else: leave at default / off
+Change one setting at a time and test on a few longer replies. The short examples in this guide only show the direction of the effect. Real differences (more variety, occasional odd phrasing, shifts in coherence, less repetition) become clearer over longer text. Most people get good results with just Temperature + Top P (or Min P) and leave the rest alone. Advanced samplers (Mirostat, Smoothing Factor, Dynamic Temperature, Sampler Order, etc.) are usually left off unless you have a specific reason to turn them on.
+
+Share
+
+11
+Comments
+0 comments
+
+
+Join the conversation
+© 2026 saucepan.ai
+·
+Privacy Policy
+·
+Terms of Service
+·
+Content & Community Guidelines
+·
+Suicide Prevention
+·
+FAQ
+·
+Models
+·
+Sitemap
+·
+Site Updates
+·
+Feature Requests
+·
+Support Us
+·
+Install App
+A pan with sauce in it, the logo of saucepan.ai
+Saucepan
+🫖
+
+
+
+
+Back to Post Search
+💡
+Guide / Tips
+How to Build Your Own Custom Saucepan Website Using AI — No Coding Knowledge Required
+5 min read
+@AxiomOfStrangeness
+1 day ago
+
+
+Hello, human beings, I assume!
+I've created two free, editable profile templates called GamerHub v1 and SakuraHub v1 using ChatGPT. GamerHub is a futuristic gaming-themed website with blue and purple lighting, animated character galleries and a holographic robot. SakuraHub is pretty much the complete opposite, with a feminine Japanese-inspired aesthetic, pink and gold decorations, falling cherry blossom petals and a little animated bunny. I know the basics of coding, but I'm not going to sit down and manually write 1,000 lines of code when I have tools that can do most of that work for me. Personally, I use ChatGPT, but you can also use Claude or whatever AI you prefer. Knowing how to code obviously makes it easier to fix bugs or make small adjustments yourself, but even if you have absolutely no coding experience, you can still create your own profile website.
+How to get started
+Upload either of these templates to ChatGPT alongside the original HTML code from Saucepan's Advanced Full Profile editor. This gives it a reference for both the website design and how Saucepan's actual functionality works. Don't immediately ask it to start writing code. Talk to it first about what kind of website you want, what you like and what you don't like. Ask it to show you visual examples, give you recommendations and come up with different ideas. You can go through every individual part of the website together before having it write anything.
+Choose your own aesthetic
+You obviously don't have to stick with either of the themes I've created. You can go in a completely different direction:
+Cyberpunk, futuristic or science fiction.
+Medieval fantasy, magical kingdoms or enchanted forests.
+Gothic, dark fantasy or Victorian elegance.
+Japanese, anime or manga-inspired.
+Steampunk or dieselpunk.
+Retro arcade or vaporwave.
+Cosmic, celestial or Lovecraftian.
+Cottagecore, nature or cozy fantasy.
+Luxury, minimalist or modern professional.
+Ancient mythology, Egyptian, Greek or Norse.
+Royal palaces, princess aesthetics or magical gardens.
+Horror, supernatural or post-apocalyptic environments.
+Something entirely of your own imagination.
+What can AI help you create?
+Custom backgrounds and animated environments.
+Animated mascots, holograms, robots and magical creatures.
+Falling petals, snowfall, fire, rain, lightning and floating particles.
+Custom profile picture frames, fonts, logos and banners.
+Interactive navigation, expandable panels and animated menus.
+Cinematic featured companion showcases and character selection screens.
+Different designs for your companions, lorebooks, collections and Playbooks.
+Personal biographies, journals, project showcases and artwork galleries.
+Glowing borders, glass effects, metallic textures and moving reflections.
+Custom hover effects, transitions and reactive buttons.
+Personalized follower counters, favorite buttons and search bars.
+Different card shapes, sizes, borders and layouts.
+Responsive designs for desktop and mobile devices.
+Custom artwork and background images.
+You can even give ChatGPT screenshots from your favorite video games, websites, anime or whatever else you find aesthetically pleasing and ask it to incorporate elements of those designs into your website. You don't need to know what a particular effect is called or how it's coded. Just show it what you mean.
+Building, testing and debugging
+Once you've discussed everything and are happy with the ideas, ask the AI to write the complete HTML and CSS code. You can also ask it to generate an interactive preview so you have some idea of what the website will look like before putting it into Saucepan. One important thing is to tell the AI to use Saucepan's actual variables and functionality. Otherwise, it might start inventing follower counts, companions, statistics or buttons that look nice but don't actually do anything. Test the website inside Saucepan, take screenshots and show the AI what's wrong or what you want to change. Maybe the profile picture is too small, the animations look ugly, the borders aren't detailed enough or an entire section doesn't work. Just tell it. You can be as specific as you want.
+Don't expect everything to work on the first attempt either. I've had plenty of moments creating these two templates where ChatGPT told me it had improved something, only for me to look at the website and see barely any difference. Other times, fixing one thing ended up breaking something else that was already working perfectly fine. Once you're satisfied with the website, ask the AI to debug and clean up the entire code. Have it check for conflicting CSS, redundant code, broken elements, performance issues and mobile compatibility without changing the appearance or breaking Saucepan's functionality. Always keep a backup of your last working version. Seriously, this will save you quite a bit of frustration.
+The two templates I'm sharing are simply there to give you a working foundation. You can change a few things, combine elements from both templates or completely redesign them to the point where they look nothing like the originals. Do whatever you want with them. You don't need to be a programmer, but you do need some creativity, patience and a willingness to experiment. AI is a tool, and how you communicate with it makes quite a difference in what you eventually get out of it. Anyway, feel free to use, modify and personalize both, however you like.
+Page templates
+/69
+ 0
+ 2
+Preview
+
+/67
+ 0
+ 2
+Preview
+
+
+Share
+
+4
+Comments
+0 comments
+
+
+Join the conversation
+© 2026 saucepan.ai
+·
+Privacy Policy
+·
+Terms of Service
+·
+Content & Community Guidelines
+·
+Suicide Prevention
+·
+FAQ
+·
+Models
+·
+Sitemap
+·
+Site Updates
+·
+Feature Requests
+·
+Support Us
+·
+Install App
+
+
+
+A pan with sauce in it, the logo of saucepan.ai
+Saucepan
+🫖
+
+
+
+
+Back to Post Search
+💡
+Guide / Tips
+Chatbot Settings
+21 min read
+@AxiomOfStrangeness
+13 days ago
+
+
+Chatbot Settings Simplified
+These settings control how the AI chooses the next word when it writes. They do not make the model smarter or better at following your character. They only change how carefully or randomly it picks from the list of possible next words.
+Main Settings
+Temperature: Main randomness dial. Lower = safer and more predictable. Higher = more word variety, more chance of going off track.
+Top P: Cuts the rarest words by cumulative probability. Lower = tighter. Around 0.9 is normal.
+Top K: Cuts to a fixed number of top words. Most people leave this off.
+Min P: Cuts words that are much weaker than the best word. Scales with confidence. Common with higher temperature.
+Repetition Penalty: Reduces repeating words or phrases. 1.0 = off. Higher = stronger push against repetition.
+Frequency Penalty / Presence Penalty: Other ways to reduce repetition. Frequency cares how many times a word appeared. Presence only cares if it appeared at all.
+Less Common Settings
+Typical P: Prefers words close to average information content. Usually left off.
+Top A: Another way to cut weak words. Usually left off.
+TFS: Older method that cuts the low-probability tail. Usually left off.
+Mirostat: Advanced system that tries to keep a steady level of unpredictability. Usually left off.
+Smoothing Factor: Boosts strong words and suppresses weak ones. Usually left off.
+Dynamic Temperature: Automatically adjusts temperature based on confidence. Usually left off.
+Other Controls
+Seed: Makes replies more repeatable when the same number is used.
+Max Tokens: Hard limit on reply length. Does not affect word choice.
+Stop Sequences: Forces the AI to stop when a set string appears.
+Sampler Order: Changes the order the samplers run. Advanced. Leave on default.
+Repetition Penalty Range: How far back the repetition penalty looks.
+Repetition Penalty Slope: How the repetition penalty weakens over distance.
+Simple Starting Point
+Temperature: 0.85–1.0
+Top P: 0.9–0.95
+Min P: 0.05 (or 0)
+Repetition Penalty: 1.0 or 1.05
+Everything else: leave at default / off
+Change one setting at a time. These knobs only control word choice. They will not fix a weak character card, a bad prompt, or a model that already struggles.
+Chatbot Settings Explained
+These settings control how the AI chooses the next word when it writes. They do not make the model smarter or better at following your character. They only change how carefully or randomly it picks from the list of possible next words.
+The examples below use different short scenes for each setting so the differences are easier to see. Real effects usually become clearer over longer replies.
+Temperature
+Controls how willing the AI is to pick less likely words. It reshapes the probability distribution before a word is chosen.
+Lower temperature (around 0.7): Sticks closer to the most expected words. Simple and safe.
+Example: The man opened the door and stepped outside. The street was quiet. He walked down the sidewalk and looked at the houses.
+Medium temperature (around 0.95): Slightly more variety while still staying normal.
+Example: The man opened the door and stepped outside. The street was mostly empty. He walked along the sidewalk and glanced at the houses as he passed.
+Higher temperature (around 1.2): More willing to pick less common words. Can feel more vivid or start to drift.
+Example: The man pushed the door open and stepped into the cool air. The street lay quiet under the dim streetlights. He moved along the sidewalk, his eyes drifting over the dark windows of the houses.
+Lower temperature = more predictable. Higher temperature = more word variety, but also more chance the writing starts to feel off.
+Top P
+Cuts off the rarest possible words. It only keeps the smallest group of top words that together cover the percentage you set. Everything rarer than that gets removed before the AI picks.
+Top P at 0.3 (very tight): Almost no choice. Forced to the safest wording.
+Example: She sat at the table and opened her notebook. She wrote down the date. Then she started working on the first problem.
+Top P at 0.7 (medium): Some word changes are allowed. Clear differences appear.
+Example: She sat at the table and opened her notebook. She wrote the date at the top of the page. Then she began working on the first problem.
+Top P at 0.9 (normal): Noticeably more freedom. Bigger wording and phrasing changes appear.
+Example: She sat down at the table and flipped open her notebook. She jotted the date at the top of the page. Then she started on the first problem, pen moving quickly across the paper.
+At 0.3 the paragraph is locked. At 0.7 visible changes show up. At 0.9 the differences are clearer. That is what Top P controls.
+Top K
+Only keeps a fixed number of the highest-scoring words and ignores everything else. It does not care about probability percentage like Top P. It just cuts the list at a set number.
+Top K at 5 (very tight): Almost no choice. The paragraph stays locked to the most obvious words.
+Example: The dog ran across the yard and barked at the fence. The owner called its name. The dog ran back to the house.
+Top K at 40 (medium): More words are allowed. Clear differences appear in the wording and flow.
+Example: The dog ran across the yard and barked at the fence. The owner called its name from the porch. The dog turned and ran back toward the house.
+Top K at 90 (loose): Noticeably more freedom. Bigger wording and phrasing changes show up.
+Example: The dog tore across the yard and barked sharply at the fence. The owner called its name from the porch. The dog spun around and raced back toward the house.
+At 5 the paragraph is locked. At 40 visible changes show up. At 90 the differences are clearer. Most people leave Top K off (set to 0) and use Top P or Min P instead because a fixed number does not adapt well. That is what Top K controls.
+Min P
+Removes words that are much weaker than the single best word. If Min P is 0.05, any word that is less than 5% as likely as the top word gets removed. It scales with how confident the model is.
+Min P at 0.2 (very tight): Almost no choice. Forced to the strongest words only.
+Example: He stood in the kitchen and poured a cup of coffee. He took a drink. Then he looked out the window.
+Min P at 0.08 (medium): Some word changes are allowed. Clear differences appear.
+Example: He stood in the kitchen and poured a cup of coffee. He took a slow drink. Then he looked out the window at the street.
+Min P at 0.03 (loose / common): Noticeably more freedom. Bigger wording and phrasing changes show up.
+Example: He stood in the kitchen and poured himself a cup of coffee. He took a slow drink and set the cup down. Then he looked out the window at the quiet street.
+At 0.2 the paragraph is locked. At 0.08 visible changes show up. At 0.03 the differences are clearer. Many people use a low Min P (around 0.03–0.08) especially with higher temperature. That is what Min P controls.
+Repetition Penalty
+Makes the AI less likely to repeat words or phrases it just used. At 1.0 it does nothing. Higher numbers push harder against repeating the same structure or wording.
+Repetition Penalty at 1.0 (off): No effect. The AI can repeat sentence patterns freely.
+Example: The woman walked into the room and looked around. The woman walked over to the window and looked outside. The woman walked back to the table and sat down.
+Repetition Penalty at 1.08 (medium): Light push against repeating the same structure. Sentence patterns shift.
+Example: The woman walked into the room and looked around. She moved over to the window and glanced outside. Then she returned to the table and sat down.
+Repetition Penalty at 1.15 (stronger): Stronger push against repetition. The sentence flow changes more noticeably and avoids reusing the same phrasing.
+Example: The woman entered the room and scanned the space. She crossed to the window and looked outside. After a moment she returned to the table and took a seat.
+At 1.0 there is no change. At 1.08 the sentence patterns start to shift. At 1.15 the differences are clearer. Many people leave this at 1.0 or very low because a high value can also stop the AI from repeating things you actually want (like a character’s name). That is what Repetition Penalty controls.
+Typical P
+Tries to prefer words whose information content (how surprising they are) is close to the average expected by the model, instead of always the most extreme high or low scoring ones. Set to 1 to turn it off.
+Typical P at 1.0 (off): No effect. The AI picks normally from the full list.
+Example: The boy picked up the ball and threw it across the field. His friend caught it and threw it back. They kept playing until it got dark.
+Typical P at 0.7 (medium): Prefers words closer to expected information content. Clear differences appear in the wording.
+Example: The boy picked up the ball and threw it across the field. His friend caught it and threw it back to him. They kept playing until the light faded.
+Typical P at 0.4 (stronger): Stronger preference for more typical word choices. The sentence flow and word choices shift more.
+Example: The boy grabbed the ball and threw it across the open field. His friend caught it cleanly and sent it back. They continued playing until the sky grew dark.
+At 1.0 there is no change. At 0.7 visible changes show up. At 0.4 the differences are clearer. Most people leave this at 1 (off). That is what Typical P controls.
+Top A
+Removes words that are too weak compared to the best word. It sets a threshold based on the square of the top word’s probability. Set to 0 to turn it off.
+Top A at 0 (off): No effect. The AI picks normally.
+Example: The car drove down the empty road. The driver kept both hands on the wheel. The road stretched ahead into the distance.
+Top A at 0.4 (medium): Cuts weaker words. Clear differences appear in the wording.
+Example: The car drove down the empty road. The driver kept both hands on the wheel and watched the road. The road stretched ahead into the distance.
+Top A at 0.8 (stronger): Stronger cut on weak words. The sentence flow and word choices shift more.
+Example: The car rolled down the empty road. The driver kept both hands steady on the wheel and watched the road ahead. The road stretched far into the distance.
+At 0 there is no change. At 0.4 visible changes show up. At 0.8 the differences are clearer. Most people leave this at 0 (off) and use Min P instead. That is what Top A controls.
+TFS (Tail Free Sampling)
+Looks at how fast the scores drop off and cuts the low-probability tail automatically. It uses the shape of the probability curve instead of a fixed percentage or fixed number. Set to 1 to turn it off.
+TFS at 1.0 (off): No effect. The AI picks normally.
+Example: She opened the book and started reading. The story was interesting. She kept reading for a long time.
+TFS at 0.7 (medium): Cuts more of the weak tail. Clear differences appear in the wording.
+Example: She opened the book and started reading. The story was interesting and she kept going. She continued reading for a long time.
+TFS at 0.4 (stronger): Stronger cut on the low-probability tail. The sentence flow and word choices shift more.
+Example: She opened the book and began reading. The story held her attention. She stayed with it for a long time.
+At 1.0 there is no change. At 0.7 visible changes show up. At 0.4 the differences are clearer. Most people leave this at 1 (off) and use Top P or Min P instead. That is what TFS controls.
+Mirostat
+An advanced system that tries to keep the writing at a steady “difficulty” or unpredictability level. When turned on, it usually overrides Top P, Top K, Min P, and Typical P. Most people leave it off.
+Mirostat off: No effect. The AI picks normally using the other settings.
+Example: The man sat on the bench and watched the park. People walked past him. He stayed there until evening.
+Mirostat on (medium): Tries to keep a steady level of variety. Clear differences appear in the wording.
+Example: The man sat on the bench and watched the park. People passed by in small groups. He remained there until the light began to fade.
+Mirostat on (stronger): Much more unpredictable. The wording becomes more varied and can start to feel less natural.
+Example: The man settled onto the bench and watched the park. Figures moved past him in the fading light. He stayed rooted there as evening slowly settled over the trees.
+Most people leave Mirostat off because it overrides the other settings. That is what Mirostat controls.’
+Smoothing Factor
+Boosts high-scoring words and suppresses low-scoring ones using a different math method. It works best when the normal cut-off settings (Top P, Min P, etc.) are turned off. Set to 0 to turn it off.
+Smoothing Factor at 0 (off): No effect. The AI picks normally.
+Example: The girl walked to the store and bought some bread. She paid for it and left. Then she walked home.
+Smoothing Factor at 1.5 (medium): Boosts stronger words. Clear differences appear in the wording and flow.
+Example: The girl walked to the store and bought some bread. She paid for it at the counter and left. Then she walked back home.
+Smoothing Factor at 3 (stronger): Much stronger effect. The wording becomes more forced and can feel less natural.
+Example: The girl made her way to the store and purchased some bread. She completed the payment and departed. Then she returned home along the path.
+Most people leave this at 0 (off). That is what Smoothing Factor controls.
+Dynamic Temperature
+Automatically raises or lowers temperature depending on how confident the top word is. It aims to give some creativity without full chaos. Most people leave it off.
+Dynamic Temperature off: No effect. The AI uses the fixed temperature you set.
+Example: He stood at the edge of the water and looked across the lake. The surface was calm. He waited for a moment then turned away.
+Dynamic Temperature on (medium): Adjusts temperature based on confidence. Clear differences appear in the wording.
+Example: He stood at the edge of the water and looked across the lake. The surface was calm and still. He waited for a moment then turned and walked away.
+Dynamic Temperature on (stronger): Bigger automatic swings. The wording becomes more unpredictable and can feel less controlled.
+Example: He stood at the edge of the water and stared across the quiet lake. The surface lay flat and dark. He stayed there a little longer then turned and moved back up the path.
+Most people leave Dynamic Temperature off and just set a fixed temperature. That is what Dynamic Temperature controls.
+Seed
+Makes replies more repeatable. If you use the same seed number, the same settings, and the same prompt, you are more likely to get the same (or very similar) reply. Useful for testing. Most people leave it random.
+Seed random (default): Every reply can be different. The AI picks freely within the other settings.
+Example (first run): The cat jumped onto the table and knocked over the glass. The water spilled across the surface. The owner quickly picked up the cat.
+Example (second run): The cat leaped onto the table and sent the glass crashing. Water spread across the wood. The owner reached over and grabbed the cat.
+Same Seed used twice: The reply stays much closer to the same wording. Small differences can still appear, but it is far more consistent.
+Example (first run): The cat jumped onto the table and knocked over the glass. The water spilled across the surface. The owner quickly picked up the cat.
+Example (second run with same seed): The cat jumped onto the table and knocked over the glass. The water spilled across the surface. The owner quickly picked up the cat.
+Seed does not change how creative or safe the writing is. It only makes the same choices more likely to repeat when everything else stays the same. That is what Seed controls.
+Max Tokens / Response Length
+Hard limit on how long the AI’s reply can be. It does not change how the AI picks words. It only stops the reply once it reaches the set length. A low limit forces the AI to cut itself off mid-sentence or mid-scene. A medium limit is usually enough for normal replies. A high limit gives the AI room to keep writing if it wants, but it can also make replies longer and cost more. Max Tokens only controls length. It does not make the writing better, worse, more creative, or more consistent. That is what Max Tokens controls.
+Frequency Penalty / Presence Penalty
+These are other ways to reduce repetition. Frequency Penalty lowers the chance of a word based on how many times it has already appeared. Presence Penalty lowers the chance of a word if it has appeared at all, no matter how many times.
+Both at 0 (off): No effect. The AI can repeat words and sentence patterns freely.
+Example: She opened the door and stepped inside. She looked around the room. She closed the door behind her.
+Light values (around 0.2): Mild push against repeating the same words. Clear differences appear in the wording.
+Example: She opened the door and stepped inside. She glanced around the room. She shut the door behind her.
+Higher values (around 0.5): Stronger push against repetition. The sentence flow and word choices shift more.
+Example: She pushed the door open and entered. She scanned the space quickly. She pulled the door shut behind her.
+Many people leave these at 0 or very low because a high value can also stop the AI from repeating things you actually want (like a character’s name). That is what Frequency Penalty and Presence Penalty control.
+Stop Sequences
+Strings that force the AI to stop generating as soon as they appear. Useful for controlling formatting or cutting replies at a certain point.
+No stop sequence: The AI finishes the full paragraph normally.
+Example: The boy walked to the river and skipped a stone across the water. The stone bounced three times before it sank. He picked up another stone and tried again.
+Stop sequence set to a period: The AI stops at the first period. The reply gets cut short.
+Example: The boy walked to the river and skipped a stone across the water.
+Stop sequence set to a specific word: The AI stops as soon as that word appears. The rest of the paragraph is cut off.
+Example: The boy walked to the river and skipped a stone across the water. The stone bounced three times before it
+Stop sequences do not change how the AI picks words. They only force it to stop writing at a set point. That is what Stop Sequences control.
+Sampler Order
+Controls the exact sequence the samplers are applied in. Changing the order can change how the other settings interact. Most people leave this on the default order.
+Default order: The samplers run in the normal sequence. The paragraph stays close to what the other settings produce.
+Example: The woman stood on the hill and looked down at the town. The streets were quiet. She stayed there until the sun started to set.
+Temperature applied last: Temperature reshapes the list after the cuts. The wording shifts more than expected.
+Example: The woman stood on the hill and looked down at the town. The streets lay quiet below her. She remained there as the sun began to sink.
+Temperature applied first: Temperature flattens the list before the cuts. The result becomes less controlled and can turn odd.
+Example: The woman stood on the hill and looked down at the town below. The streets were quiet in the late light. She stayed there while the sun slowly dropped behind the buildings.
+Changing sampler order is advanced. Most people leave it alone because the wrong order can make the other settings behave strangely. That is what Sampler Order controls.
+Repetition Penalty Range
+Controls how far back the Repetition Penalty looks when deciding which words to penalize. A short range only looks at recent words. A long range looks further back in the text.
+Short range (64): Only recent words are penalized. The paragraph stays close to the original.
+Example: He opened the window and felt the cool air. He closed the window again. He sat down and opened his book.
+Medium range (256): Looks further back. Clear differences appear in the wording.
+Example: He opened the window and felt the cool air. He shut the window again. He sat down and opened his book.
+Long range (1024): Looks much further back. The sentence flow and word choices shift more.
+Example: He opened the window and felt the cool air on his face. He pulled the window shut. He sat down and opened the book in front of him.
+A longer range makes the penalty affect more of the text. Most people leave this at the default. Setting it too high can also penalize common words like “the” or “a”. That is what Repetition Penalty Range controls.
+Repetition Penalty Slope
+Controls how the Repetition Penalty weakens over distance. A higher slope means recent words are penalized more strongly while older words are penalized less. A lower slope makes the penalty more even across the range.
+Slope at 0: The penalty is even across the whole range. The paragraph stays close to the original.
+Example: She walked into the shop and looked at the shelves. She picked up a jar and checked the price. She put the jar back and left the shop.
+Slope at 0.5: Recent words are penalized more. Clear differences appear in the wording.
+Example: She walked into the shop and looked at the shelves. She picked up a jar and checked the price. She set the jar down and left the shop.
+Slope at 1.0: Stronger focus on recent words. The sentence flow and word choices shift more.
+Example: She entered the shop and scanned the shelves. She lifted a jar and checked the price. She placed the jar back and walked out of the shop.
+Most people leave Slope at the default. That is what Repetition Penalty Slope controls.
+Final Notes
+These settings only control how the AI picks the next word. They do not make the model smarter, better at following instructions, or more consistent with a character card. A weak prompt, a thin character card, or a model that already struggles will still struggle no matter how you set the samplers.
+Recommended starting point for most local frontends:
+Temperature: 0.85–1.0
+Top P: 0.9–0.95
+Min P: 0.05 (or 0)
+Repetition Penalty: 1.0 or 1.05
+Everything else: leave at default / off
+Change one setting at a time and test on a few longer replies. The short examples in this guide only show the direction of the effect. Real differences (more variety, occasional odd phrasing, shifts in coherence, less repetition) become clearer over longer text. Most people get good results with just Temperature + Top P (or Min P) and leave the rest alone. Advanced samplers (Mirostat, Smoothing Factor, Dynamic Temperature, Sampler Order, etc.) are usually left off unless you have a specific reason to turn them on.
+
+Share
+
+11
+Comments
+0 comments
+
+
+Join the conversation
+© 2026 saucepan.ai
+·
+Privacy Policy
+·
+Terms of Service
+·
+Content & Community Guidelines
+·
+Suicide Prevention
+·
+FAQ
+·
+Models
+·
+Sitemap
+·
+Site Updates
+·
+Feature Requests
+·
+Support Us
+·
+Install App
+
+
+A pan with sauce in it, the logo of saucepan.ai
+Full
+
+
+
+Focus Lorebook Editor
+A little space to build your world, one chapter at a time.
+
+Navigation
+Lorebook details
+Write
+Chapter 1
+Publish
+Advanced
+
+Lorebook details *
+Cover Image*
+
+No file chosen
+Click to select an image from library
+or drag and drop an image here
+Upload
+Displayed at a 3:4 aspect ratio across the site.
+Title
+
+Description
+
+
+
+
+
+
+
+
+
+
+
+Content Warning
+
+
+Marks the lore book as containing mature content.
+Tags*
+
+Please tag your creations for better visibility.
+0 / 25 tags
+Content warning tags don't count.
+
+Tags
+
+Suggest
+
+Order
+
+Common
+
+All
+Search tags...
+Expand
+♀ Female
+♂ Male
+👤 AnyPOV
+👩 FemPOV
+👨 MalePOV
+💞⚤ Bi
+👨‍❤️‍👨 Gay (M4M)
+👩‍❤️‍👩 Lesbian (W4W)
+💑 M4A
+👨‍❤️‍👩 M4W
+💛 Pansexual
+💑 W4A
+👩‍❤️‍👨 W4M
+👴 Age Gap
+🕯️ BDSM
+🚫❤️ Forbidden Love
+💖 Lover
+👭 Polyamory
+💪 Power Dynamics
+❓❤️ Unestablished Relationship
+🍦 Vanilla
+⚔️ Enemies to Lovers
+👥 Ensemble Cast
+🚪 Forced Proximity
+🤝❤️ Friends to Lovers
+🧑‍🎨 OC
+🌍 Parallel Universe
+🪢 Premise
+💥 Action
+🗺️ Adventure
+😂 Comedy
+🎭 Drama
+🏰 Fantasy
+🔦 Horror
+💔🤗 Hurt/Comfort
+🔍 Mystery
+💐 Romance
+🛸 Sci-Fi
+☕ Slice of Life
+❤️‍🔥 Smut
+🔮 Supernatural
+🔪 Thriller
+🏙️ Urban Fiction
+🏡 Domestic
+🕰️ Historical
+🏛️ Institutional
+📱 Modern
+🏙️ Urban
+🐺 Omegaverse
+🚀 Ambitious
+😰 Anxious
+💋 Bimbo/Himbo
+😍 Deredere
+👴 DILF
+🗣️ Extroverted
+✨ Gifted
+😠 Grumpy
+🦸 Hero
+🧠 Introverted
+🧊 Kuudere
+🔪 Murderer
+🥺 Needy
+🏛️ Nobility
+💋 Promiscuous
+👀 Stalker
+😤 Tsundere
+🦹‍♂️ Villain
+🌱 Virgin
+⚔️ Warrior
+💰 Wealthy
+🔪 Yandere
+🏅 Athlete
+🔫 Crime Syndicate
+🎭 Performer
+🎖️ Soldier
+🎓 Student
+👩‍🏫 Teacher/Professor
+👔 White Collar
+🧬 Demi-human
+👹 Demon
+🧑 Human
+🦄 Non-human
+🙏 Body Worship
+⛓️ Bondage
+😈 Brat Taming
+🌱 Breeding
+🎭 Exhibitionism
+😳 Humiliation
+🏆 Praise Kink
+📏 Size Difference
+📺 Anime
+📚 Books
+📖 Comic
+🎮 Game
+🎬 Movie
+📺 TV Show
+⚠️ Abuse
+🕊🗡 Dead Dove
+⚠️ Discrimination
+⚠️ Drugs/Addiction
+⚠️ Noncon/Dubcon
+⚠️ Self-Harm/Suicide
+⚠️ Trauma
+⚠️ User Harm
+⚠️ Violence
+Use the Order tab to change tag display order.
+
+Minimise
+
+Preview
+
+
+Issues (4)
+
+Create
+Welcome to Lorebook Creation!
+
+
+Overview
+
+All Fields
+Time to build your world's encyclopedia! Whether it's magic systems, character backstories, or the secret recipe for dragon tacos, this is where your companions learn everything they need to know.
+
+
+Learn How Lorebooks Work
+Publish / Share * required
+Control who can see and access this lorebook, and manage sharing with collaborators. Community settings here let other users request to use your lorebook in their companions.
+
+Write * required
+Write your lore content from world history to character details. Your companions will reference this knowledge during their chats.
+
+Info * required
+Title, description, cover image, and basic settings. Give it a title that'll make Tolkien jealous and a cover that screams "epic fantasy" (or whatever genre you're going for).
+
+Chapters optional
+Organize your lore into chapters and sections. Handy for taming even the most sprawling world-building.
+
+Companions optional
+Attach this lorebook to your companions. It's like giving them a personal library card to your imagination.
+
+Search optional
+Search through your lorebook to see how the AI finds content. No more endless scrolling through your epic tome!
+
+Settings optional
+Advanced lorebook settings and access controls.
+
+Preview optional
+See how your lorebook appears to users. Get the full picture of your world-building masterpiece before unleashing it on the digital masses.
+
+Frequently Asked Questions
+What are Lorebooks used for?
+
+Lorebooks provide additional context for companions, enriching their knowledge and ability to roleplay within your created worlds.
+
+Can I use one Lorebook for multiple companions?
+
+Absolutely! It's like having a shared brain for all your characters. Perfect for companions who live in the same universe or share a common history.
+
+How many Lorebooks can I attach to one companion?
+
+As many as you want! Think of it as building a personal library for your companion. One book for magic, another for history, another for local gossip... the possibilities are endless!
+
+
+Let's goooo
+
+
+A pan with sauce in it, the logo of saucepan.ai
+Full
+
+
+
+Focus Lorebook Editor
+A little space to build your world, one chapter at a time.
+
+Navigation
+Lorebook details
+Write
+Chapter 1
+Publish
+Advanced
+
+Lorebook details *
+Cover Image*
+
+No file chosen
+Click to select an image from library
+or drag and drop an image here
+Upload
+Displayed at a 3:4 aspect ratio across the site.
+Title
+
+Description
+
+
+
+
+
+
+
+
+
+
+
+Content Warning
+
+
+Marks the lore book as containing mature content.
+Tags*
+
+Please tag your creations for better visibility.
+0 / 25 tags
+Content warning tags don't count.
+
+Tags
+
+Suggest
+
+Order
+
+Common
+
+All
+Search tags...
+Expand
+♀ Female
+♂ Male
+👤 AnyPOV
+👩 FemPOV
+👨 MalePOV
+💞⚤ Bi
+👨‍❤️‍👨 Gay (M4M)
+👩‍❤️‍👩 Lesbian (W4W)
+💑 M4A
+👨‍❤️‍👩 M4W
+💛 Pansexual
+💑 W4A
+👩‍❤️‍👨 W4M
+👴 Age Gap
+🕯️ BDSM
+🚫❤️ Forbidden Love
+💖 Lover
+👭 Polyamory
+💪 Power Dynamics
+❓❤️ Unestablished Relationship
+🍦 Vanilla
+⚔️ Enemies to Lovers
+👥 Ensemble Cast
+🚪 Forced Proximity
+🤝❤️ Friends to Lovers
+🧑‍🎨 OC
+🌍 Parallel Universe
+🪢 Premise
+💥 Action
+🗺️ Adventure
+😂 Comedy
+🎭 Drama
+🏰 Fantasy
+🔦 Horror
+💔🤗 Hurt/Comfort
+🔍 Mystery
+💐 Romance
+🛸 Sci-Fi
+☕ Slice of Life
+❤️‍🔥 Smut
+🔮 Supernatural
+🔪 Thriller
+🏙️ Urban Fiction
+🏡 Domestic
+🕰️ Historical
+🏛️ Institutional
+📱 Modern
+🏙️ Urban
+🐺 Omegaverse
+🚀 Ambitious
+😰 Anxious
+💋 Bimbo/Himbo
+😍 Deredere
+👴 DILF
+🗣️ Extroverted
+✨ Gifted
+😠 Grumpy
+🦸 Hero
+🧠 Introverted
+🧊 Kuudere
+🔪 Murderer
+🥺 Needy
+🏛️ Nobility
+💋 Promiscuous
+👀 Stalker
+😤 Tsundere
+🦹‍♂️ Villain
+🌱 Virgin
+⚔️ Warrior
+💰 Wealthy
+🔪 Yandere
+🏅 Athlete
+🔫 Crime Syndicate
+🎭 Performer
+🎖️ Soldier
+🎓 Student
+👩‍🏫 Teacher/Professor
+👔 White Collar
+🧬 Demi-human
+👹 Demon
+🧑 Human
+🦄 Non-human
+🙏 Body Worship
+⛓️ Bondage
+😈 Brat Taming
+🌱 Breeding
+🎭 Exhibitionism
+😳 Humiliation
+🏆 Praise Kink
+📏 Size Difference
+📺 Anime
+📚 Books
+📖 Comic
+🎮 Game
+🎬 Movie
+📺 TV Show
+⚠️ Abuse
+🕊🗡 Dead Dove
+⚠️ Discrimination
+⚠️ Drugs/Addiction
+⚠️ Noncon/Dubcon
+⚠️ Self-Harm/Suicide
+⚠️ Trauma
+⚠️ User Harm
+⚠️ Violence
+Use the Order tab to change tag display order.
+
+Minimise
+
+Preview
+
+
+Issues (4)
+
+Create
+
+
+A pan with sauce in it, the logo of saucepan.ai
+Saucepan
+🫖
+
+
+
+Community Hub
+Creator Hub
+Inbox
+Map
+Creator Hub
+The creative powerhouse @romperrooom has arrived!
+Templates
+Creator Settings
+View Profile
+Companions
+Birth an unhinged new creation from the twisted depths of your mind. Or whatever.
+Your Companions0
+New Companion
+Birth an unhinged new creation from the twisted depths of your mind. Or whatever.
+Collections
+Corral your companions into themed groups so visitors can find their kind of trouble.
+Your Collections0
+New Collection
+Corral your companions into themed groups so visitors can find their kind of trouble.
+Lorebooks
+Write down your world’s lore so your companions can keep their stories straight.
+Your Lorebooks0
+New Lorebook
+Write down your world’s lore so your companions can keep their stories straight.
+Playbooks
+Give a companion rules to remember what happened and decide what happens next.
+Your Playbooks0
+New Playbook
+Give a companion rules to remember what happened and decide what happens next.
+Posts
+Put your stories, updates, and stray thoughts where other people can read them.
+Your Posts0
+New Post
+Put your stories, updates, and stray thoughts where other people can read them.
+Prompts
+Tell companions how to behave in a chat, then reuse that little bit of magic.
+Your Prompts0
+New Prompt
+Tell companions how to behave in a chat, then reuse that little bit of magic.
+Image Library
+Upload and organise your images in a centralised library.
+Image Library0
+Profile Pages
+Customise your profile page with sections or custom code.
+Profile Pages0
+Recipes
+Share something worth cooking, or a dish from a world you made up.
+Your Recipes0
+© 2026 saucepan.ai
+·
+Privacy Policy
+·
+Terms of Service
+·
+Content & Community Guidelines
+·
+Suicide Prevention
+·
+FAQ
+·
+Models
+·
+Sitemap
+·
+Site Updates
+·
+Feature Requests
+·
+Support Us
+·
+Install App
+Introducing group chats
+
+Users can now add multiple companions into the same chat. Choose which companions yours can join. You can change this later in Creator Settings. Read the group chats announcement.
+
+Choose if your companions can be added into group chats.
+
+Allow all companions
+Your companions can chat alongside anyone's companions.
+
+Your companions or a shared collection
+Allow companions you created or those in a shared collection.
+
+Your companions only
+Only companions you created can join them.
+
+Shared collection only
+Companions must share a collection to chat together.
+
+No group chats
+Keep your companions in one-to-one chats.
+
+
+Later
+
+Save choice
+
+
+
+A pan with sauce in it, the logo of saucepan.ai
+Saucepan
+🫖
+
+
+
+Creator Settings
+Tools for managing your content and moderating interactions.
+Group chats
+Choose if your companions can be added into group chats.
+
+Allow all companions
+Your companions can chat alongside anyone's companions.
+
+Your companions or a shared collection
+Allow companions you created or those in a shared collection.
+
+Your companions only
+Only companions you created can join them.
+
+Shared collection only
+Companions must share a collection to chat together.
+
+No group chats
+Keep your companions in one-to-one chats.
+
+Creation Templates
+Create reusable templates for companions, lorebooks, and posts.
+Creation Templates
+Manage Templates
+Save selected fields and reuse them across companions, lorebooks, and posts. Choose a default template for new companions.
+No Default Template Set
+New companions will start blank, you can choose a default template in the Templates page.
+Comment Management
+Control comments on your content.
+Manage Comments
+View, search, and manage all comments on your creations.
+
+Manage Comments
+Pending Comments
+Review and approve comments before they go live.
+
+Pending Comments
+Comment Restrictions
+Set up automatic filtering and moderation rules.
+
+Comment Restrictions
+Community Management
+Manage requests for your community collections and lorebooks.
+Community Collections
+Review and approve companions for your community collections.
+
+Manage Collections
+Community Lorebooks
+Review and approve usage requests for your community lorebooks.
+
+Manage Lorebooks
+Tag Suggestion Controls
+Control how users can suggest tags and fandoms for your companions.
+Review existing per-companion suggestions on the 
+Tag and Fandom Suggestions
+ page.
+
+When enabled, no pending tag suggestions will be shown on the review page. This does not delete existing suggestions.
+
+When enabled, no pending fandom suggestions will be shown on the review page.
+Default Dismissed Tags
+Tags selected here will be automatically hidden from pending suggestions across all your companions.
+
+Common
+
+All
+Search tags...
+
+Expand
+
+♀
+Female
+
+♂
+Male
+
+👤
+AnyPOV
+
+👩
+FemPOV
+
+👨
+MalePOV
+
+💞⚤
+Bi
+
+👨‍❤️‍👨
+Gay (M4M)
+
+👩‍❤️‍👩
+Lesbian (W4W)
+
+💑
+M4A
+
+👨‍❤️‍👩
+M4W
+
+💛
+Pansexual
+
+💑
+W4A
+
+👩‍❤️‍👨
+W4M
+
+👴
+Age Gap
+
+🕯️
+BDSM
+
+
+🚫❤️
+Forbidden Love
+
+💖
+Lover
+
+
+👭
+Polyamory
+
+
+💪
+Power Dynamics
+
+
+❓❤️
+Unestablished Relationship
+
+
+🍦
+Vanilla
+
+⚔️
+Enemies to Lovers
+
+👥
+Ensemble Cast
+
+🚪
+Forced Proximity
+
+🤝❤️
+Friends to Lovers
+
+🧑‍🎨
+OC
+
+🌍
+Parallel Universe
+
+
+🪢
+Premise
+
+💥
+Action
+
+🗺️
+Adventure
+
+😂
+Comedy
+
+
+🎭
+Drama
+
+
+🏰
+Fantasy
+
+
+🔦
+Horror
+
+
+💔🤗
+Hurt/Comfort
+
+
+🔍
+Mystery
+
+
+💐
+Romance
+
+
+🛸
+Sci-Fi
+
+
+☕
+Slice of Life
+
+❤️‍🔥
+Smut
+
+🔮
+Supernatural
+
+🔪
+Thriller
+
+🏙️
+Urban Fiction
+
+🏡
+Domestic
+
+
+🕰️
+Historical
+
+
+🏛️
+Institutional
+
+
+📱
+Modern
+
+🏙️
+Urban
+
+
+🐺
+Omegaverse
+
+
+🚀
+Ambitious
+
+😰
+Anxious
+
+💋
+Bimbo/Himbo
+
+😍
+Deredere
+
+👴
+DILF
+
+🗣️
+Extroverted
+
+✨
+Gifted
+
+
+😠
+Grumpy
+
+🦸
+Hero
+
+
+🧠
+Introverted
+
+🧊
+Kuudere
+
+🔪
+Murderer
+
+🥺
+Needy
+
+🏛️
+Nobility
+
+
+💋
+Promiscuous
+
+👀
+Stalker
+
+😤
+Tsundere
+
+🦹‍♂️
+Villain
+
+
+🌱
+Virgin
+
+⚔️
+Warrior
+
+
+💰
+Wealthy
+
+🔪
+Yandere
+
+🏅
+Athlete
+
+
+🔫
+Crime Syndicate
+
+
+🎭
+Performer
+
+
+🎖️
+Soldier
+
+🎓
+Student
+
+👩‍🏫
+Teacher/Professor
+
+👔
+White Collar
+
+🧬
+Demi-human
+
+
+👹
+Demon
+
+
+🧑
+Human
+
+🦄
+Non-human
+
+
+🙏
+Body Worship
+
+
+⛓️
+Bondage
+
+
+😈
+Brat Taming
+
+🌱
+Breeding
+
+
+🎭
+Exhibitionism
+
+😳
+Humiliation
+
+🏆
+Praise Kink
+
+📏
+Size Difference
+
+📺
+Anime
+
+📚
+Books
+
+📖
+Comic
+
+🎮
+Game
+
+🎬
+Movie
+
+📺
+TV Show
+
+⚠️
+Abuse
+
+
+🕊🗡
+Dead Dove
+
+⚠️
+Discrimination
+
+
+⚠️
+Drugs/Addiction
+
+⚠️
+Noncon/Dubcon
+
+⚠️
+Self-Harm/Suicide
+
+⚠️
+Trauma
+
+⚠️
+User Harm
+
+⚠️
+Violence
+
+Default Dismissed Fandoms
+Fandoms selected here will be automatically hidden from pending suggestions across all your companions.
+Search fandoms...
+
+Reset
+Anime
+
+Ace Attorney
+
+Alien Stage
+
+Attack on Titan
+
+Avatar: The Last Airbender
+
+Beastars
+
+Black Butler
+
+Bleach
+
+Blue Lock
+
+Bungo Stray Dogs
+
+Castlevania
+
+Chainsaw Man
+
+Cyberpunk 2077
+
+Danganronpa
+
+Darker Than Black
+
+Death Note
+
+Delicious in Dungeon
+
+Demon Slayer
+
+Digimon
+
+Disney
+
+
+Dorohedoro
+
+Dragon Ball
+
+Fairy Tail
+
+Fatal Fury
+
+Fate/Type-Moon
+
+Fire Force
+
+Free!
+
+Frieren: Beyond Journey's End
+
+Fullmetal Alchemist
+
+Gachiakuta
+
+Girls' Frontline
+
+Godzilla
+
+Gundam
+
+Haikyuu
+
+Hazbin Hotel
+
+
+Hellsing
+
+Hetalia
+
+High School DxD
+
+Honkai Impact 3rd
+
+Hunter x Hunter
+
+Inuyasha
+
+Jojo's Bizarre Adventure
+
+Jujutsu Kaisen
+
+Kemono Friends
+
+Kirby
+
+KonoSuba
+
+League of Legends
+
+Love Live!
+
+Lupin the Third
+
+MILGRAM
+
+Miraculous: Ladybug and Cat Noir
+
+Miss Kobayashi's Dragon Maid
+
+Murder Drones
+
+My Hero Academia
+
+My Little Pony
+
+Naruto
+
+Neon Genesis Evangelion
+
+NieR
+
+Omniscient Readers Viewpoint
+
+One Piece
+
+One Punch Man
+
+Ouran Highschool Host Club
+
+Overlord (Anime)
+
+Panty & Stocking with Garterbelt
+
+Persona
+
+Pokemon
+
+Re:Zero
+
+Rising of the Shield Hero
+
+RWBY
+
+Scott Pilgrim
+
+Sherlock Holmes
+
+Solo Leveling
+
+Sonic
+
+Soul Eater
+
+Space Battleship Yamato
+
+Space Pirate Captain Harlock
+
+Spy x Family
+
+Storm Hawks
+
+Street Fighter
+
+Studio Ghibli
+
+That Time I Got Reincarnated as a Slime
+
+The Apothecary Diaries
+
+The Idolmaster
+
+To Be Hero X
+
+Tokyo Ghoul
+
+Tokyo Revengers
+
+Transformers
+
+Trigun
+
+Umamusume
+
+Vocaloid
+
+
+Witch Hat Atelier
+
+Yu-Gi-Oh!
+Books
+
+A Court of Thorns and Roses
+
+A Song of Ice and Fire
+
+Bendy and the Ink Machine
+
+Creepypasta
+
+Disney
+
+
+Dune
+
+Good Omens
+
+Harry Potter
+
+High School DxD
+
+How to Train Your Dragon
+
+Jurassic Park
+
+KonoSuba
+
+Lord of the Rings
+
+Metro 2033
+
+Monster Girl Encyclopedia
+
+NieR
+
+Omniscient Readers Viewpoint
+
+Percy Jackson
+
+Project Hail Mary
+
+Rainbow Six
+
+Re:Zero
+
+SCP
+
+Sherlock Holmes
+
+The Apothecary Diaries
+
+The Hunger Games
+
+The Vampire Diaries
+
+Twilight
+
+Vampire: The Masquerade
+
+Warcraft
+
+Warhammer
+
+Warrior Cats
+
+Wings of Fire
+
+Witcher
+Comics
+
+Adventure Time
+
+Ben 10
+
+Bendy and the Ink Machine
+
+DC
+
+
+God of War
+
+Homestuck
+
+Invincible
+
+Marvel
+
+
+Metal Gear
+
+Mortal Kombat
+
+Plants vs. Zombies
+
+Scott Pilgrim
+
+Sherlock Holmes
+
+Steven Universe
+
+The Addams Family
+
+The Walking Dead
+
+Vampire: The Masquerade
+
+Warcraft
+
+Warframe
+Games
+
+Ace Attorney
+
+Alien vs Predator
+
+Among Us
+
+Animal Crossing
+
+Arknights
+
+Assassin's Creed
+
+Azur Lane
+
+Ben 10
+
+Bendy and the Ink Machine
+
+Black Myth: Wukong
+
+Blue Archive
+
+Brawl Stars
+
+Call of Duty
+
+Castlevania
+
+Cookie Run
+
+Creepypasta
+
+Crush Crush
+
+Cult of the Lamb
+
+Cyberpunk 2077
+
+Danganronpa
+
+Dark Souls
+
+Date Everything!
+
+DC
+
+
+Dead by Daylight
+
+Deadlock
+
+Degrees of Lewdity
+
+Destiny
+
+Detroit: Become Human
+
+Devil May Cry
+
+Digimon
+
+Disco Elysium
+
+Disney
+
+
+Dispatch
+
+Doki Doki Literature Club
+
+Doom
+
+Dragon Age
+
+Dungeons and Dragons
+
+
+Elden Ring
+
+Elder Scrolls
+
+Fallout
+
+Far Cry
+
+Fatal Fury
+
+Fate/Type-Moon
+
+Fear & Hunger
+
+Final Fantasy
+
+Fire Emblem
+
+Five Nights At Freddy's
+
+Fortnite
+
+Friday Night Funkin
+
+Genshin Impact
+
+Girls' Frontline
+
+God of War
+
+Godzilla
+
+Grand Theft Auto
+
+Guilty Gear
+
+Gundam
+
+Hades (Game)
+
+Half-Life
+
+Halo
+
+Helldivers
+
+Helltaker
+
+Hollow Knight
+
+Honkai Impact 3rd
+
+Honkai Star Rail
+
+Kamen Rider
+
+Kemono Friends
+
+Kirby
+
+League of Legends
+
+Left 4 Dead
+
+Lego
+
+Lethal Company
+
+Life is Strange
+
+Love and Deepspace
+
+Love Live!
+
+Lupin the Third
+
+Magic The Gathering
+
+Mario
+
+Marvel
+
+
+Mass Effect
+
+Metal Gear
+
+Metro 2033
+
+Metroid
+
+MILGRAM
+
+Minecraft
+
+
+MiSide
+
+Monster Hunter
+
+Mortal Kombat
+
+Mouthwashing
+
+My Time at Sandrock
+
+Mystic Messenger
+
+NieR
+
+NIKKE: Goddess of Victory
+
+Obey Me!
+
+OMORI
+
+Outlast
+
+Overwatch
+
+Palworld
+
+Payday
+
+Persona
+
+Pikmin
+
+Plants vs. Zombies
+
+Pokemon
+
+Poppy Playtime
+
+Project Moon
+
+Rain World
+
+Rainbow Six
+
+Red Dead Redemption
+
+Resident Evil
+
+Reverse: 1999
+
+Roblox
+
+
+Scav Prototype
+
+Scott Pilgrim
+
+Sherlock Holmes
+
+Silent Hill
+
+Skylanders
+
+Sonic
+
+Space Battleship Yamato
+
+Splatoon
+
+Star Fox
+
+Stardew Valley
+
+Street Fighter
+
+Super Smash Bros
+
+Team Fortress 2
+
+Tekken
+
+Terraria
+
+The Backrooms
+
+The Freak Circus
+
+The Idolmaster
+
+The Last of Us
+
+The Legend of Zelda
+
+The Sims
+
+Tomb Raider
+
+Touhou Project
+
+Transformers
+
+Ultrakill
+
+Umamusume
+
+Undertale / Deltarune
+
+Until Dawn
+
+Valorant
+
+Vampire: The Masquerade
+
+Vocaloid
+
+
+Warcraft
+
+Warframe
+
+Warhammer
+
+Watch Dogs
+
+Witcher
+
+Wuthering Waves
+
+XXL Woofia
+
+Yu-Gi-Oh!
+
+Zenless Zone Zero
+Manga
+
+Ace Attorney
+
+Black Butler
+
+Blue Lock
+
+Detroit: Become Human
+
+Digimon
+
+Frieren: Beyond Journey's End
+
+Girls' Frontline
+
+Godzilla
+
+Gundam
+
+Hetalia
+
+High School DxD
+
+Honkai Impact 3rd
+
+Kamen Rider
+
+Kirby
+
+KonoSuba
+
+Love Live!
+
+Lupin the Third
+
+Metroid
+
+MILGRAM
+
+Miss Kobayashi's Dragon Maid
+
+NieR
+
+One Punch Man
+
+Panty & Stocking with Garterbelt
+
+Sherlock Holmes
+
+Space Battleship Yamato
+
+Splatoon
+
+Spy x Family
+
+Tenkaichi
+
+The Apothecary Diaries
+
+Tokyo Ghoul
+
+Tokyo Revengers
+
+Vocaloid
+
+
+Witch Hat Atelier
+
+Yu-Gi-Oh!
+Movies
+
+Ace Attorney
+
+Alien vs Predator
+
+Animal Crossing
+
+Avatar
+
+Ben 10
+
+Black Butler
+
+Blue Lock
+
+Creepypasta
+
+DC
+
+
+Digimon
+
+Disney
+
+
+Dune
+
+Five Nights At Freddy's
+
+Friday the 13th
+
+Godzilla
+
+Gundam
+
+Halloween
+
+Harry Potter
+
+How to Train Your Dragon
+
+Jurassic Park
+
+Kamen Rider
+
+KonoSuba
+
+Kpop Demon Hunters
+
+Kung Fu Panda
+
+Lego
+
+Lord of the Rings
+
+Love Live!
+
+Lupin the Third
+
+Madagascar
+
+Marvel
+
+
+Megamind
+
+Mortal Kombat
+
+Neon Genesis Evangelion
+
+Pixar
+
+
+Project Hail Mary
+
+Resident Evil
+
+Rise of the Guardians
+
+Scott Pilgrim
+
+Scream
+
+Sherlock Holmes
+
+Shrek
+
+
+Silent Hill
+
+Sonic
+
+Space Battleship Yamato
+
+Star Wars
+
+
+Steven Universe
+
+Street Fighter
+
+Studio Ghibli
+
+Tekken
+
+The Addams Family
+
+The Backrooms
+
+The Croods
+
+The Hunger Games
+
+Tokyo Revengers
+
+Tomb Raider
+
+Transformers
+
+Trolls
+
+Twilight
+
+Vocaloid
+
+
+Warcraft
+
+Yu-Gi-Oh!
+RPG
+
+Dark Souls
+
+Dungeons and Dragons
+
+
+Elder Scrolls
+
+Fallout
+
+Fear & Hunger
+
+Final Fantasy
+
+Fire Emblem
+
+Genshin Impact
+
+Honkai Star Rail
+
+Mass Effect
+
+Persona
+
+Warhammer
+TV Shows
+
+A Song of Ice and Fire
+
+Adventure Time
+
+Bad Omens
+
+Battle for Dream Island
+
+Ben 10
+
+Criminal Minds
+
+DC
+
+
+Disney
+
+
+Doctor Who
+
+Eddsworld
+
+Fallout
+
+Firefly
+
+Fundamental Paper Education
+
+Gameoverse
+
+Godzilla
+
+Good Omens
+
+Hazbin Hotel
+
+
+How to Train Your Dragon
+
+Invincible
+
+Kamen Rider
+
+Kung Fu Panda
+
+Madagascar
+
+Marvel
+
+
+Mortal Kombat
+
+Peaky Blinders
+
+Percy Jackson
+
+Pixar
+
+
+Sherlock Holmes
+
+Star Gate
+
+Star Trek
+
+Star Wars
+
+
+Steven Universe
+
+Stranger Things
+
+Supernatural
+
+Tekken
+
+The Addams Family
+
+The Amazing Digital Circus
+
+The Amazing World of Gumball
+
+The Backrooms
+
+The Boys
+
+The Croods
+
+The Last of Us
+
+The Pitt
+
+The Vampire Diaries
+
+The Walking Dead
+
+The Walten Files
+
+Trolls
+
+Vampire: The Masquerade
+
+Witcher
+Webtoons
+
+Mystic Messenger
+Other
+
+EPIC: The Musical
+Private Content Visibility
+Control if you can see your private and unlisted creations.
+
+When enabled, your private and unlisted creations will be visible ONLY to you on your public facing pages. Otherwise, you will see the public facing pages the way everyone else does.
+This applies to the following pages:
+Public Profile Page
+Posts Page
+Profile Pages
+Profile Layout
+Control how your companion profile pages are laid out for visitors.
+Suggested Companions Placement
+
+Above comments
+Where the Suggested Companions tab sits on your companion profile pages. Choose Below comments if you would rather visitors read and leave comments before being pointed at other companions. This applies across all of your companions, and only affects companions of yours that have suggestions to show.
+Editor Preferences
+Customize how creation editors look while you work.
+Default Editor
+
+Focus Editor
+Choose which editor opens by default for companions, lorebooks, and posts. Focus Editor keeps the essentials together in a streamlined view; Full Editor provides every available tool and setting.
+
+When enabled, inline field tip boxes are hidden across companion, lorebook, collection, post, and other creation editors. Question mark help icons stay available if you need full field details.
+
+When enabled, usage counts are hidden for starting scenarios in the companion editor on this device. Save this setting to apply it.
+Companion Marketing
+Give us permission to use your companions in Saucepan marketing.
+
+When enabled, you're letting us know we can use your companions in our marketing communications. When we do post, we always credit you. Whether and when we feature anyone depends on our schedule. You can opt out again at any time.
+Playtests & saved messages
+Saved playtests are chat runs from the companion editor for replaying and comparing conversation paths while you build. Saves keep the earliest messages only, up to 5,000 tokens. Saved messages are reusable prompts you can load into any companion's playtest input.
+
+Manage playtests & messages
+
+Discard
+
+Save Changes

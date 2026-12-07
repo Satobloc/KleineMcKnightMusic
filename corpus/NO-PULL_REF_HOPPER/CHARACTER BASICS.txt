@@ -1,0 +1,363 @@
+Welcome to Companion Creation!
+
+
+Overview
+
+All Fields
+Every editable field in this editor, grouped by tab. Expand a field to read its help text.
+
+Core
+
+Information
+The core character definition that shapes how your Companion thinks, feels, and responds. All information here is sent to the LLM as context. Use the Character Creator button if you need a starting template.
+
+Supports
+
+Template variables
+Time and companion variables
+
+Is your Companion NSFW?
+Spicy 🌶️ means sexual content. If you see this icon, please do not show the tagged content to your coworkers or grandmother. Unless they're into it. Violence, gore, and other non-sexual themes are not Spicy. Use content warning tags, and mark disturbing images as Extra Spicy.
+
+
+Name
+The name your Companion identifies most strongly with. This is used in chat context and shapes how the Companion refers to itself. You can add nicknames in the Information field below.
+
+Profile
+
+Custom banner image
+Upload a custom banner for the companion profile. If you do not upload one, the profile uses the banner from your first linked private collection. Community collections do not apply.
+
+
+Description
+A longer description shown on the companion's profile page. The LLM will not see this. It is for human readers only. Write everything you want a user to know about your Companion.
+
+Supports
+
+Template variables
+Time and companion variables
+Markdown formatting
+Links
+
+Display Name
+An optional display name shown in search results and on the profile page. If left blank, the name from the Core tab is used.
+
+
+Extra Spicy
+Extra spicy marks the profile image as containing nudity, sexual content, gore, body horror, or other disturbing imagery. The image will be blurred by default. This applies to the image alone, so you can mark a non-Spicy companion's image as Extra Spicy.
+
+
+Extra Spicy / Extra Blurred
+Marks the profile banner as extra spicy (extra blurred). The banner is blurred more heavily than usual and viewers cannot unblur it, unlike extra spicy portraits. You can also use this just to blur the banner if you want a softer hero image without marking sexual or disturbing content.
+
+
+Fandoms
+Link up to 3 fandoms that this companion belongs to. Fandoms help users discover your work.
+
+
+Hide profile banner entirely
+When enabled, no banner strip is shown on the companion profile, even if a linked collection has a banner image.
+
+
+Preview
+A very brief summary shown in search results and cards. The LLM does not see this field. It is only for discovery and profile display.
+
+Supports
+
+Template variables
+Time and companion variables
+
+Profile page banner
+An optional wide image displayed at the top of your companion's public profile page.
+
+
+Profile Picture
+This picture is displayed in the portrait window when chatting with your Companion. If you set up portraits, those take priority over this image. It also appears in search results and on the profile page.
+
+
+Tags
+Tags help users find your companion through search and browsing. Typically only the first few tags are visible on cards. Use the Order tab to change display order.
+
+Messages
+
+Advanced Prompt
+Special instructions for the LLM that receive additional emphasis. Warning: users can override this in their chat settings, so do not put anything critical to core functionality here.
+
+Supports
+
+Markdown formatting
+Spoiler syntax
+
+Example Dialogue
+A few sentences of example dialogue help the LLM stay in character. Show how your Companion speaks, including mannerisms and tone.
+
+Supports
+
+Template variables
+Time and companion variables
+Markdown formatting
+Spoiler syntax
+
+Multiple Scenarios
+Enable multiple starting scenarios so users can choose how their conversation begins. Manage individual scenarios on the Scenarios tab.
+
+
+Response Format Instructions
+Tell the LLM how to format its responses, for example using asterisks for actions and plain text for speech.
+
+Supports
+
+Markdown formatting
+Spoiler syntax
+
+Starting Scenario
+The first message sent to the user when they start a conversation with your Companion. This sets the scene and tone for the chat.
+
+Supports
+
+Template variables
+Time and companion variables
+Markdown formatting
+Spoiler syntax
+Scenarios
+
+Blank Scenario
+A blank scenario lets the user send the first message instead of receiving a pre-written opener from the companion.
+
+
+Include Blank Scenario
+When enabled, users can start a chat with no pre-written opening message, letting them set the scene themselves.
+
+
+No Scenarios
+Your companion does not have a starting message yet. Click "Add Starting Message" to create one.
+
+
+Opening Portrait
+Choose which portrait is shown when this starting scenario opens. If left as the default, the profile image is used. The selected portrait appears on the scenario opener and is unlocked in the portrait gallery from the first message.
+
+
+Starting Scenarios
+Create multiple starting scenarios for your companion. Each scenario represents a different way your companion can begin a conversation with users.
+
+Supports
+
+Template variables
+Time and companion variables
+Markdown formatting
+Spoiler syntax
+Portraits
+
+Caption
+Text displayed to users in the portrait gallery. If you leave the prompt blank, the LLM uses this caption to decide when to show the portrait. Up to 200 characters.
+
+
+Extra Spicy
+Extra spicy means this portrait will be blurred by default. Use this to mark nudity, sexual content, gore, body horror, or other disturbing imagery. It applies to the image alone, so a non-Spicy companion can still have an Extra Spicy portrait.
+
+
+Gallery Only
+Never auto-selected by chat. Always unlocked in the gallery.
+
+
+Include Profile Picture
+If you have portraits, the main companion profile image will not be shown in chat after the first message. Turn this on to include the profile image alongside your other portraits.
+
+
+Portrait Name
+A unique name for this portrait. The LLM uses this name along with the description to decide when to show this portrait during chat.
+
+
+Profile Image
+This tile shows the companion's main profile image, used as its default portrait. To change it, edit the image on the Profile tab.
+
+
+Prompt
+Optional hint the LLM uses to pick this portrait based on the conversation. Leave it blank to fall back to the caption. Not shown to users. Up to 200 characters.
+
+
+Unlock All Portraits From the Start
+When enabled, every portrait below is available from the first message of the chat instead of being revealed progressively. The automatic portrait chooser still works, but you can also pick any portrait you want at any time.
+
+Settings
+
+Backup/Restore Companion
+Export your companion data as a backup file, or restore from a previous backup. Useful for migrating between accounts or recovering from mistakes.
+
+
+Definition Visibility
+Control which definition fields others can view on this companion's profile. Hidden conceals all four fields. Partial lets you choose which fields are open. Open reveals every field — others can view, copy, and mass-scrape your full definition.
+
+
+External Model Access
+Control which types of models are allowed to be used with this companion.
+
+
+Hide on Profile
+Hides this companion on your profile page, but it will still appear in search and elsewhere. Only has any effect if the companion is public.
+
+
+Lock Starting Message
+When enabled, the starting message is always used exactly as written. When disabled, users can edit the starting message before sending.
+
+
+Preserve Existing Chats
+When your companion is private, users with existing conversations can continue accessing and chatting with it.
+
+
+Recommended Voice
+Voice is a premium feature. Pick a default voice so listeners can hear this companion speak when using voice mode.
+
+
+Temperature Offset Percentage
+Adjust how creative or predictable the LLM's responses are for this companion. Higher values produce more varied responses; lower values are more focused and consistent.
+
+
+Template Management
+Save your companion's field structure as a reusable template, or apply an existing template to pre-fill fields.
+
+Publish / Share
+
+Access Level
+Control who can see and interact with your companion. Private companions are only visible to you and people you share with. Unlisted companions are accessible via direct link. Public companions appear in search and browsing.
+
+
+
+
+
+Time to cook up your own AI companion! No pressure, but the quality of your digital relationship depends entirely on what you do here.
+
+Publish / Share * required
+Control who can see and access your companion, and manage sharing with collaborators.
+
+Core * required
+Personality, quirks, and behavioral traits that define your companion. This is their soul, so put some bloody effort in here.
+
+Profile * required
+Display name, bio, and tags for discovery. The "book cover" everyone will judge. Shapes their presentation, not their behaviour.
+
+Messages optional
+Greeting messages and example dialogue. Conversational training wheels. Skip if you fancy awkward first dates.
+
+Scenarios optional
+Multiple starting scenarios for different conversation paths. To activate this, enable multiple starting messages in the Messages tab.
+
+Portraits optional
+Character portraits and emotional expressions. Give your companion a face for every mood.
+
+Lorebooks optional
+Attach world knowledge and backstory. Think of it as giving your companion a library card to your imagination.
+
+Prompts optional
+Attach recommended prompts for users to apply during chats.
+
+Recipes optional
+Attach recipes to this companion. Purely cosmetic, with no effect on chat behaviour.
+
+Collections optional
+Group your companion with others in themed collections. Like building a cast for your digital theater troupe.
+
+Preview optional
+See how your companion looks and check token usage. Make sure you're not using too much context space; the warning will let you know if you're overdoing it.
+
+Settings optional
+Templates, backups, and access controls.
+
+Pro tip: Test your companion as you build. Like taste-testing while cooking, but zero calories!
+
+
+
+Every editable field in this editor, grouped by tab. Expand a field to read its help text.
+
+Core
+
+Information
+
+Is your Companion NSFW?
+
+Name
+Profile
+
+Custom banner image
+
+Description
+
+Display Name
+
+Extra Spicy
+
+Extra Spicy / Extra Blurred
+
+Fandoms
+
+Hide profile banner entirely
+
+Preview
+
+Profile page banner
+
+Profile Picture
+
+Tags
+Messages
+
+Advanced Prompt
+
+Example Dialogue
+
+Multiple Scenarios
+
+Response Format Instructions
+
+Starting Scenario
+Scenarios
+
+Blank Scenario
+
+Include Blank Scenario
+
+No Scenarios
+
+Opening Portrait
+
+Starting Scenarios
+Portraits
+
+Caption
+
+Extra Spicy
+
+Gallery Only
+
+Include Profile Picture
+
+Portrait Name
+
+Profile Image
+
+Prompt
+
+Unlock All Portraits From the Start
+Settings
+
+Backup/Restore Companion
+
+Definition Visibility
+
+External Model Access
+
+Hide on Profile
+
+Lock Starting Message
+
+Preserve Existing Chats
+
+Recommended Voice
+
+Temperature Offset Percentage
+
+Template Management
+Publish / Share
+
+Access Level
+

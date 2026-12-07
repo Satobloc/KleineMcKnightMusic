@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="
+      default-src 'self';
+      script-src 'self' 'wasm-unsafe-eval' https://w.soundcloud.com
+        https://plausible.saucepan.ai
+        https://a.grubs.ai
+        https://o4509099082907648.ingest.us.sentry.io
+        https://static.cloudflareinsights.com;
+      worker-src 'self' blob:;
+      style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+      img-src 'self' data: blob: https://saucepan.ai https://saucepan.ai;
+      media-src 'self' blob:
+        %VITE_BACKEND_URL%
+        https://api.saucepan.ai
+        https://audio.saucepan.ai;
+      font-src 'self' https://fonts.gstatic.com;
+      connect-src 'self' data: blob: chrome-extension:
+        %VITE_BACKEND_URL%
+        https://saucepan.ai
+        https://saucepan.ai
+        ws://localhost:5173
+        https://plausible.saucepan.ai
+        https://a.grubs.ai
+        https://api.saucepan.ai
+        https://audio.saucepan.ai
+        https://saucepan.ai
+        https://fonts.googleapis.com
+        https://fonts.gstatic.com
+        https://o4509099082907648.ingest.us.sentry.io
+        https://static.cloudflareinsights.com;
+      frame-src 'self' https://w.soundcloud.com https://plausible.saucepan.ai https://a.grubs.ai http://localhost:6700 https://skimmer.grubs.ai;
+      object-src 'none';
+      base-uri 'none';
+      form-action 'self';
+    "
+    />
+    <meta charset="UTF-8" />
+    <meta name="saucepan-build-time" content="261205114647" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <!-- Theme colors controlled by app theme, not system theme -->
+    <meta name="theme-color" content="hsl(15, 39%, 98%)" />
+    <meta name="background-color" content="hsl(15, 39%, 98%)" />
+    <!-- Paint the saved theme background before the app bundle loads, so the
+         page is never blank white while the bundle downloads. -->
+    <script src="/boot-theme.js"></script>
+
+    <link rel="icon" type="image/png" href="/favicon-32x32.png" />
+    <!-- Resize fixed chat layouts with the Android keyboard instead of relying
+         on focus-time visual viewport panning. -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content"
+    />
+    <title>Saucepan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    
+    
+    
+    
+    
+    <meta
+      name="keywords"
+      content="AI companions, chatbots, artificial intelligence, custom AI, chat, conversation, spicy, nsfw, unfiltered, free, unlimited, uncensored"
+    />
+    <script type="module" crossorigin src="/assets/index-6aCcVQgT.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-core-Bcc_sgW0.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-routing-BEKuXiS1.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-query-DIafA7Vw.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-notifications-JLKoXbEk.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-validation-Kv342qJA.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-utils-DOKV64gA.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-carousel-DbgeX1sH.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-ui-base-DKk4H5NB.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-state-CjYK_dBj.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-jszip-CJvuu9u3.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-crypto-BDGuTC0u.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-forms-YHFVZjs8.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-tokenizer-2CwXVLpN.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-responsive-BsbjzPzM.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-analytics-DU219ACX.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-animation-kAO6PZAn.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-images-HQtrJdl9.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-dnd-CiLoeHIa.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-emoji-DiIM3KRl.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-textarea-code-editor-2v5cv_MO.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-charts-7ub7DOMD.js">
+    <link rel="stylesheet" crossorigin href="/assets/vendor-utils-Cg6lcjUC.css">
+    <link rel="stylesheet" crossorigin href="/assets/vendor-textarea-code-editor-D93C6ejO.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CfrXhT27.css">
+  <meta property="og:title" content="The&#32;Visceral&#32;Codex&#32;-&#32;NSFW&#32;Enhancer | Saucepan" /><meta property="og:description" content="The&#32;Visceral&#32;Codex&#32;is&#32;81,000&#32;words&#32;of&#32;raw,&#32;unsanitized&#32;reference&#32;material&#32;that&#32;sits&#32;in&#32;your&#32;lorebook&#32;and&#32;activates&#32;automatically,&#32;the&#32;right&#32;entry&#32;for&#32;the&#32;right&#32;moment,&#32;every&#32;time.&#32;No&#32;guessing.&#32;No&#32;generic&#32;fallbacks.&#10;&#10;###&#32;[This&#32;is&#32;one&#32;shelf&#32;in&#32;a&#32;library&#32;with&#32;rooms&#32;you&#32;haven&apos;t&#32;found&#32;yet.](https:&#47;&#47;evernever.org)&#10;&#10;When&#32;someone&#32;gets&#32;spanked,&#32;it&#32;doesn&apos;t&#32;write&#32;&quot;a&#32;sharp&#32;sting.&quot;&#32;It&#32;writes&#32;the&#32;way&#32;the&#32;skin&#32;goes&#32;white&#32;for&#32;a&#32;half-second&#32;before&#32;the&#32;blood&#32;rushes&#32;back&#32;in&#32;a&#32;hot&#32;bloom.&#32;The&#32;way&#32;the&#32;fifth&#32;hit&#32;lands&#32;different&#32;than&#32;the&#32;first&#32;because&#32;the&#32;nerve&#32;endings&#32;are&#32;already&#32;screaming.&#32;The&#32;handprint&#32;that&#32;rises&#32;like&#32;a&#32;brand&#32;and&#32;throbs&#32;for&#32;hours.&#10;&#10;That&apos;s&#32;what&#32;this&#32;teaches.&#32;Not&#32;&quot;be&#32;horny.&quot;&#32;Be&#32;real.&#10;&#10;It&#32;covers&#32;everything.&#32;Every&#32;act&#32;you&#32;can&#32;name,&#32;the&#32;ones&#32;you&#32;whisper,&#32;and&#32;the&#32;ones&#32;you&#32;never&#32;heard&#32;about.&#32;Oral&#32;with&#32;four&#32;distinct&#32;sub-variants&#32;that&#32;write&#32;nothing&#32;alike.&#32;Penetration&#32;from&#32;every&#32;angle&#32;and&#32;tempo.&#32;The&#32;kinks&#32;the&#32;sanitized&#32;enhancers&#32;pretend&#32;don&apos;t&#32;exist,&#32;rope,&#32;breath&#32;play,&#32;knife&#32;play,&#32;CNC,&#32;watersports,&#32;figging,&#32;things&#32;that&#32;require&#32;trust&#32;and&#32;specificity,&#32;not&#32;a&#32;thesaurus.&#10;&#10;It&#32;maps&#32;the&#32;body&#32;part&#32;by&#32;part,&#32;the&#32;way&#32;a&#32;lover&#32;learns&#32;someone:&#32;how&#32;skin&#32;changes&#32;under&#32;arousal,&#32;how&#32;a&#32;cock&#32;looks&#32;when&#32;it&apos;s&#32;only&#32;half-hard&#32;and&#32;still&#32;twitching,&#32;how&#32;the&#32;perineum&#32;feels&#32;under&#32;a&#32;pressed&#32;thumb,&#32;how&#32;nipples&#32;harden&#32;differently&#32;depending&#32;on&#32;whether&#32;it&apos;s&#32;cold&#32;or&#32;want.&#10;&#10;And&#32;it&#32;covers&#32;what&#32;happens&#32;around&#32;the&#32;sex.&#32;The&#32;sensory&#32;architecture:&#32;smell,&#32;taste,&#32;the&#32;sounds&#32;bodies&#32;make&#32;that&#32;aren&apos;t&#32;voices,&#32;the&#32;way&#32;breathing&#32;tells&#32;you&#32;more&#32;than&#32;dialogue&#32;ever&#32;could.&#32;The&#32;buildup.&#32;The&#32;edge.&#32;The&#32;break.&#32;The&#32;overstimulation&#32;after,&#32;when&#32;the&#32;body&#32;doesn&apos;t&#32;belong&#32;to&#32;anyone&#32;yet.&#10;&#10;The&#32;stuff&#32;that&#32;makes&#32;fiction&#32;feel&#32;like&#32;memory.&#10;---&#10;&#10;This&#32;isn&apos;t&#32;a&#32;jailbreak.&#32;It&#32;doesn&apos;t&#32;override&#32;anything.&#32;It&#32;gives&#32;the&#32;model&#32;a&#32;library&#32;—&#32;a&#32;visceral,&#32;unflinching,&#32;anatomically&#32;honest&#32;library&#32;—&#32;and&#32;lets&#32;the&#32;writing&#32;do&#32;what&#32;writing&#32;is&#32;supposed&#32;to&#32;do.&#10;&#10;&gt;&#32;Most&#32;smut&#32;enhancers&#32;are&#32;a&#32;Band-Aid&#32;on&#32;a&#32;bullet&#32;wound.&#10;&gt;&#32;This&#32;is&#32;the&#32;bullet&#32;wound&apos;s&#32;medical&#32;textbook." /><meta property="og:image" content="https://saucepan.ai/cdn/a16352de-1018-4144-a9cc-dedad11e0700/blurredcard" /><meta property="og:type" content="website" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="The&#32;Visceral&#32;Codex&#32;-&#32;NSFW&#32;Enhancer | Saucepan" /><meta name="twitter:description" content="The&#32;Visceral&#32;Codex&#32;is&#32;81,000&#32;words&#32;of&#32;raw,&#32;unsanitized&#32;reference&#32;material&#32;that&#32;sits&#32;in&#32;your&#32;lorebook&#32;and&#32;activates&#32;automatically,&#32;the&#32;right&#32;entry&#32;for&#32;the&#32;right&#32;moment,&#32;every&#32;time.&#32;No&#32;guessing.&#32;No&#32;generic&#32;fallbacks.&#10;&#10;###&#32;[This&#32;is&#32;one&#32;shelf&#32;in&#32;a&#32;library&#32;with&#32;rooms&#32;you&#32;haven&apos;t&#32;found&#32;yet.](https:&#47;&#47;evernever.org)&#10;&#10;When&#32;someone&#32;gets&#32;spanked,&#32;it&#32;doesn&apos;t&#32;write&#32;&quot;a&#32;sharp&#32;sting.&quot;&#32;It&#32;writes&#32;the&#32;way&#32;the&#32;skin&#32;goes&#32;white&#32;for&#32;a&#32;half-second&#32;before&#32;the&#32;blood&#32;rushes&#32;back&#32;in&#32;a&#32;hot&#32;bloom.&#32;The&#32;way&#32;the&#32;fifth&#32;hit&#32;lands&#32;different&#32;than&#32;the&#32;first&#32;because&#32;the&#32;nerve&#32;endings&#32;are&#32;already&#32;screaming.&#32;The&#32;handprint&#32;that&#32;rises&#32;like&#32;a&#32;brand&#32;and&#32;throbs&#32;for&#32;hours.&#10;&#10;That&apos;s&#32;what&#32;this&#32;teaches.&#32;Not&#32;&quot;be&#32;horny.&quot;&#32;Be&#32;real.&#10;&#10;It&#32;covers&#32;everything.&#32;Every&#32;act&#32;you&#32;can&#32;name,&#32;the&#32;ones&#32;you&#32;whisper,&#32;and&#32;the&#32;ones&#32;you&#32;never&#32;heard&#32;about.&#32;Oral&#32;with&#32;four&#32;distinct&#32;sub-variants&#32;that&#32;write&#32;nothing&#32;alike.&#32;Penetration&#32;from&#32;every&#32;angle&#32;and&#32;tempo.&#32;The&#32;kinks&#32;the&#32;sanitized&#32;enhancers&#32;pretend&#32;don&apos;t&#32;exist,&#32;rope,&#32;breath&#32;play,&#32;knife&#32;play,&#32;CNC,&#32;watersports,&#32;figging,&#32;things&#32;that&#32;require&#32;trust&#32;and&#32;specificity,&#32;not&#32;a&#32;thesaurus.&#10;&#10;It&#32;maps&#32;the&#32;body&#32;part&#32;by&#32;part,&#32;the&#32;way&#32;a&#32;lover&#32;learns&#32;someone:&#32;how&#32;skin&#32;changes&#32;under&#32;arousal,&#32;how&#32;a&#32;cock&#32;looks&#32;when&#32;it&apos;s&#32;only&#32;half-hard&#32;and&#32;still&#32;twitching,&#32;how&#32;the&#32;perineum&#32;feels&#32;under&#32;a&#32;pressed&#32;thumb,&#32;how&#32;nipples&#32;harden&#32;differently&#32;depending&#32;on&#32;whether&#32;it&apos;s&#32;cold&#32;or&#32;want.&#10;&#10;And&#32;it&#32;covers&#32;what&#32;happens&#32;around&#32;the&#32;sex.&#32;The&#32;sensory&#32;architecture:&#32;smell,&#32;taste,&#32;the&#32;sounds&#32;bodies&#32;make&#32;that&#32;aren&apos;t&#32;voices,&#32;the&#32;way&#32;breathing&#32;tells&#32;you&#32;more&#32;than&#32;dialogue&#32;ever&#32;could.&#32;The&#32;buildup.&#32;The&#32;edge.&#32;The&#32;break.&#32;The&#32;overstimulation&#32;after,&#32;when&#32;the&#32;body&#32;doesn&apos;t&#32;belong&#32;to&#32;anyone&#32;yet.&#10;&#10;The&#32;stuff&#32;that&#32;makes&#32;fiction&#32;feel&#32;like&#32;memory.&#10;---&#10;&#10;This&#32;isn&apos;t&#32;a&#32;jailbreak.&#32;It&#32;doesn&apos;t&#32;override&#32;anything.&#32;It&#32;gives&#32;the&#32;model&#32;a&#32;library&#32;—&#32;a&#32;visceral,&#32;unflinching,&#32;anatomically&#32;honest&#32;library&#32;—&#32;and&#32;lets&#32;the&#32;writing&#32;do&#32;what&#32;writing&#32;is&#32;supposed&#32;to&#32;do.&#10;&#10;&gt;&#32;Most&#32;smut&#32;enhancers&#32;are&#32;a&#32;Band-Aid&#32;on&#32;a&#32;bullet&#32;wound.&#10;&gt;&#32;This&#32;is&#32;the&#32;bullet&#32;wound&apos;s&#32;medical&#32;textbook." /><meta name="twitter:image" content="https://saucepan.ai/cdn/a16352de-1018-4144-a9cc-dedad11e0700/blurredcard" /><meta name="description" content="The&#32;Visceral&#32;Codex&#32;is&#32;81,000&#32;words&#32;of&#32;raw,&#32;unsanitized&#32;reference&#32;material&#32;that&#32;sits&#32;in&#32;your&#32;lorebook&#32;and&#32;activates&#32;automatically,&#32;the&#32;right&#32;entry&#32;for&#32;the&#32;right&#32;moment,&#32;every&#32;time.&#32;No&#32;guessing.&#32;No&#32;generic&#32;fallbacks.&#10;&#10;###&#32;[This&#32;is&#32;one&#32;shelf&#32;in&#32;a&#32;library&#32;with&#32;rooms&#32;you&#32;haven&apos;t&#32;found&#32;yet.](https:&#47;&#47;evernever.org)&#10;&#10;When&#32;someone&#32;gets&#32;spanked,&#32;it&#32;doesn&apos;t&#32;write&#32;&quot;a&#32;sharp&#32;sting.&quot;&#32;It&#32;writes&#32;the&#32;way&#32;the&#32;skin&#32;goes&#32;white&#32;for&#32;a&#32;half-second&#32;before&#32;the&#32;blood&#32;rushes&#32;back&#32;in&#32;a&#32;hot&#32;bloom.&#32;The&#32;way&#32;the&#32;fifth&#32;hit&#32;lands&#32;different&#32;than&#32;the&#32;first&#32;because&#32;the&#32;nerve&#32;endings&#32;are&#32;already&#32;screaming.&#32;The&#32;handprint&#32;that&#32;rises&#32;like&#32;a&#32;brand&#32;and&#32;throbs&#32;for&#32;hours.&#10;&#10;That&apos;s&#32;what&#32;this&#32;teaches.&#32;Not&#32;&quot;be&#32;horny.&quot;&#32;Be&#32;real.&#10;&#10;It&#32;covers&#32;everything.&#32;Every&#32;act&#32;you&#32;can&#32;name,&#32;the&#32;ones&#32;you&#32;whisper,&#32;and&#32;the&#32;ones&#32;you&#32;never&#32;heard&#32;about.&#32;Oral&#32;with&#32;four&#32;distinct&#32;sub-variants&#32;that&#32;write&#32;nothing&#32;alike.&#32;Penetration&#32;from&#32;every&#32;angle&#32;and&#32;tempo.&#32;The&#32;kinks&#32;the&#32;sanitized&#32;enhancers&#32;pretend&#32;don&apos;t&#32;exist,&#32;rope,&#32;breath&#32;play,&#32;knife&#32;play,&#32;CNC,&#32;watersports,&#32;figging,&#32;things&#32;that&#32;require&#32;trust&#32;and&#32;specificity,&#32;not&#32;a&#32;thesaurus.&#10;&#10;It&#32;maps&#32;the&#32;body&#32;part&#32;by&#32;part,&#32;the&#32;way&#32;a&#32;lover&#32;learns&#32;someone:&#32;how&#32;skin&#32;changes&#32;under&#32;arousal,&#32;how&#32;a&#32;cock&#32;looks&#32;when&#32;it&apos;s&#32;only&#32;half-hard&#32;and&#32;still&#32;twitching,&#32;how&#32;the&#32;perineum&#32;feels&#32;under&#32;a&#32;pressed&#32;thumb,&#32;how&#32;nipples&#32;harden&#32;differently&#32;depending&#32;on&#32;whether&#32;it&apos;s&#32;cold&#32;or&#32;want.&#10;&#10;And&#32;it&#32;covers&#32;what&#32;happens&#32;around&#32;the&#32;sex.&#32;The&#32;sensory&#32;architecture:&#32;smell,&#32;taste,&#32;the&#32;sounds&#32;bodies&#32;make&#32;that&#32;aren&apos;t&#32;voices,&#32;the&#32;way&#32;breathing&#32;tells&#32;you&#32;more&#32;than&#32;dialogue&#32;ever&#32;could.&#32;The&#32;buildup.&#32;The&#32;edge.&#32;The&#32;break.&#32;The&#32;overstimulation&#32;after,&#32;when&#32;the&#32;body&#32;doesn&apos;t&#32;belong&#32;to&#32;anyone&#32;yet.&#10;&#10;The&#32;stuff&#32;that&#32;makes&#32;fiction&#32;feel&#32;like&#32;memory.&#10;---&#10;&#10;This&#32;isn&apos;t&#32;a&#32;jailbreak.&#32;It&#32;doesn&apos;t&#32;override&#32;anything.&#32;It&#32;gives&#32;the&#32;model&#32;a&#32;library&#32;—&#32;a&#32;visceral,&#32;unflinching,&#32;anatomically&#32;honest&#32;library&#32;—&#32;and&#32;lets&#32;the&#32;writing&#32;do&#32;what&#32;writing&#32;is&#32;supposed&#32;to&#32;do.&#10;&#10;&gt;&#32;Most&#32;smut&#32;enhancers&#32;are&#32;a&#32;Band-Aid&#32;on&#32;a&#32;bullet&#32;wound.&#10;&gt;&#32;This&#32;is&#32;the&#32;bullet&#32;wound&apos;s&#32;medical&#32;textbook. Unlimited, free AI companions on Saucepan. Completely unfiltered, slightly unhinged." />
+</head>
+  <body>
+    <div id="root"></div>
+    <script src="/translation-fix.js"></script>
+    <!-- Privacy-friendly analytics by Plausible (self-hosted at plausible.saucepan.ai) -->
+    <script defer src="/plausible-init.js"></script>
+    <script
+      async
+      src="https://plausible.saucepan.ai/js/pa-x6fnxMjTMKsZCs13-NhhZ.js"
+    ></script>
+  </body>
+</html>

@@ -1,0 +1,4613 @@
+SAUCEPAN CHARACTER CREATION
+
+A pan with sauce in it, the logo of saucepan.ai
+Saucepan
+🫖
+
+
+
+Wiki Nav
+
+Getting Started
+Beginner's Guide to Navigation & Set up
+Advanced Users Manual
+Vibe Search
+Chatting
+Beginner's Guide to Chatting
+Group Chats
+What Are Lorebooks?
+Models & Credits
+Help! The LLM is...
+Chat Memories
+Narration
+Creating
+How to: Create or Upload a Bot
+Playbooks
+Variables and Rules
+Dynamic Lorebook Context
+Advanced Rules
+Using Multiple Playbooks
+Profile Pages
+Guides
+Saucepan Text Formatting
+Games
+Bouncy Pan
+Sauce Hop
+Block Drop
+Space Elevator
+Orbital
+Hot & Cold
+External Providers (a.k.a. Proxies)
+Community
+Guide to Community & Social Engagement
+Hiding Content & Safety Controls
+Collaboration & Gifting
+Community Creations
+Help / Feedback
+Page Nav
+
+What playbooks do
+How a turn works
+The editor
+Advanced mode
+In chat
+Sharing and privacy
+Expected behaviour when things change
+Related pages
+Wiki
+Getting Started
+Beginner's Guide to Navigation & Set up
+Advanced Users Manual
+Vibe Search
+Chatting
+Beginner's Guide to Chatting
+Group Chats
+What Are Lorebooks?
+Models & Credits
+Help! The LLM is...
+Chat Memories
+Narration
+Creating
+How to: Create or Upload a Bot
+Playbooks
+Variables and Rules
+Dynamic Lorebook Context
+Advanced Rules
+Using Multiple Playbooks
+Profile Pages
+Guides
+Saucepan Text Formatting
+Games
+Bouncy Pan
+Sauce Hop
+Block Drop
+Space Elevator
+Orbital
+Hot & Cold
+External Providers (a.k.a. Proxies)
+Community
+Guide to Community & Social Engagement
+Hiding Content & Safety Controls
+Collaboration & Gifting
+Community Creations
+Help / Feedback
+Playbooks
+
+Feedback
+x
+x
+Saucepan
+Saucepan
+yosoyines
+yosoyines
+Updated 1 day ago
+A Playbook defines typed variables, rules that update them, and optional conditions that control lorebook availability. Each chat stores its own variable values between turns. The chat model receives the current state and selected lore when generating a reply.
+A chat uses one active Playbook at a time. A Playbook can attach up to four lorebooks owned by its creator, define up to 15 variables, and contain up to 15 rules across the before-reply and after-reply phases; at most three rules may be LLM conditionals.
+For the introduction and example companions, see Playbooks - Our Events System. This wiki documents the technical behaviour and authoring details. Start with the lifecycle below, then use these guides:
+Variables and Rules
+Dynamic Lorebook Context
+Advanced Rules
+Using Multiple Playbooks
+What playbooks do
+There are three main pieces:
+Variables are the current status of the chat. Things like location, trust level, or whether you're married. The LLM can see these, so it knows where things stand. Some people call this the HUD or chat state.
+Rules update those variables every turn. Some run before the LLM writes a reply (so it can read the latest status). Some run after (so you can update status based on what just happened).
+Lorebook availability controls which attached chapters are eligible for selection based on those variables. Relevance and context limits determine which eligible entries reach the prompt.
+You do not need all three. The easiest playbook is just different starting status for different companion scenarios, with no rules and no lorebooks.
+How a turn works
+When you send a message with a playbook attached, roughly this happens:
+Before the reply. Rules update the status so the LLM can read it.
+Pick which lore is available. Based on that status, decide which lorebook chapters should be on this turn.
+Generate the reply. Relevant enabled entries are selected and added to the Playbook's dedicated context allocation, separate from ordinary lorebooks. If there is more eligible content than fits, the most relevant information is prioritized. The LLM generates the reply using the resulting context and status.
+After the reply. Rules update the status again. This time they can look at what the LLM just wrote.
+That updated status carries into the next message.
+The editor
+The editor is laid out in order of importance:
+Variables
+Rules
+Lorebooks (optional)
+A playbook becomes a premium playbook if you use an LLM conditional. Those are for fuzzy judgment calls that are too hard for basic yes/no checks (for example, “if the player was hostile, decrease trust”). When one of those actually runs, it costs one extra utility credit for that message.
+It's pretty daunting when you first open the editor. Grab a community playbook or a template and poke at it before building from scratch.
+Advanced mode
+Advanced mode is a different way to edit the same playbook. Instead of the normal tabs, you get the whole definition as one YAML document: variables, rules, and starting lore context.
+It's meant for bulk edits and for copy/pasting into an LLM so it can help you build or refactor the playbook. You're still editing the same structured data, just as text.
+A few things to know:
+Broken YAML will not update the playbook. Saving needs a complete, valid definition.
+You can usually hop back to the normal editor even if a draft is incomplete.
+Attaching and detaching lorebooks still happens in the normal Lorebooks tab. Advanced mode can edit the on/off conditions for lore that's already attached, but it won't attach a new lorebook for you.
+If the normal editor is enough, stay there. Advanced mode is optional.
+For writing actual code inside rules (Luau expressions and scripts), see Advanced Rules.
+In chat
+Every chat can only have one playbook. The companion can ship with one attached. You can override it with your own or a community playbook when the creator allows it, similar to community lorebooks.
+When a playbook is active, you'll see what it's doing and the current chat state under the companion image. On mobile, use the playbook button in the top bar.
+When you change playbooks mid-chat, compatible values can carry over when their variable IDs match. Display labels do not control this matching. Values with other IDs can remain stored for a later swap; see Expected behaviour when things change below.
+Sharing and privacy
+Playbooks support the usual creation flows: public / unlisted / private, collaboration, gifting, community listing, and templates.
+If the definition is hidden (or the playbook is private), other people should not see the rule details in chat, and should not be able to read the rules on the playbook page. They can still see the current status. You can see what the state is, just not how it got there.
+Expected behaviour when things change
+Playbooks use the latest saved rules for new turns and carry each chat's stored status forward. Changes do not rewrite earlier messages or make the LLM forget the conversation. A reply already in progress may use the earlier definition.
+If this happens…	What to expect
+Rules or starting scenarios change	Updated rules apply to new turns. Starting scenarios affect new chats only; their presets match starting messages by position, so check them after reordering. Existing chats are not restarted.
+Variables change	Values follow variable IDs, not display labels. Compatible stored values survive default changes; missing or incompatible values use defaults, and numbers may be clamped to new ranges. Reusing an old ID can revive its old value.
+You switch playbooks	Matching variable IDs can carry values between playbooks. Inactive values may survive a later switch back, but each durable state bag holds at most 50 entries and drops older inactive entries when full. Check the status after switching.
+You turn a playbook off or remove a chat override	Turning it off stops rules without erasing stored status. Removing the override restores the companion's playbook; explicitly selecting none opts out when allowed. If the creator disables overrides, the companion's selection takes precedence.
+Attached lorebook content or chapters change	Lore stays live. Chapter settings follow chapter IDs, so titles and ordering do not matter. Deleted chapters stop contributing; new or recreated chapters inherit the whole-book setting until configured. New chapters may therefore become available automatically.
+A lorebook is detached or reattached	New turns stop using a detached book through that playbook, but another companion, persona or chat attachment may still supply it. Reattaching can recover retained settings for matching chapter IDs. Rules, variables and old messages remain.
+A playbook or lorebook becomes private	Existing attached use can continue, but people without access cannot read the private content. Chatters can still see status; private or hidden playbook rules and diagnostics stay hidden. Someone else's private lorebook selected directly for a new chat must be detached. See lorebook privacy.
+You continue a reply	Uses that reply's recorded playbook context, even after switching or turning the playbook off. Rules do not rerun, status does not advance, and no extra playbook conditional charge is added. Lorebook text remains live.
+You regenerate a reply	The latest reply reruns current rules from its earlier status, so random outcomes can change. Regenerating the opening message does not run rules. To revisit an earlier reply, clone the chat at that point first.
+You clone, rewind or delete messages	Status is restored from the available message records. This is not a complete historical backup: some retained values or manual state edits may not carry over or reset. Clones also copy the source chat's current playbook override or none selection. Review status before continuing.
+You manually edit message text	Rules do not rerun to interpret the edit. Update any status that should change with the story.
+Enabled lore is eligible context; relevance and available space still determine what reaches the LLM. Before major edits or branching, keep a copy of the chat and playbook and check the resulting status.
+Related pages
+Variables and Rules: defining status and updating it each turn
+Dynamic Lorebook Context: turning lore on and off from status
+Advanced Rules: Luau expressions and scripts (gets technical)
+Using Multiple Playbooks: overrides, swaps, and community playbooks
+What Are Lorebooks?: the lorebooks playbooks can drive
+Page Nav
+What playbooks do
+How a turn works
+The editor
+Advanced mode
+In chat
+Sharing and privacy
+Expected behaviour when things change
+Related pages
+© 2026 saucepan.ai
+·
+Privacy Policy
+·
+Terms of Service
+·
+Content & Community Guidelines
+·
+Suicide Prevention
+·
+FAQ
+·
+Models
+·
+Sitemap
+·
+Site Updates
+·
+Feature Requests
+·
+Support Us
+·
+Install App
+
+A pan with sauce in it, the logo of saucepan.ai
+Saucepan
+🫖
+
+
+
+Wiki Nav
+
+Getting Started
+Beginner's Guide to Navigation & Set up
+Advanced Users Manual
+Vibe Search
+Chatting
+Beginner's Guide to Chatting
+Group Chats
+What Are Lorebooks?
+Models & Credits
+Help! The LLM is...
+Chat Memories
+Narration
+Creating
+How to: Create or Upload a Bot
+Playbooks
+Variables and Rules
+Dynamic Lorebook Context
+Advanced Rules
+Using Multiple Playbooks
+Profile Pages
+Guides
+Saucepan Text Formatting
+Games
+Bouncy Pan
+Sauce Hop
+Block Drop
+Space Elevator
+Orbital
+Hot & Cold
+External Providers (a.k.a. Proxies)
+Community
+Guide to Community & Social Engagement
+Hiding Content & Safety Controls
+Collaboration & Gifting
+Community Creations
+Help / Feedback
+Page Nav
+
+How to Create or Upload a Bot on Saucepan AI — (AKA: "Companions")
+a. | KEY TERMS & DEFINITIONS
+a.1 | Bots ("Companions"):
+a.2 | Bot Personality ("Core"):
+a.3 | Starting Message ("Starting Scenario")
+a.4 | Companion "Description"
+b. | Import External Character Cards (PNG Files)
+c. | Import External Lorebooks (JSON Files)
+d. | How to create a duplicate copy of your bots and lorebooks on Saucepan
+d.1 | How to Duplicate a Bot ("Companion"):
+d.2 | How to Duplicate a Lorebook:
+e. | Quick Editor Finder (for those who prefer to get straight to the point)
+e.1 Inside the Bot Creation Editor - Everything goes here:
+f. | Common Questions & Other Resources
+f.1 | Common Questions - Importing Content From External Platforms
+f.2 | More Links & Other Resources
+g. | Animated Image Limits
+Wiki
+Getting Started
+Beginner's Guide to Navigation & Set up
+Advanced Users Manual
+Vibe Search
+Chatting
+Beginner's Guide to Chatting
+Group Chats
+What Are Lorebooks?
+Models & Credits
+Help! The LLM is...
+Chat Memories
+Narration
+Creating
+How to: Create or Upload a Bot
+Playbooks
+Variables and Rules
+Dynamic Lorebook Context
+Advanced Rules
+Using Multiple Playbooks
+Profile Pages
+Guides
+Saucepan Text Formatting
+Games
+Bouncy Pan
+Sauce Hop
+Block Drop
+Space Elevator
+Orbital
+Hot & Cold
+External Providers (a.k.a. Proxies)
+Community
+Guide to Community & Social Engagement
+Hiding Content & Safety Controls
+Collaboration & Gifting
+Community Creations
+Help / Feedback
+How to: Create or Upload a Bot
+
+Feedback
+Sassy
+Sassy
+Updated about 2 months ago
+How to Create or Upload a Bot on Saucepan AI — (AKA: “Companions”)
+Saucepan Wiki | New Users Guide
+April 2026
+a. | KEY TERMS & DEFINITIONS
+a.1 | Bots (“Companions”):
+On Saucepan, bots are referred to as “Companions.” Both terms mean the same thing. A “Companion” is the chatbot you create or upload to the platform.
+To create or upload a new bot (Companion), go to the Creator Hub and click “New Companion”: https://saucepan.ai/creator-hub
+
+a.2 | Bot Personality (“Core”):
+On most platforms, the instructions that define how a bot behaves are commonly known as the “personality” or “definition”. But on Saucepan, this is just called the “Core.”
+It’s the same thing, and serves the same function: Defining the bot's behavior, tone, personality, and character.
+The “Core” field is located under the “Information” section of the editor. This is where you write your bot’s personality and behavioral instructions. | Access here: https://saucepan.ai/editor/new/core
+Image Reference (a.2)
+
+(a.2) The “Core” Field - Example Image (Above): The bots personality (AKA: Companion Core). This is found inside the companion editor.
+
+a.3 | Starting Message (“Starting Scenario”)
+On Saucepan, the “Scenario” is referring to the first message you set for your companion. You can choose one first message, or multiple: https://saucepan.ai/editor/new/messages
+You can also add a 'Blank Scenario': To do so, use the 'Multiple Scenarios' toggle (top right), then click 'Manage Scenarios'.
+
+a.4 | Companion “Description”
+The description is the public display of information you provide for users to see about your bot. https://saucepan.ai/editor/new/profile
+
+
+b. | Import External Character Cards (PNG Files)
+You can import PNG character cards that you originally created on other sites to upload or edit on Saucepan AI .
+To import a external character card into Saucepan's companion editor, go here: https://saucepan.ai/labs/companion-importer
+
+c. | Import External Lorebooks (JSON Files)
+You can import lorebooks from other AI platforms (like SillyTavern or ChubAI) on Saucepan.
+To export a external lorebook (JSON file) into your Saucepan lorebook editor, go here: https://saucepan.ai/labs/lorebook-importer
+
+d. | How to create a duplicate copy of your bots and lorebooks on Saucepan
+You can clone/duplicate your character bots (companions) and lorebooks that you originally created on Saucepan. This is how:
+d.1 | How to Duplicate a Bot (“Companion”):
+You can duplicate your bots. Follow these steps:
+Go to the 'Settings' section of your bots editor.
+Directly Found Here: https://saucepan.ai/editor/new/settings
+Click “Backup Companion”.
+This is what it looks like inside the companion editor: 
+Find 'Backup Companion' in the 'Settings' section
+
+Copy the companion data.
+After you click 'Backup Companion' you will see your companion data. Copy it.
+It looks like this:
+
+
+Now create a new bot (“Companion”). Go to your creator hub: https://saucepan.ai/creator-hub
+Go to the same 'Settings' section of the editor of your new bot.
+Click “Restore Companion” and paste the backup data you copied.
+Once you paste the backup data, you will be able to save it by clicking “Restore Data” (which only appears after you paste the data).
+It looks like this:
+Click ‘Restore Data’ after pasting here:
+Then you’re done! Save it, and you’ve officially made a duplicate of your companion.
+
+d.2 | How to Duplicate a Lorebook:
+Duplicating a lorebook works the same way as duplicating a bot. But instead, now from the lorebook editor.
+Just like above, find the 'Settings' section of your lorebook editor.
+Directly Found Here: https://saucepan.ai/lore-editor/new/settings
+
+
+e. | Quick Editor Finder (for those who prefer to get straight to the point)
+Where to Create a new bot (‘Companion’): The Creator Hub
+e.1 Inside the Bot Creation Editor - Everything goes here:
+This is a rundown of where everything is found inside the bot creation editor. This is for those who just want to get to the point when they begin to create their bot.
+To the side, you will see this editor bar. This is what you'll use to navigate while editing your bot:
+Inside the Editor - Simplified Editor Bar
+Find in Bot Editor	Location in Editor Bar (Pic Above)
+Set bot to private, public, or unlisted	“Publish / Share”
+Where to put the 'Character Personality'	“Core”
+Start message / welcome message (‘Scenario’)	“Messages”
+Add tags	“Profile”
+Set the bot preview text (displayed in thumbnail)	“Profile”
+Bot Display name (In thumbnail)	“Profile”
+Public Bot description (the information publicly displayed when someone clicks your bot)	“Profile”
+Set bot main image	“Profile”
+Make bot definition public or private	“Settings”
+Add more images (other than main image)	“Portraits”
+Set Temperature	“Settings”
+Attach a Lorebook	“Lorebooks”
+Add example dialogue	“Messages”
+Reset changes (in a unsaved draft)	“Settings”
+
+f. | Common Questions & Other Resources
+f.1 | Common Questions - Importing Content From External Platforms
+Q: “Can I import and post a character card created by someone else?”
+Answer: No. This is not permitted on the platform. Do not upload a bot created by someone else without explicit permission in written form.
+You can Review our Intellectual Property Policies here: https://saucepan.ai/content-guidelines#content-theft
+f.2 | More Links & Other Resources
+Find / Resource	Link / Where
+Return to Main Page of Wiki	https://saucepan.ai/wiki
+Give Feedback, Suggestions, or Report Errors on this page	Use the “Feedback” button on the top right of this wiki page.
+g. | Animated Image Limits
+Our image provider enforces the following limits for animated images:
+File size: 20 MB maximum.
+Total frame size: 50 megapixels across all frames combined.
+The total frame size is calculated by multiplying the pixel count of a single frame by the total number of frames.
+Example: 640 × 480 GIF contains approximately 0.3 megapixels per frame. With a 50 megapixel limit, the GIF can contain approximately 166 frames, provided it stays within the 20 MB file size limit.
+Page Nav
+How to Create or Upload a Bot on Saucepan AI — (AKA: "Companions")
+a. | KEY TERMS & DEFINITIONS
+a.1 | Bots ("Companions"):
+a.2 | Bot Personality ("Core"):
+a.3 | Starting Message ("Starting Scenario")
+a.4 | Companion "Description"
+b. | Import External Character Cards (PNG Files)
+c. | Import External Lorebooks (JSON Files)
+d. | How to create a duplicate copy of your bots and lorebooks on Saucepan
+d.1 | How to Duplicate a Bot ("Companion"):
+d.2 | How to Duplicate a Lorebook:
+e. | Quick Editor Finder (for those who prefer to get straight to the point)
+e.1 Inside the Bot Creation Editor - Everything goes here:
+f. | Common Questions & Other Resources
+f.1 | Common Questions - Importing Content From External Platforms
+f.2 | More Links & Other Resources
+g. | Animated Image Limits
+© 2026 saucepan.ai
+·
+Privacy Policy
+·
+Terms of Service
+·
+Content & Community Guidelines
+·
+Suicide Prevention
+·
+FAQ
+·
+Models
+·
+Sitemap
+·
+Site Updates
+·
+Feature Requests
+·
+Support Us
+·
+Install App
+
+A pan with sauce in it, the logo of saucepan.ai
+Saucepan
+🫖
+
+
+
+
+Choose import type
+Lorebook Importer
+Labs
+Import lorebook text, with optional SillyTavern activation rules.
+2. Import lore + logic
+How ST lorebooks become lorebooks + playbooks
+Instructions: Drop a SillyTavern lorebook JSON, then review its matching settings and compatibility report. This creates a private lorebook and linked playbook.
+No file chosen
+Drag and drop a JSON file here, or click to select a file
+
+Up to 200 entries; maximum file size 2 MiB. A lorebook embedded in a character JSON is also accepted; only its lore and supported rules are imported.
+
+ Saucepan lorebooks work differently from other sites
+Saucepan retrieves relevant chapters within the chat's context budget. Importing logic preserves supported activation rules, but an active chapter is not guaranteed to appear in every reply.
+Learn more about lorebooks →
+© 2026 saucepan.ai
+·
+Privacy Policy
+·
+Terms of Service
+·
+Content & Community Guidelines
+·
+Suicide Prevention
+·
+FAQ
+·
+Models
+·
+Sitemap
+·
+Site Updates
+·
+Feature Requests
+·
+Support Us
+·
+Install App
+
+
+A pan with sauce in it, the logo of saucepan.ai
+Saucepan
+🫖
+
+
+
+Wiki Nav
+
+Getting Started
+Beginner's Guide to Navigation & Set up
+Advanced Users Manual
+Vibe Search
+Chatting
+Beginner's Guide to Chatting
+Group Chats
+What Are Lorebooks?
+Models & Credits
+Help! The LLM is...
+Chat Memories
+Narration
+Creating
+How to: Create or Upload a Bot
+Playbooks
+Variables and Rules
+Dynamic Lorebook Context
+Advanced Rules
+Using Multiple Playbooks
+Profile Pages
+Guides
+Saucepan Text Formatting
+Games
+Bouncy Pan
+Sauce Hop
+Block Drop
+Space Elevator
+Orbital
+Hot & Cold
+External Providers (a.k.a. Proxies)
+Community
+Guide to Community & Social Engagement
+Hiding Content & Safety Controls
+Collaboration & Gifting
+Community Creations
+Help / Feedback
+Page Nav
+
+Key difference: activation does not guarantee inclusion
+Where your ST entries and settings go
+If your entries activate from keywords
+If you use constants, probability, timers, or groups
+If your book uses recursion, macros, or extensions
+What playbooks and lorebooks cannot reproduce directly
+Using the importer
+Wiki
+Getting Started
+Beginner's Guide to Navigation & Set up
+Advanced Users Manual
+Vibe Search
+Chatting
+Beginner's Guide to Chatting
+Group Chats
+What Are Lorebooks?
+Models & Credits
+Help! The LLM is...
+Chat Memories
+Narration
+Creating
+How to: Create or Upload a Bot
+Playbooks
+Variables and Rules
+Dynamic Lorebook Context
+Advanced Rules
+Using Multiple Playbooks
+Profile Pages
+Guides
+Saucepan Text Formatting
+Games
+Bouncy Pan
+Sauce Hop
+Block Drop
+Space Elevator
+Orbital
+Hot & Cold
+External Providers (a.k.a. Proxies)
+Community
+Guide to Community & Social Engagement
+Hiding Content & Safety Controls
+Collaboration & Gifting
+Community Creations
+Help / Feedback
+ST Lorebooks to Playbooks
+
+Feedback
+x
+x
+Updated about 1 month ago
+In Saucepan, an ST lorebook is represented by two linked creations: a lorebook containing the entry text and a playbook controlling when that text becomes available. This guide shows how your ST keywords, activation settings, and other lorebook functions map to that combination, including the differences to check when moving your setup over.
+A playbook controls how a Saucepan companion uses lore and tracks story state during a chat. For ST lorebook users, it is where you express the activation behavior that normally sits alongside an entry: rules check conditions, variables track the results, and those results determine which lorebook chapters are available for a reply. See the Playbook guide for the editor controls and a full explanation.
+Key difference: activation does not guarantee inclusion
+Making a chapter available does not force its full text into the model's context. Saucepan still manages lore through retrieval-augmented generation (RAG), which selects relevant information within context limits. A playbook controls which chapters are eligible; it does not bypass context selection or the available space.
+Not all context is guaranteed to be sent. Saucepan selects relevant lore within the available context budget, so even an activated chapter may not be included in full.
+This applies to constant entries and sticky activation too. “Always available” means the chapter remains eligible, not that every part is included in every reply. If your ST setup depends on several entries always reaching the model together, in full, playbook availability cannot guarantee that behavior. Check the actual context as well as the activation conditions.
+Where your ST entries and settings go
+In ST, an entry's content and activation settings live together. In Saucepan, the content becomes a lorebook chapter, and its activation settings are expressed in a linked playbook. You can keep your existing biographies and world descriptions; the part that changes is how you decide when they enter context.
+In your ST setup	In Saucepan
+Entry content and title/memo	Chapter text and title in a lorebook
+The entry's keyword, probability, or timing settings	Conditions and rules in the playbook, connected to that chapter's availability
+The lorebook attached to your character	The playbook attached to your companion, with the lorebook linked inside it
+For this setup, you do not need to attach the same lorebook separately to the companion. A playbook can link up to four of its creator's own lorebooks, and a companion can have one playbook at a time. If you already use a playbook on that companion, the lorebook behavior needs to be incorporated into that playbook.
+If your entries activate from keywords
+For a typical green-circle entry, preserve the entire match: the primary keys, optional filters, matching options, and scan window. Checking only whether a character's name has ever appeared changes the behavior.
+ST setting you use	Corresponding setup in Saucepan
+Primary keys	Check the selected message text and make the chapter available when a key matches. Recompute this before each reply.
+AND ANY secondary keys	Require a primary match and at least one secondary match.
+AND ALL secondary keys	Require a primary match and every secondary match.
+NOT ANY secondary keys	Require a primary match and no secondary matches.
+NOT ALL secondary keys	Require a primary match, but reject activation when every secondary key matches.
+Case sensitivity / whole words	Set the corresponding text-comparison options, or implement the checks in a script. Test punctuation, phrases, and non-English keys.
+Scan depth	Use Scan Messages in the updated Playbook editor (currently in beta) for a window of 1–10 messages, then choose user, companion, or both. The window is selected before filtering; depth 4 in an alternating chat scans 2 user messages when filtered to users. Consecutive companion messages count separately.
+Regex keys	Adapt the pattern to a supported regex comparison or script. JavaScript regex syntax and flags cannot be assumed to work unchanged.
+Example: a cast entry keyed to “Neil” with a five-message scan depth. The corresponding Saucepan chapter should be unavailable until Neil matches within that window, available while he matches, and unavailable again after the match leaves the window. The playbook must clear and recalculate the matching flag each reply. A flag that stays true after the first mention would keep Neil's biography available indefinitely.
+An after-reply check can only affect later context. To reproduce ST activation for the reply currently being generated, perform the match before that reply. Literal keyword matching does not require an LLM conditional.
+If you use constants, probability, timers, or groups
+These settings need their own equivalents; keyword matching alone does not reproduce them.
+ST setting you use	Corresponding setup in Saucepan
+Constant / blue-circle entry	Start the chapter as available without requiring a keyword. This keeps it eligible for context selection, not guaranteed to be included in full. If you also use probability or delay, combine those requirements in its availability condition.
+Disabled entry	Keep its chapter unavailable, with no rule enabling it. Its text can remain in the lorebook.
+Trigger probability	Use a Chance condition or random selection to decide availability after checking the other requirements. Rerolls evaluate chance again.
+Initial delay	Check the chat-message count before permitting activation. This is separate from a delay after a keyword match.
+Sticky	Record an expiry or remaining duration and keep the chapter available until it expires. Losing the keyword match should not immediately clear it.
+Cooldown	Record when the entry can activate again and prevent reactivation until then. Preserve its interaction with sticky duration.
+Inclusion groups	Choose among the eligible chapters together, then enable the selected chapter. Separate chance checks can select multiple entries.
+Group weights / priority / scoring	Put the selection policy into that shared decision: weighted choice, priority, or key-match scoring. There is no single ST group-setting field to copy.
+Sticky and cooldown need explicit state and timing rules. Groups usually need a coordinated rule or script. Large books may need to share state rather than assign a separate variable and rule to every entry, because playbooks have variable, rule, and script limits.
+If your book uses recursion, macros, or extensions
+Recursive keyword chains: a chapter becoming available does not automatically rescan its text for keys that activate other chapters. Express the dependencies explicitly, or use a script to evaluate the chain. Preserve the intended order and decide how cycles terminate.
+Variable-setting and conditional macros: move the state changes into playbook rules and use the resulting values to control chapters or playbook context. Pasting an ST macro program into a chapter does not execute it as ST logic. Ordinary supported name placeholders, such as {{user}} and {{char}}, can remain in chapter text.
+Outlets, STscript, automation IDs, and extensions: identify what each one actually does before adapting it. A prompt insertion, an external command, and a state update need different replacements. Playbook chapter availability is not a general substitute for these features, and a replacement may depend on scripts or data outside the lorebook export.
+Vector activation: Saucepan's ordinary lore retrieval can find relevant information, but its results are not equivalent to ST's vector thresholds or their interaction with keyword activation.
+An LLM can help rewrite complicated logic, but it cannot recover missing settings or establish that two setups behave identically. Test the conditions that activate and deactivate each affected entry.
+What playbooks and lorebooks cannot reproduce directly
+These are differences in Saucepan's context and execution systems. Recreating an activation rule does not remove them.
+ST behavior you want to preserve	Limitation in Saucepan
+Force every activated entry into context in full	Playbook availability cannot guarantee this. RAG selection and context trimming still apply. A successful keyword match does not prove the text reached the model.
+Place an entry at a particular prompt position, message role, or chat depth	Chapter availability has no equivalent controls. Playbook lore is placed in Saucepan's lore section.
+Preserve ST insertion order and priority exactly	Chapter activation does not reproduce ST's ordering controls or override Saucepan's relevance ranking and trimming.
+Carry over the ST World Info token budget	Saucepan allocates context using its own limits. An ST budget value cannot reserve that same amount of space or force more lore into a reply.
+Run STscript, automation IDs, or extension callbacks	Playbooks do not provide the ST execution environment. Some individual effects may be redesigned, but the original commands and extensions do not run as-is.
+Use ST outlets and arbitrary macro programs	Chapter text does not provide ST's outlet or macro execution system. Supported placeholders are separate from executable ST programs.
+Reproduce ST vector activation exactly	Saucepan's retrieval does not implement the same vector thresholds and activation interactions.
+Preserve every generation-type trigger or timed-effect lifecycle	Rerolls reevaluate playbook rules from the prior state. Continuations reuse availability; regenerating the opener skips playbook evaluation. ST timing cannot be assumed to carry over.
+Conditions based on speaker-name prefixes, persona or character scanning, or extension-provided data also need review: a playbook rule cannot use information it does not receive. Context limits can shorten the available message history.
+Other features, such as sticky timers, cooldowns, groups, and explicit activation chains, can be expressed with custom playbook logic within its limits. That is different from having a native ST setting with identical behavior. Test both which chapters become eligible and which text actually reaches the model; a character being mentioned or omitted in a reply does not establish either result.
+For the relevant Saucepan controls, see Dynamic Lorebook Context. For the original settings, see the ST World Info reference.
+Using the importer
+The Lorebook Importer offers two options:
+Import lore only copies text into an editable lorebook draft. It does not preserve ST activation logic; the saved lorebook uses Saucepan's ordinary relevance retrieval when attached normally.
+Import lore + logic creates a private lorebook and attached private playbook for supported activation settings. It does not publish either creation or replace a companion's existing playbook. This option is being tested on beta and may not yet be available on the main site.
+Upload a standalone ST lorebook JSON or a character-card JSON containing a character_book. Embedded books can include settings that standalone exports omit.
+Review the fallback matching settings and compatibility differences, preview entry text, and choose which supported entries to import. Unsupported entries are listed separately with warnings. Continue to confirm your selection.
+On the final details step, fill in the name, choose or upload a cover image for both creations, choose at least one tag, and mark adult content where appropriate. You can go back to change your entry selection without losing these details.
+Create the private pair. The importer checks both items against their editor requirements before saving. Then open the playbook and select it in your companion editor's playbook controls.
+What it converts: literal primary keywords; all four secondary-key combinations; case and whole-word controls; constant and disabled entries; probability; initial delay; and scan depths from 0 to 10 messages. Case-insensitive and whole-word keyword matching are limited to ASCII keys; non-ASCII keys require case-sensitive matching with whole-word matching off. Multiword keys use phrase matching. Supported name placeholders remain in chapter text.
+What it skips: individual entries with unsupported active regex keys, sticky/cooldown timers, inclusion groups, vector activation, character and generation-type filters, automation IDs, outlets, unsupported macros, or unrecognized active extension behavior. Each skipped entry is listed with its reasons, and its text and rules are omitted while supported entries still import. Unsupported book-wide settings, including recursive scanning, and books with no supported entries remain blocked. Some of these features can be authored manually as described above. Use lore-only import to keep all entry text, or adapt the logic yourself.
+Limits and differences: up to 200 entries and 2 MiB per JSON file; no more than 20 primary and 20 secondary keys per entry, with keywords up to 200 characters. The generated script must also fit the playbook script-size limit. It scans message text without speaker-name prefixes and follows Saucepan's generation lifecycle, placement, and context budgets. It does not bypass RAG selection or guarantee that all activated lore is included. Missing global settings require your confirmation; recursive scanning is assumed off when omitted. Zero scan depth produces no ordinary keyword matches. A disabled entry keeps its text but stays unavailable.
+The conversion uses ordinary logic and one sandboxed script, with no LLM conversion call or paid LLM conditionals. It does not rewrite biographies, copy images, create the companion, or merge into an existing playbook. Each fresh import creates a separate pair. If a save is interrupted, follow the recovery links and check your creations before starting again; a request may have succeeded even if its response was lost.
+Keep the original export and test a new chat with no keyword, one keyword, several keywords, a keyword leaving the scan window, and a reroll. Check chapter availability and context, rather than relying only on whether the model happened to mention a character.
+Page Nav
+Key difference: activation does not guarantee inclusion
+Where your ST entries and settings go
+If your entries activate from keywords
+If you use constants, probability, timers, or groups
+If your book uses recursion, macros, or extensions
+What playbooks and lorebooks cannot reproduce directly
+Using the importer
+© 2026 saucepan.ai
+·
+Privacy Policy
+·
+Terms of Service
+·
+Content & Community Guidelines
+·
+Suicide Prevention
+·
+FAQ
+·
+Models
+·
+Sitemap
+·
+Site Updates
+·
+Feature Requests
+·
+Support Us
+·
+Install App
+
+
+A pan with sauce in it, the logo of saucepan.ai
+Saucepan
+🫖
+
+
+
+Wiki Nav
+
+Getting Started
+Beginner's Guide to Navigation & Set up
+Advanced Users Manual
+Vibe Search
+Chatting
+Beginner's Guide to Chatting
+Group Chats
+What Are Lorebooks?
+Models & Credits
+Help! The LLM is...
+Chat Memories
+Narration
+Creating
+How to: Create or Upload a Bot
+Playbooks
+Variables and Rules
+Dynamic Lorebook Context
+Advanced Rules
+Using Multiple Playbooks
+Profile Pages
+Guides
+Saucepan Text Formatting
+Games
+Bouncy Pan
+Sauce Hop
+Block Drop
+Space Elevator
+Orbital
+Hot & Cold
+External Providers (a.k.a. Proxies)
+Community
+Guide to Community & Social Engagement
+Hiding Content & Safety Controls
+Collaboration & Gifting
+Community Creations
+Help / Feedback
+Page Nav
+
+Customizing Your Experience
+Home Page
+Site Event (Top Banner)
+Chat Resume
+Combined Feed
+Browse Companions
+Chat Settings (Session Settings - DEVICE SPECIFIC)
+Advanced Chat Controls
+External Providers aka Proxies
+Wiki
+Getting Started
+Beginner's Guide to Navigation & Set up
+Advanced Users Manual
+Vibe Search
+Chatting
+Beginner's Guide to Chatting
+Group Chats
+What Are Lorebooks?
+Models & Credits
+Help! The LLM is...
+Chat Memories
+Narration
+Creating
+How to: Create or Upload a Bot
+Playbooks
+Variables and Rules
+Dynamic Lorebook Context
+Advanced Rules
+Using Multiple Playbooks
+Profile Pages
+Guides
+Saucepan Text Formatting
+Games
+Bouncy Pan
+Sauce Hop
+Block Drop
+Space Elevator
+Orbital
+Hot & Cold
+External Providers (a.k.a. Proxies)
+Community
+Guide to Community & Social Engagement
+Hiding Content & Safety Controls
+Collaboration & Gifting
+Community Creations
+Help / Feedback
+Advanced Users Manual
+
+Feedback
+leek
+leek
+x
+x
+Updated 7 months ago
+Customizing Your Experience
+Home Page
+The Home page is your jumping-off point for everything happening on Saucepan.ai. It is structured to show you the most relevant content immediately:
+Site Event (Top Banner)
+Always displayed at the very top. Each month features a specific theme where creators are encouraged to build and share companions based on that month's concept.
+Chat Resume
+Directly below the event banner, you will find your most recent conversations. This allows you to jump back into your stories with a single click.
+Combined Feed
+A stream showcasing the latest posts and companions specifically from the creators you follow.
+Browse Companions
+The discovery section where you can find your next story. You can tailor how content is presented to you through various sorting and filtering mechanisms.
+Sorting Options & Saved Searches: You can now customize what you want on your home page. You can save specific search queries with your preferred filters (tags, spice level, sort by date, etc.) to have a curated list of companions that update automatically based on your criteria. This will show up on your Home Page under Browse companions.
+To create your own filter to show on your Home Page, go to Companion Search and check the filters you want.
+
+Once you've done so, you can select it to show in your home page in Saved Searches: Toggle Homepage then hit save on the bottom of your screen. You can also start in this page and hit +Add to bring you to the Companion Search page:
+
+Saved Searches
+
+Home Page Saved Searches
+Chat Settings (Session Settings - DEVICE SPECIFIC)
+Once you are in an active chat session, you can use the Gear icon to configure session-specific behavior:
+
+Chat Setting Button
+
+Chat Settings
+Chat Appearance: Another spot to set the text color and background image (Globally or per chat session)
+Send message on enter: Toggle whether the Enter key sends a message immediately. (Default: Enter to send, Ctrl+Enter for a new line).
+Modifier key: Customize which key (Ctrl or Shift) acts as the modifier for the Enter command.
+Hide Companion image (Desktop only): Toggles the visibility of the companion's portrait within the chat window.
+Chat Picture Size: Adjust the scale of images shared or displayed in the chat log.
+Paragraph Cleanup: Normalizes paragraph breaks from the LLM. It converts inconsistent spacing into a clean, uniform format to ensure a consistent reading experience.
+Disable Text Streaming: Replaces real-time text generation with a classic loading indicator. ⚠️ Note: Enabling this may result in the “timeout and reset” issue where a nearly completed message suddenly changes to a different response. Use with caution.
+Full Width Chat: Removes horizontal constraints, allowing the text area to expand to the full width of your display.
+Advanced Chat Controls
+
+Advanced Chat Controls
+For granular control over specific sessions, the Advanced menu offers:
+Advanced Prompt: Add custom instructions specifically for the active chat.
+Temperature Override: Adjust the “randomness” of responses.
+Low Values (-100%): Forces deterministic responses (Temperature 0).
+High Values (towards +200%): Encourages creativity. (⚠️ WE DO NOT RECOMMEND SETTING THIS TO HIGHER THEN 50%. IT WILL SPIT OUT JIBBERISH.)
+External Providers aka Proxies
+Refer to the wiki
+Page Nav
+Customizing Your Experience
+Home Page
+Site Event (Top Banner)
+Chat Resume
+Combined Feed
+Browse Companions
+Chat Settings (Session Settings - DEVICE SPECIFIC)
+Advanced Chat Controls
+External Providers aka Proxies
+© 2026 saucepan.ai
+·
+Privacy Policy
+·
+Terms of Service
+·
+Content & Community Guidelines
+·
+Suicide Prevention
+·
+FAQ
+·
+Models
+·
+Sitemap
+·
+Site Updates
+·
+Feature Requests
+·
+Support Us
+·
+Install App	
+
+
+A pan with sauce in it, the logo of saucepan.ai
+Saucepan
+🫖
+
+
+
+Wiki Nav
+
+Getting Started
+Beginner's Guide to Navigation & Set up
+Advanced Users Manual
+Vibe Search
+Chatting
+Beginner's Guide to Chatting
+Group Chats
+What Are Lorebooks?
+Models & Credits
+Help! The LLM is...
+Chat Memories
+Narration
+Creating
+How to: Create or Upload a Bot
+Playbooks
+Variables and Rules
+Dynamic Lorebook Context
+Advanced Rules
+Using Multiple Playbooks
+Profile Pages
+Guides
+Saucepan Text Formatting
+Games
+Bouncy Pan
+Sauce Hop
+Block Drop
+Space Elevator
+Orbital
+Hot & Cold
+External Providers (a.k.a. Proxies)
+Community
+Guide to Community & Social Engagement
+Hiding Content & Safety Controls
+Collaboration & Gifting
+Community Creations
+Help / Feedback
+Page Nav
+
+Start a group chat
+Choose who replies
+What the LLM sees
+Advanced usage
+Companion permissions and compatibility
+Wiki
+Getting Started
+Beginner's Guide to Navigation & Set up
+Advanced Users Manual
+Vibe Search
+Chatting
+Beginner's Guide to Chatting
+Group Chats
+What Are Lorebooks?
+Models & Credits
+Help! The LLM is...
+Chat Memories
+Narration
+Creating
+How to: Create or Upload a Bot
+Playbooks
+Variables and Rules
+Dynamic Lorebook Context
+Advanced Rules
+Using Multiple Playbooks
+Profile Pages
+Guides
+Saucepan Text Formatting
+Games
+Bouncy Pan
+Sauce Hop
+Block Drop
+Space Elevator
+Orbital
+Hot & Cold
+External Providers (a.k.a. Proxies)
+Community
+Guide to Community & Social Engagement
+Hiding Content & Safety Controls
+Collaboration & Gifting
+Community Creations
+Help / Feedback
+Group Chats
+
+Feedback
+x
+x
+Aru
+Aru
+Updated 17 days ago
+Group chats let several companions take turns in the same conversation. They can respond to you and to each other. Group chats are a Saucepan Labs feature.
+Start a group chat
+Open a new or existing chat. In Chat Settings, choose Create a group chat, add the companions you want, then review and save your changes. If you start from an existing chat, you keep its conversation history.
+The standard limits are 2 companions on Free and 5 on Saucepan+. The limit counts companions only, including the one you started with. Preparing the group uses one message credit on Free and is included with Saucepan+.
+
+The group setup panel showing which companions are in the chat.
+Choose who replies
+Pick a companion for the next turn, use Random to let chance decide, or use Auto to let Saucepan choose based on the conversation. Choose Narrator when you want to move the scene forward from a narrator’s perspective.
+
+The speaker picker showing Random, Auto, Narrator, and the companions.
+What the LLM sees
+When a companion replies, the LLM gets that companion’s full character context and relevant entries from their lorebooks. The other companions are represented by short summaries. The chat’s memories and Response Instructions can also shape the reply.
+If a detail matters to the scene, mention it in the chat. Summaries can leave out details.
+Advanced usage
+In Chat Settings → Advanced, use Narrator Advanced Prompt to guide the narration, such as its tone, pacing, or point of view. Saucepan sends this prompt to the LLM only on turns where Narrator is selected.
+In Narrator mode, the LLM gets only a short summary for each companion, leaving more room for chat history. Use Narrator for general roleplay when you want to focus on the scene as a whole.
+Companion permissions and compatibility
+On a companion’s profile, look for Group chats under Details. The row shows which new pairings the companion’s policy allows for you.
+
+The Group chats row under Providers in a companion’s Details tab, showing Allowed.
+Allowed means this companion can pair with any companion whose policy also allows the pairing.
+Same creator only means both companions must be owned by the same creator.
+Shared collection only means both companions must be approved members of a common collection.
+Same creator or shared collection means either condition is enough.
+Disabled means this companion is unavailable for new group pairings.
+Both companions’ rules apply. If a companion says Allowed and the other says Same creator only, they can pair only if they share a creator. When you add a companion to an existing group, it must be able to pair with every companion already in the group.
+If you own the companion, Allowed for you means you can add it even if you’ve restricted it for other people. The other companions’ rules still apply.
+Set your default in Creator Settings. In a companion’s editor, open Settings → Group chats to choose a different policy or select Use creator setting. If neither setting has been chosen, the policy is Same creator only.
+Policy changes apply to new pairings. Companions already in a group can stay together. If you remove and re-add a companion, Saucepan checks its pairings again.
+Group chats currently use Saucepan models and can’t be combined with Party mode. Playbooks pause while multiple companions are in the chat and can resume when you return to one companion.
+Page Nav
+Start a group chat
+Choose who replies
+What the LLM sees
+Advanced usage
+Companion permissions and compatibility
+© 2026 saucepan.ai
+·
+Privacy Policy
+·
+Terms of Service
+·
+Content & Community Guidelines
+·
+Suicide Prevention
+·
+FAQ
+·
+Models
+·
+Sitemap
+·
+Site Updates
+·
+Feature Requests
+·
+Support Us
+·
+Install App
+
+
+A pan with sauce in it, the logo of saucepan.ai
+Saucepan
+🫖
+
+
+
+Wiki Nav
+
+Getting Started
+Beginner's Guide to Navigation & Set up
+Advanced Users Manual
+Vibe Search
+Chatting
+Beginner's Guide to Chatting
+Group Chats
+What Are Lorebooks?
+Models & Credits
+Help! The LLM is...
+Chat Memories
+Narration
+Creating
+How to: Create or Upload a Bot
+Playbooks
+Variables and Rules
+Dynamic Lorebook Context
+Advanced Rules
+Using Multiple Playbooks
+Profile Pages
+Guides
+Saucepan Text Formatting
+Games
+Bouncy Pan
+Sauce Hop
+Block Drop
+Space Elevator
+Orbital
+Hot & Cold
+External Providers (a.k.a. Proxies)
+Community
+Guide to Community & Social Engagement
+Hiding Content & Safety Controls
+Collaboration & Gifting
+Community Creations
+Help / Feedback
+Page Nav
+
+What Lorebooks Are NOT
+How to Use Them
+How It Works
+Technical Stuff
+What Belongs Where?
+Expected behaviour when things change
+Community Resources
+Wiki
+Getting Started
+Beginner's Guide to Navigation & Set up
+Advanced Users Manual
+Vibe Search
+Chatting
+Beginner's Guide to Chatting
+Group Chats
+What Are Lorebooks?
+Models & Credits
+Help! The LLM is...
+Chat Memories
+Narration
+Creating
+How to: Create or Upload a Bot
+Playbooks
+Variables and Rules
+Dynamic Lorebook Context
+Advanced Rules
+Using Multiple Playbooks
+Profile Pages
+Guides
+Saucepan Text Formatting
+Games
+Bouncy Pan
+Sauce Hop
+Block Drop
+Space Elevator
+Orbital
+Hot & Cold
+External Providers (a.k.a. Proxies)
+Community
+Guide to Community & Social Engagement
+Hiding Content & Safety Controls
+Collaboration & Gifting
+Community Creations
+Help / Feedback
+What Are Lorebooks?
+
+Feedback
+Saucepan
+Saucepan
+Aru
+Aru
+x
+x
+Updated 3 months ago
+
+Lorebooks are just collections of lore. Think world building info, character backstories, and extra details to spice up your chats. They act like a knowledge base to help bring your stories to life.
+What Lorebooks Are NOT
+Let's clear this up first. Lorebooks aren't:
+An events system: They don't trigger actions.
+Programming: You can't write code here, there are no triggers
+Scripts: They don't automate responses.
+At Saucepan, lorebooks are exactly what they sound like. Books that contain lore. Our custom lorebook engine handles the rest. All chats on our platform use this engine by default.
+How to Use Them
+You can stick lorebooks in three places depending on what you need:
+Companion Lorebooks: Attached to a specific character. Only the creator can change these. Great for that character's specific world or history.
+Persona Lorebooks: Attached to your profile. You can dump essentially unlimited info about yourself and your preferences here to use across different chats.
+Chat Lorebooks: Flexible books you can attach to any single chat. Perfect if you want to add some specific flavor to a conversation without changing your whole persona or the companion.
+How It Works
+We use a custom engine to pull lore based on meaning, not just keywords.
+If you have a section about your magic system and mention a “wand” in chat, our system knows those are related. It pulls that info into the chat so the LLM knows what you're talking about. You don't need perfect organisation, just get the info in there.
+Technical Stuff
+No Limits: Write as much as you want.
+Context: We reserve about 20% of the chat context specifically for lore where possible.
+What Belongs Where?
+These fit well for Lorebooks:
+Side characters
+Events not integral to the story
+World history and timelines
+Magic systems or technology
+Locations and geography
+These would go better into the Companion Description (but don't let us stop you from experimenting!):
+Personality and mannerisms
+Physical appearance
+Core motivations
+Expected behaviour when things change
+Lorebooks are live sources of information, not copies frozen when a chat starts. An attached book can keep supplying lore as its creator updates it. Existing messages stay as they were.
+If this happens…	What to expect
+The creator edits the lorebook midway through a chat	Later replies can use the updated lore without starting a new chat or reattaching the book. A reply already being generated may still use earlier content, and updates can take a short time to appear.
+A lorebook attached to a companion is set to private	It still applies through the companion, including in new chats with that companion. People without access can no longer open or read the lorebook, but its lore can still be supplied to the LLM.
+A lorebook attached directly to an existing chat is set to private	It continues working in that chat. People without access can no longer open or read the book, but making it private does not detach it or stop its lore being supplied to the LLM.
+You try to start a new chat with someone else's lorebook selected after it becomes private	You cannot start the new chat with that selection. Detach the private lorebook from your chat lorebook selection and try again. If it is saved as a default for new chats, remove it from those defaults too. This restriction does not stop existing attached use or lorebooks supplied through the companion. You can still select private lorebooks you own.
+The lorebook is detached or disabled in one place	It stops being supplied through that attachment on later replies. Check the other sources too: the same book may also be attached to the companion, persona or chat.
+The same lorebook is attached in the chat and on the companion	The lorebook is included only once, so attaching it in both places does not duplicate its lore. Removing the chat attachment does not stop the companion attachment from supplying it.
+The lorebook itself is deleted	It becomes unavailable for future lore selection once the change is picked up. This is different from making it private. Old messages are not erased, and a reply already in progress may still contain information it loaded earlier.
+You continue or regenerate a reply after the lorebook changes	Lorebook content is not preserved as an immutable snapshot of the original reply. Updated text, added chapters or removed chapters can change the available context.
+Attached lore does not appear in a reply	An attachment makes lore eligible for use; it does not force every chapter into every reply. Relevance and available context space affect what is selected, and the LLM may not explicitly mention selected lore.
+Changing, hiding or removing lore does not make the LLM forget details already written in the chat. If an update changes an important story fact, explain the change in the conversation or begin a new chat for a fresh history.
+Community Resources
+Check out the Community Lorebooks page to see what other people have made. It's a great way to find content for your own chats or get inspiration for your own books.
+Here's a guide on how to structure lorebooks:
+https://saucepan.ai/p/Saucepan/lorebook-guide
+Here are some guides made by members of the community as well:
+Lorebook guide by @Dillen
+https://saucepan.ai/p/Dillen/base-lorebook
+Page Nav
+What Lorebooks Are NOT
+How to Use Them
+How It Works
+Technical Stuff
+What Belongs Where?
+Expected behaviour when things change
+Community Resources
+© 2026 saucepan.ai
+·
+Privacy Policy
+·
+Terms of Service
+·
+Content & Community Guidelines
+·
+Suicide Prevention
+·
+FAQ
+·
+Models
+·
+Sitemap
+·
+Site Updates
+·
+Feature Requests
+·
+Support Us
+·
+Install App
+
+
+A pan with sauce in it, the logo of saucepan.ai
+Saucepan
+🫖
+
+
+
+Wiki Nav
+
+Getting Started
+Beginner's Guide to Navigation & Set up
+Advanced Users Manual
+Vibe Search
+Chatting
+Beginner's Guide to Chatting
+Group Chats
+What Are Lorebooks?
+Models & Credits
+Help! The LLM is...
+Chat Memories
+Narration
+Creating
+How to: Create or Upload a Bot
+Playbooks
+Variables and Rules
+Dynamic Lorebook Context
+Advanced Rules
+Using Multiple Playbooks
+Profile Pages
+Guides
+Saucepan Text Formatting
+Games
+Bouncy Pan
+Sauce Hop
+Block Drop
+Space Elevator
+Orbital
+Hot & Cold
+External Providers (a.k.a. Proxies)
+Community
+Guide to Community & Social Engagement
+Hiding Content & Safety Controls
+Collaboration & Gifting
+Community Creations
+Help / Feedback
+Page Nav
+
+What Memories Are NOT
+How to Use Them
+Manual summaries (all users)
+Smart Memories (Saucepan+)
+Memory budget
+Automatic memory summaries
+Automatic memory management and compaction (Saucepan+)
+Advanced summary settings
+Tips
+Storage Limits & Features
+Wiki
+Getting Started
+Beginner's Guide to Navigation & Set up
+Advanced Users Manual
+Vibe Search
+Chatting
+Beginner's Guide to Chatting
+Group Chats
+What Are Lorebooks?
+Models & Credits
+Help! The LLM is...
+Chat Memories
+Narration
+Creating
+How to: Create or Upload a Bot
+Playbooks
+Variables and Rules
+Dynamic Lorebook Context
+Advanced Rules
+Using Multiple Playbooks
+Profile Pages
+Guides
+Saucepan Text Formatting
+Games
+Bouncy Pan
+Sauce Hop
+Block Drop
+Space Elevator
+Orbital
+Hot & Cold
+External Providers (a.k.a. Proxies)
+Community
+Guide to Community & Social Engagement
+Hiding Content & Safety Controls
+Collaboration & Gifting
+Community Creations
+Help / Feedback
+Chat Memories
+
+Feedback
+x
+x
+Updated about 2 months ago
+Memories are persistent notes that stick to a specific chat. You can think of them as sticky facts your companion should always remember, like character names, promises, plot beats, and your personal preferences. Because the AI reads these memories every time it generates a reply, you won't have to keep repeating yourself in every session.
+What Memories Are NOT
+Before we dive in, let's clear up a few common misconceptions about what memories actually do.
+They are not Lorebooks. Lorebooks are comprehensive world-building documents that you attach to a chat, persona, or companion, whereas memories are much simpler notes designed for a single conversation.
+It is not your chat history. The chat history is still incredibly important for context, and memories simply sit alongside those recent messages to provide long-term background information.
+How to Use Them
+You can get started by opening the Memories tab in any chat. From that menu, you can manually create, edit, search, and import or export your memories. You will also see your current memory count and token usage displayed at the top of the tab.
+Keep in mind that memories are unique to each chat, so starting a new conversation will not automatically copy them over (but forking a chat will copy the memories). If you want to move memories between chats, you can easily do so using backup/restore option in the dropdown menu in the memories tab.
+
+
+Manual summaries (all users)
+Whenever you want to save a moment from your conversation, you can click the brain icon in the message toolbar on any user or companion message to create a new memory from that message and the messages before it.
+You can pick how many messages to include, filter by role, or select them individually. Anything too small will not use the summarisation and will be copied whole-sail into a memory. Larger selections use LLM summarisation (1 credit for free users; Saucepan+ and beta users pay half price at 0.5 credits) at the target sizes below.
+Any memory created through LLM summarisation whether manually or automatic summaries, shows an Auto badge in your list.
+Saucepan+ can expand Advanced in the modal to change length and style. Everyone else gets Regular / Prose.
+
+
+Smart Memories (Saucepan+)
+If you are a Saucepan+ subscriber, you will have access the Smart Memory features.
+Memory budget
+Every Saucepan+ user has a memory budget that controls how many tokens of memories we try to load for each message. By default it is set to your tier maximum (1,500 for Teaspoon, 2,500 for Porcelain, 4,000 for Ladle), and you can use the slider to set it lower if you want tighter context.
+If your total stored memories stay under the budget, every enabled memory loads normally (pinned memories are listed first).
+If your stored memories exceed the budget, the engine picks the most relevant ones up to your limit.
+Pin must-keep facts so they are always loaded into the memory context.
+A single memory larger than your budget can never load. Split oversized notes into smaller pieces.
+Use the slider to adjust your budget and hit Save. The tab warns you if pinned memories alone exceed the budget, or if any single memory is larger than the whole budget.
+We aren't going to gatekeep this, but if you're a free user, you can achieve the same effect by attaching a lorebook to the chat. The difference is that memories have a dedicated budget allocated while doing the lorebook method will be competing with the lorebooks for context.
+Automatic memory summaries
+This feature automatically compresses older chat history into memories in the background when you send messages. Your recent messages are always left out, as that will already go to the LLM for generating a new message.
+When you first turn automatic summaries on, you can choose to either start from the beginning of your entire chat history or start summarising from now on. You can turn the feature off at any time; existing automatic memories stay in your list until you delete them.
+Tap the gear icon beside the toggle to change how future batches are written.
+
+
+Automatic memory management and compaction (Saucepan+)
+When Automatic Memories is on, Automatic compaction is on by default too. As stored memories fill up, it combines eligible older notes so new summaries can continue to be saved. Pinned memories are left alone, and you can inspect the originals through View source. A compacted note is a summary, so some detail may be lost.
+Use Compaction settings in the Memories tab to change when it runs or turn it off. To enable Automatic Memories for all new chats, go to Settings > Chat > Default Smart Memories.
+Advanced summary settings
+Saucepan+ or beta required. These options control how AI-written memories are phrased. They apply to future summaries only; existing memories are not rewritten.
+Option	Values	Used in
+Summary length	Succinct, Regular (default), Elaborate	Manual and automatic
+Summary style	Prose (default), Bullet points	Manual and automatic
+Include messages from	Both (default), User only, Companion only	Automatic only
+Summary frequency	Frequent, Balanced (default), Sparse	Automatic only
+Summary length
+Option	Target size
+Succinct	50 to 75 words
+Regular	75 to 200 words
+Elaborate	200 to 400 words
+Summary frequency (automatic only)
+Option	Reads about every	Effect
+Frequent	1,500 words	More memories, finer detail
+Balanced	3,000 words	Default balance
+Sparse	4,500 words	Fewer memories, broader beats
+Configure in the manual summarise modal (Advanced), the auto-summary enable or settings modals, or Settings > Chat > Default Smart Memories for new chats.
+Tips
+Disable outdated notes to temporarily remove them from context without deleting them.
+Split huge memories into smaller chunks, a few topics per memory works best.
+Storage Limits & Features
+Free users can store up to 100 memories and 1,500 tokens total per chat. Manual creation, editing, enable/disable, and brain-icon summaries are available. Raw-text memories are free; AI summarisation costs 1 credit.
+Saucepan+ users can store up to 250 memories and 10,000 tokens total per chat, with a per-message memory budget of up to 1,500 / 2,500 / 4,000 tokens depending on tier (Teaspoon / Porcelain / Ladle). AI memory summaries cost 0.5 credits — half the free-user rate. Features include the memory budget slider, automatic summaries, pinning, relevance-based selection, and advanced summary settings.
+Note: If you stop subscribing, you will not lose your memories, but memories will be randomly selected to fit into the 1500 token limit for each message. So your responses might not perform well. We suggest deleting memories till it's within the limits again.
+You can review exact limits for your plan on the Pricing page.
+
+Page Nav
+What Memories Are NOT
+How to Use Them
+Manual summaries (all users)
+Smart Memories (Saucepan+)
+Memory budget
+Automatic memory summaries
+Automatic memory management and compaction (Saucepan+)
+Advanced summary settings
+Tips
+Storage Limits & Features
+© 2026 saucepan.ai
+·
+Privacy Policy
+·
+Terms of Service
+·
+Content & Community Guidelines
+·
+Suicide Prevention
+·
+FAQ
+·
+Models
+·
+Sitemap
+·
+Site Updates
+·
+Feature Requests
+·
+Support Us
+·
+Install App
+
+
+A pan with sauce in it, the logo of saucepan.ai
+Saucepan
+🫖
+
+
+
+Wiki Nav
+
+Getting Started
+Beginner's Guide to Navigation & Set up
+Advanced Users Manual
+Vibe Search
+Chatting
+Beginner's Guide to Chatting
+Group Chats
+What Are Lorebooks?
+Models & Credits
+Help! The LLM is...
+Chat Memories
+Narration
+Creating
+How to: Create or Upload a Bot
+Playbooks
+Variables and Rules
+Dynamic Lorebook Context
+Advanced Rules
+Using Multiple Playbooks
+Profile Pages
+Guides
+Saucepan Text Formatting
+Games
+Bouncy Pan
+Sauce Hop
+Block Drop
+Space Elevator
+Orbital
+Hot & Cold
+External Providers (a.k.a. Proxies)
+Community
+Guide to Community & Social Engagement
+Hiding Content & Safety Controls
+Collaboration & Gifting
+Community Creations
+Help / Feedback
+Page Nav
+
+How it works
+Opening narration
+Voices
+Credits
+Sharing
+Wiki
+Getting Started
+Beginner's Guide to Navigation & Set up
+Advanced Users Manual
+Vibe Search
+Chatting
+Beginner's Guide to Chatting
+Group Chats
+What Are Lorebooks?
+Models & Credits
+Help! The LLM is...
+Chat Memories
+Narration
+Creating
+How to: Create or Upload a Bot
+Playbooks
+Variables and Rules
+Dynamic Lorebook Context
+Advanced Rules
+Using Multiple Playbooks
+Profile Pages
+Guides
+Saucepan Text Formatting
+Games
+Bouncy Pan
+Sauce Hop
+Block Drop
+Space Elevator
+Orbital
+Hot & Cold
+External Providers (a.k.a. Proxies)
+Community
+Guide to Community & Social Engagement
+Hiding Content & Safety Controls
+Collaboration & Gifting
+Community Creations
+Help / Feedback
+Narration
+
+Feedback
+x
+x
+Updated 3 months ago
+Narration turns any chat message into spoken audio. Pick the sections you want to hear (quotes, italics, the whole message) and Saucepan generates voice clips you can play, pause, scrub, and replay. Clips are saved with the message, so coming back to a chat days later means you can hit play again without spending credits.
+This page covers what narration is, how to use it, and how it interacts with credits, voices, and sharing.
+How it works
+Per-message playback. Open narration on a companion or user message and Saucepan splits the text into sections (chunks). Each section can be narrated independently.
+Selectable sections. Click sections to pick what to narrate. Use the bulk select button to grab everything, just the ready clips, or only italics / quotes / bold. Handy if your stories use italics for inner thought and quotes for spoken lines.
+Auto-advance. With auto-advance on, finishing a message walks playback into the next one. Great for catching up on a long chat hands-free.
+Resumable clips. Once a section has been generated, its clip is stored against the message. Replaying it later is free.
+Adjustable playback. Speed, gap between sections, gap between messages, and output device all live in voice settings.
+Opening narration
+On any message, click the speaker icon in the message toolbar. The first time you do this Saucepan will detect the best narration settings for you by detecting which parts of speech are narration and which parts are your companion speaking or thinking. If your companion has a recommended voice, Saucepan will also pick that for you. You can change all of this later in voice settings if you want.
+While narration is open:
+Click sections to add or remove them from the selection.
+Generate / Play / Pause. If there are clips that need generation, this will generate the clips. Otherwise this is the play/pause button.
+Exit. Closes the panel. Existing clips stay attached to the message.
+The speaker icon on the message turns green once at least one clip has been generated, so you can scan a long chat and see which sections are already voiced.
+Voices
+Every chat has a narrator voice for companion lines and one for user (your) lines. Companions can ship with a recommended voice set by the creator; if there is one, Saucepan uses it the first time you open narration. Otherwise it picks a random voice for you. Either way, you can change it at any time.
+You can:
+Change the narrator voice for a chat from the voice settings panel (Settings → Open voice settings, or the /chat/{id}/voice tab).
+Set your default narrator voice under Settings → Site Experience.
+Browse all available voices at /voice-catalogue.
+Changing the voice does not invalidate clips you have already generated. Re-generating a section will use the current voice.
+Credits
+Narration uses credits which are shared with your message credits (except on the Ladle plan, where is a specific pool of credits for narration). You can see your remaining credits on the Premium page.
+Two things to remember:
+Replays are free. Only the first generation of a clip costs credits.
+Regeneration costs credits. If you change the voice or re-narrate a section, that's a new generation.
+Plans and current limits live on the Pricing page.
+Sharing
+Narrations can be shared without exposing the rest of the chat. From a chat:
+Open the Share tab.
+Choose Share Narration.
+Pick which messages (and which sections inside those messages) you want included.
+Saucepan creates a public /share/narration/{id} link anyone can open, play, and download.
+Shares are read-only. Recipients can't see the rest of your chat, your persona, or your prompts. Only the audio you selected, plus the message text those clips were generated from.
+You can list, revoke, or update existing shares from the same Share tab.
+Page Nav
+How it works
+Opening narration
+Voices
+Credits
+Sharing
+© 2026 saucepan.ai
+·
+Privacy Policy
+·
+Terms of Service
+·
+Content & Community Guidelines
+·
+Suicide Prevention
+·
+FAQ
+·
+Models
+·
+Sitemap
+·
+Site Updates
+·
+Feature Requests
+·
+Support Us
+·
+Install App
+
+
+
+A pan with sauce in it, the logo of saucepan.ai
+Saucepan
+🫖
+
+
+
+Wiki Nav
+
+Getting Started
+Beginner's Guide to Navigation & Set up
+Advanced Users Manual
+Vibe Search
+Chatting
+Beginner's Guide to Chatting
+Group Chats
+What Are Lorebooks?
+Models & Credits
+Help! The LLM is...
+Chat Memories
+Narration
+Creating
+How to: Create or Upload a Bot
+Playbooks
+Variables and Rules
+Dynamic Lorebook Context
+Advanced Rules
+Using Multiple Playbooks
+Profile Pages
+Guides
+Saucepan Text Formatting
+Games
+Bouncy Pan
+Sauce Hop
+Block Drop
+Space Elevator
+Orbital
+Hot & Cold
+External Providers (a.k.a. Proxies)
+Community
+Guide to Community & Social Engagement
+Hiding Content & Safety Controls
+Collaboration & Gifting
+Community Creations
+Help / Feedback
+Page Nav
+
+Variables
+Variable IDs and display names
+Starting scenarios
+Rules
+When a rule runs
+What a rule can do
+LLM conditionals
+Tips
+Related
+Wiki
+Getting Started
+Beginner's Guide to Navigation & Set up
+Advanced Users Manual
+Vibe Search
+Chatting
+Beginner's Guide to Chatting
+Group Chats
+What Are Lorebooks?
+Models & Credits
+Help! The LLM is...
+Chat Memories
+Narration
+Creating
+How to: Create or Upload a Bot
+Playbooks
+Variables and Rules
+Dynamic Lorebook Context
+Advanced Rules
+Using Multiple Playbooks
+Profile Pages
+Guides
+Saucepan Text Formatting
+Games
+Bouncy Pan
+Sauce Hop
+Block Drop
+Space Elevator
+Orbital
+Hot & Cold
+External Providers (a.k.a. Proxies)
+Community
+Guide to Community & Social Engagement
+Hiding Content & Safety Controls
+Collaboration & Gifting
+Community Creations
+Help / Feedback
+Variables and Rules
+
+Feedback
+x
+x
+Saucepan
+Saucepan
+Updated 3 months ago
+Part of Playbooks.
+Variables are the status. Rules are what change that status every turn.
+If you only remember one thing from this page: set up your variables first, then write rules that update them. Lorebooks and advanced stuff come after that.
+Variables
+You start by defining variables — up to 15. Each one is either:
+Yes / no (boolean), like is_married
+A number, like trust_level from 0 to 100
+Short text, like location
+All of these are available to the LLM so it knows the current status of the chat. Some people call this the HUD or chat state.
+You can also write plain-English descriptions for each value, so the LLM sees something nicer than raw true or 42. For numbers, you can set ranges like “0-10 strangers”, “11-50 friends”, and so on.
+If a variable is only for bookkeeping and you don't want it in the visible status line, you can hide it from the story status. It still works for rules and for the LLM.
+Variable IDs and display names
+Each variable has a stable id and a display name. State, rule targets, lore flip conditions, and starting-scenario values refer to the ID. Luau expressions and scripts also use IDs, for example param.trust_level or state.trust_level.
+Keep variable IDs stable when you want values to carry between Playbooks. Display names can change independently. An ID of trust_level can have a display name of “Trust” or “Relationship trust” without breaking the match. Giving two different IDs the same display name does not connect their values.
+Stored values are normalized against the active Playbook's variable definitions: missing or incompatible values use defaults, and numeric values may be clamped to the current bounds. Reusing an old ID can recover a retained value, so use a new ID for a different piece of state. Inactive values are subject to the 50-entry state bag limit.
+Starting scenarios
+You can set different starting values based on which companion starting message / scenario the chatter picks.
+In the easiest playbook, it can just be:
+Scenario 1: not married, relationship level 0
+Scenario 2: married, relationship level 100
+The first scenario uses your default values. Extra scenarios are an ordered list that maps onto starting messages 2, 3, and so on. If a scenario doesn't set a variable, that variable keeps its default.
+Rules
+Every turn, rules can update variables. You can have up to 15 rules across both phases; at most three of those can be LLM conditionals, and at most three can be code rules. They run in two phases:
+Before the reply. Update status so the LLM can read it while writing.
+After the reply. Update status based on what just happened in the reply (and what the user said).
+A simple way to think about it:
+Before = set the stage
+After = record what changed
+When a rule runs
+A rule only runs when its condition matches. Basic conditions look at things like:
+Variable values (trust is above 50, married is true)
+How long the chat is / message checks
+Chance (roll a percentage each time)
+What a rule can do
+When a rule fires, it updates variables. Common options:
+Set a value
+Increase or decrease a number
+Flip a yes/no
+Pick something random (a number, a string from a list, and so on)
+Random rolls happen fresh every time. Re-running a turn can produce a different result. That's intentional.
+For calculated values or full branching logic, see Advanced Rules.
+LLM conditionals
+For fuzzy judgment calls that are too hard for basic checks, you can add an LLM conditional. Example: “If the player was hostile, decrease trust by 1-5.”
+That makes the playbook a premium playbook. When any of those actually run, it costs one extra utility credit for that generation, including regenerations.
+Every LLM conditional should have a normal fallback. Chatters can also turn conditionals off on the chat; when that happens, the fallback is used instead.
+Tips
+Put “set the stage” rules before the reply.
+Put “react to what was said / written” rules after the reply.
+Keep variable IDs stable when you want values to carry between Playbooks. Display names can change independently; rules and lore flips reference IDs.
+Prefer a small set of meaningful variables over a giant pile of flags.
+Related
+Dynamic Lorebook Context: use variables to reveal lore
+Advanced Rules: Luau expressions and scripts (gets technical)
+Playbooks: overview
+Page Nav
+Variables
+Variable IDs and display names
+Starting scenarios
+Rules
+When a rule runs
+What a rule can do
+LLM conditionals
+Tips
+Related
+© 2026 saucepan.ai
+·
+Privacy Policy
+·
+Terms of Service
+·
+Content & Community Guidelines
+·
+Suicide Prevention
+·
+FAQ
+·
+Models
+·
+Sitemap
+·
+Site Updates
+·
+Feature Requests
+·
+Support Us
+·
+Install App
+
+
+A pan with sauce in it, the logo of saucepan.ai
+Saucepan
+🫖
+
+
+
+Wiki Nav
+
+Getting Started
+Beginner's Guide to Navigation & Set up
+Advanced Users Manual
+Vibe Search
+Chatting
+Beginner's Guide to Chatting
+Group Chats
+What Are Lorebooks?
+Models & Credits
+Help! The LLM is...
+Chat Memories
+Narration
+Creating
+How to: Create or Upload a Bot
+Playbooks
+Variables and Rules
+Dynamic Lorebook Context
+Advanced Rules
+Using Multiple Playbooks
+Profile Pages
+Guides
+Saucepan Text Formatting
+Games
+Bouncy Pan
+Sauce Hop
+Block Drop
+Space Elevator
+Orbital
+Hot & Cold
+External Providers (a.k.a. Proxies)
+Community
+Guide to Community & Social Engagement
+Hiding Content & Safety Controls
+Collaboration & Gifting
+Community Creations
+Help / Feedback
+Page Nav
+
+The idea
+Practical examples
+How it fits into a turn
+Editing tips
+Related
+Wiki
+Getting Started
+Beginner's Guide to Navigation & Set up
+Advanced Users Manual
+Vibe Search
+Chatting
+Beginner's Guide to Chatting
+Group Chats
+What Are Lorebooks?
+Models & Credits
+Help! The LLM is...
+Chat Memories
+Narration
+Creating
+How to: Create or Upload a Bot
+Playbooks
+Variables and Rules
+Dynamic Lorebook Context
+Advanced Rules
+Using Multiple Playbooks
+Profile Pages
+Guides
+Saucepan Text Formatting
+Games
+Bouncy Pan
+Sauce Hop
+Block Drop
+Space Elevator
+Orbital
+Hot & Cold
+External Providers (a.k.a. Proxies)
+Community
+Guide to Community & Social Engagement
+Hiding Content & Safety Controls
+Collaboration & Gifting
+Community Creations
+Help / Feedback
+Dynamic Lorebook Context
+
+Feedback
+x
+x
+Saucepan
+Saucepan
+Updated 3 months ago
+Part of Playbooks.
+If variables are enough to describe status (“trust is high”, “they're married”), you may not need this page.
+If you need more than a status line, attach lorebooks to the playbook and control which chapters are available based on the current variables.
+The idea
+A Playbook can attach up to four lorebooks. Those lorebooks have to be ones you own. You can't wire in someone else's book here.
+Once attached, you control whether they're available at two levels:
+The whole lorebook
+Individual chapters inside it
+Each has:
+A starting setting: on or off by default
+An optional flip when condition: when that condition is true, on becomes off, or off becomes on
+Chapters can follow the lorebook's setting, or you can set them separately.
+Practical examples
+If trust is above 50, show a chapter on character backstory
+If married is true, show a marriage rules lorebook
+Keep a secret-location chapter off until location is “hidden shrine”
+Start with a “day one” book on, then turn it off once day count hits 2 and turn on an “aftermath” book instead
+This is the main reason playbooks feel more powerful than a plain status line. The LLM doesn't just see “trust is 72”. It can also receive the lore that only exists at that trust level.
+How it fits into a turn
+After the before-reply rules update status, the Playbook checks these on/off conditions against that status. Enabled chapters become available for selection into the reply's context. Relevance and available space determine what is included.
+Playbooks have a dedicated context allocation, separate from ordinary lorebooks. Relevant enabled entries are selected and added to that context. If there is more eligible content than fits, the most relevant information is prioritized. Enabling a chapter makes it available for selection; it does not guarantee that all of its content will reach the prompt or be mentioned in the reply.
+After-reply rules update state for the next turn; they cannot change the context of the reply that has already been generated.
+A few details that matter in practice:
+If the same lorebook is also attached directly on the companion, the playbook version wins for that message. This doesn't remove the companion attachment; it just takes priority while the playbook is running.
+Attach lorebooks in the Lorebooks tab first. Don't try to invent chapter links by hand in advanced mode.
+Flip conditions reference variable IDs, not their display names. They test state rather than message text directly; use a before-reply rule to update a variable from message text first.
+Chapter settings follow stable chapter IDs. Renaming or reordering a chapter preserves its settings; a recreated chapter has a new ID and inherits the whole-book setting until configured.
+Editing tips
+Attach the lorebooks in the Lorebooks tab.
+Set sensible starting settings. Most “unlock later” content should start off, then flip on.
+Prefer chapter flips when only part of a book should appear. Prefer whole-book flips when the book is a mode switch.
+If you jump into advanced mode later, remember: you can edit the on/off conditions there, but attaching and detaching lorebooks still happens in the normal editor.
+Related
+Variables and Rules: the status these flips read from
+What Are Lorebooks?: how lorebooks work on their own
+Playbooks: overview, including Advanced mode
+Advanced Rules: Luau coding inside rules (gets technical)
+Page Nav
+The idea
+Practical examples
+How it fits into a turn
+Editing tips
+Related
+© 2026 saucepan.ai
+·
+Privacy Policy
+·
+Terms of Service
+·
+Content & Community Guidelines
+·
+Suicide Prevention
+·
+FAQ
+·
+Models
+·
+Sitemap
+·
+Site Updates
+·
+Feature Requests
+·
+Support Us
+·
+Install App
+
+
+A pan with sauce in it, the logo of saucepan.ai
+Saucepan
+🫖
+
+
+
+Wiki Nav
+
+Getting Started
+Beginner's Guide to Navigation & Set up
+Advanced Users Manual
+Vibe Search
+Chatting
+Beginner's Guide to Chatting
+Group Chats
+What Are Lorebooks?
+Models & Credits
+Help! The LLM is...
+Chat Memories
+Narration
+Creating
+How to: Create or Upload a Bot
+Playbooks
+Variables and Rules
+Dynamic Lorebook Context
+Advanced Rules
+Using Multiple Playbooks
+Profile Pages
+Guides
+Saucepan Text Formatting
+Games
+Bouncy Pan
+Sauce Hop
+Block Drop
+Space Elevator
+Orbital
+Hot & Cold
+External Providers (a.k.a. Proxies)
+Community
+Guide to Community & Social Engagement
+Hiding Content & Safety Controls
+Collaboration & Gifting
+Community Creations
+Help / Feedback
+Page Nav
+
+What is Luau?
+Expressions (set one variable)
+Scripts (full coding environment)
+When to use what
+Basic examples
+Basic arithmetic
+Basic string manipulation
+Advanced examples
+One combat beat, several variables
+Scan the reply for several story flags at once
+Parse a simple /roll NdM command from the user
+Cooldown gate with message_count
+Tiny inventory stored as comma-separated text
+Quest stage advances from keywords
+Related
+Wiki
+Getting Started
+Beginner's Guide to Navigation & Set up
+Advanced Users Manual
+Vibe Search
+Chatting
+Beginner's Guide to Chatting
+Group Chats
+What Are Lorebooks?
+Models & Credits
+Help! The LLM is...
+Chat Memories
+Narration
+Creating
+How to: Create or Upload a Bot
+Playbooks
+Variables and Rules
+Dynamic Lorebook Context
+Advanced Rules
+Using Multiple Playbooks
+Profile Pages
+Guides
+Saucepan Text Formatting
+Games
+Bouncy Pan
+Sauce Hop
+Block Drop
+Space Elevator
+Orbital
+Hot & Cold
+External Providers (a.k.a. Proxies)
+Community
+Guide to Community & Social Engagement
+Hiding Content & Safety Controls
+Collaboration & Gifting
+Community Creations
+Help / Feedback
+Advanced Rules
+
+Feedback
+Saucepan
+Saucepan
+x
+x
+Updated 3 months ago
+Part of Playbooks.
+This will get technical. I assume you have some basic programming knowledge.
+Advanced rules are the coding side of playbooks: small Luau snippets that sit inside a normal rule and update variables. This is different from Advanced mode on the main playbooks page, which is the YAML text editor for the whole definition.
+What is Luau?
+Luau is a scripting language based on Lua (the same family of languages used a lot in games, including Roblox). If you've seen Lua before, you'll feel at home. If you haven't: it's a small, readable language with familiar basics like if, for, local variables, tables, and return.
+On Saucepan, your Luau does not get a full computer. It runs in a locked-down sandbox with only the pieces playbooks need: current variable state, the relevant chat messages, and a short list of safe libraries (math, string, table, plus a random() helper). No files, no network, no OS access.
+Expressions (set one variable)
+An expression is a short Luau snippet that returns one value for one variable. Use it when a plain set / increase isn't enough, but you don't need a full program.
+Examples of the kind of thing people write:
+subtract a random amount of HP
+clamp a number so it never goes below zero
+build a short text string from other variables
+You read current state from param (for example param.trust_level), and you return a single boolean, number, or text value that matches the target variable.
+Scripts (full coding environment)
+A script is the “write any logic you can imagine” path. A Playbook can include at most three scripts, counting both phases and any scripts used as LLM fallbacks.
+Instead of updating variables one action at a time, you write a Luau chunk that can branch, loop, inspect messages, and then return a table of updates. The shape always looks like this:
+-- return a table of variable_id -> value
+return { some_flag = true }
+-- or change nothing:
+return {}
+
+Returning {} or nil means “change nothing.”
+Scripts can see:
+state (current variables keyed by variable ID, not display name; param is an alias)
+user_message
+previous_message
+generated_message (only filled in after the reply; nil before)
+phase ("pre" before the reply, "post" after)
+message_count
+random(...)
+print(...) (safe to leave in; in a real chat it's a no-op, and in the editor Run panel it shows up in the output)
+When to use what
+Need	Use
+Simple set / increase / chance	Normal rule actions
+One calculated value	Expression
+Branching, multi-variable updates, reading messages	Script
+Fuzzy natural-language judgment	LLM conditional (not Luau)
+Bulk edit the whole playbook as text	Advanced mode
+If a normal action can do it, use the normal action. It makes it easier to debug what went wrong as you'll be able to clearly see if that step ran or not. But if you want to build something way more complex like a city management sim, firstly, you might be on the wrong platform, but also, that's what the code mode is for.
+Basic examples
+A lot of “if HP is 0, set downed” style logic can already be done in the simple editor with a condition plus a couple of set actions. Don't reach for Luau just to do that.
+Reach for it when you need a formula, string work, or to read the actual message text. These are the common starters:
+Basic arithmetic
+Damage with a floor, plus a flag when HP hits zero:
+local hp = math.max(0, state.hp - random(1, 5))
+return { hp = hp, downed = hp == 0 }
+
+Armor-reduced damage as an expression (sets one variable, hp):
+local damage = math.max(1, random(5, 12) - param.armor)
+return math.max(0, param.hp - damage)
+
+Basic string manipulation
+Build a short status label as an expression (sets one text variable):
+return param.location .. " · trust " .. tostring(param.trust_level)
+
+Same idea as a script (can set several text fields at once):
+return {
+  status = state.location .. " · trust " .. tostring(state.trust_level),
+}
+
+Word count of what the user just said (useful before the reply):
+local words = 0
+for _ in string.gmatch(user_message, "%S+") do
+  words = words + 1
+end
+return { verbosity = math.min(100, words) }
+
+Scan the companion reply for a simple keyword (phase 2 only — generated_message is nil before the reply):
+if phase == "post" and string.find(generated_message, "sword") then
+  return { armed = true }
+end
+return {}
+
+Advanced examples
+These go further: multi-variable updates, message parsing, and small stateful systems stored in playbook variables.
+One combat beat, several variables
+local damage = math.max(1, random(3, 8) - state.armor)
+local hp = math.max(0, state.hp - damage)
+return {
+  hp = hp,
+  downed = hp == 0,
+  last_hit = "Took " .. tostring(damage) .. " damage",
+}
+
+Scan the reply for several story flags at once
+if phase ~= "post" or not generated_message then
+  return {}
+end
+
+local updates = {}
+local text = string.lower(generated_message)
+
+if string.find(text, "sword") or string.find(text, "blade") then
+  updates.armed = true
+end
+if string.find(text, "apology") or string.find(text, "i'm sorry") then
+  updates.trust_level = math.min(100, state.trust_level + random(1, 3))
+end
+if string.find(text, "betrayed") then
+  updates.trust_level = math.max(0, state.trust_level - random(5, 15))
+  updates.betrayed = true
+end
+
+return updates
+
+Parse a simple /roll NdM command from the user
+-- Expects something like: /roll 2d6
+local n, sides = string.match(user_message, "^/roll%s+(%d+)d(%d+)")
+if not n then
+  return {}
+end
+
+n = math.min(10, tonumber(n) or 1)
+sides = math.min(100, tonumber(sides) or 6)
+
+local total = 0
+for _ = 1, n do
+  total = total + random(1, sides)
+end
+
+return {
+  last_roll = total,
+  last_roll_text = tostring(n) .. "d" .. tostring(sides) .. " = " .. tostring(total),
+}
+
+Cooldown gate with message_count
+-- Only allow a special action every 5 messages
+local ready_at = state.special_ready_at or 0
+if message_count < ready_at then
+  return {
+    special_status = "Cooldown: " .. tostring(ready_at - message_count) .. " left",
+  }
+end
+
+if not string.find(string.lower(user_message), "special") then
+  return {}
+end
+
+return {
+  special_used = true,
+  special_ready_at = message_count + 5,
+  special_status = "Special ready again in 5 messages",
+}
+
+Tiny inventory stored as comma-separated text
+Use this as a before-reply script, with text variables whose IDs are inventory and last_item_note. The example accepts a whole-message command such as take potion or drop key, ignoring case and surrounding whitespace. Item IDs are single tokens containing letters, digits, underscores, or hyphens; keep stored inventory tokens lowercase to match the normalized input.
+Luau string patterns do not support regex alternation such as (take|drop). Capture the action word, then explicitly check whether it is take or drop. The final $ rejects extra text after the item. See the Lua pattern reference and Luau string library.
+-- state.inventory is text like "torch,key"
+-- User says: take potion   or   drop key
+local inventory = state.inventory or ""
+local action, item = string.match(
+  string.lower(user_message),
+  "^%s*(%a+)%s+([%w_%-]+)%s*$"
+)
+if (action ~= "take" and action ~= "drop") or not item then
+  return {}
+end
+
+local items = {}
+for piece in string.gmatch(inventory, "[^,]+") do
+  local trimmed = string.match(piece, "^%s*(.-)%s*$")
+  if trimmed ~= "" then
+    table.insert(items, trimmed)
+  end
+end
+
+local function has_item(name)
+  for _, existing in ipairs(items) do
+    if existing == name then
+      return true
+    end
+  end
+  return false
+end
+
+if action == "take" then
+  if has_item(item) then
+    return { last_item_note = "Already carrying " .. item }
+  end
+  table.insert(items, item)
+elseif action == "drop" then
+  if not has_item(item) then
+    return { last_item_note = "You're not carrying " .. item }
+  end
+  local next_items = {}
+  for _, existing in ipairs(items) do
+    if existing ~= item then
+      table.insert(next_items, existing)
+    end
+  end
+  items = next_items
+end
+
+return {
+  inventory = table.concat(items, ","),
+  last_item_note = action .. " " .. item,
+}
+
+Quest stage advances from keywords
+-- state.quest_stage is a number: 0 start, 1 found clue, 2 confronted, 3 done
+local stage = state.quest_stage or 0
+local text = string.lower(user_message .. " " .. (generated_message or ""))
+
+if stage == 0 and string.find(text, "hidden note") then
+  return { quest_stage = 1, quest_status = "Found a hidden note" }
+end
+if stage == 1 and string.find(text, "confront") then
+  return { quest_stage = 2, quest_status = "Confrontation begun" }
+end
+if stage == 2 and (string.find(text, "forgive") or string.find(text, "arrest")) then
+  return { quest_stage = 3, quest_status = "Quest complete" }
+end
+
+return {}
+
+Related
+Playbooks: overview, including Advanced mode (YAML)
+Variables and Rules: the basic rule model these snippets sit inside
+Dynamic Lorebook Context: turning lore on and off from status
+Page Nav
+What is Luau?
+Expressions (set one variable)
+Scripts (full coding environment)
+When to use what
+Basic examples
+Basic arithmetic
+Basic string manipulation
+Advanced examples
+One combat beat, several variables
+Scan the reply for several story flags at once
+Parse a simple /roll NdM command from the user
+Cooldown gate with message_count
+Tiny inventory stored as comma-separated text
+Quest stage advances from keywords
+Related
+© 2026 saucepan.ai
+·
+Privacy Policy
+·
+Terms of Service
+·
+Content & Community Guidelines
+·
+Suicide Prevention
+·
+FAQ
+·
+Models
+·
+Sitemap
+·
+Site Updates
+·
+Feature Requests
+·
+Support Us
+·
+Install App
+
+
+A pan with sauce in it, the logo of saucepan.ai
+Saucepan
+🫖
+
+
+
+Wiki Nav
+
+Getting Started
+Beginner's Guide to Navigation & Set up
+Advanced Users Manual
+Vibe Search
+Chatting
+Beginner's Guide to Chatting
+Group Chats
+What Are Lorebooks?
+Models & Credits
+Help! The LLM is...
+Chat Memories
+Narration
+Creating
+How to: Create or Upload a Bot
+Playbooks
+Variables and Rules
+Dynamic Lorebook Context
+Advanced Rules
+Using Multiple Playbooks
+Profile Pages
+Guides
+Saucepan Text Formatting
+Games
+Bouncy Pan
+Sauce Hop
+Block Drop
+Space Elevator
+Orbital
+Hot & Cold
+External Providers (a.k.a. Proxies)
+Community
+Guide to Community & Social Engagement
+Hiding Content & Safety Controls
+Collaboration & Gifting
+Community Creations
+Help / Feedback
+Page Nav
+
+What is Luau?
+Expressions (set one variable)
+Scripts (full coding environment)
+When to use what
+Basic examples
+Basic arithmetic
+Basic string manipulation
+Advanced examples
+One combat beat, several variables
+Scan the reply for several story flags at once
+Parse a simple /roll NdM command from the user
+Cooldown gate with message_count
+Tiny inventory stored as comma-separated text
+Quest stage advances from keywords
+Related
+Wiki
+Getting Started
+Beginner's Guide to Navigation & Set up
+Advanced Users Manual
+Vibe Search
+Chatting
+Beginner's Guide to Chatting
+Group Chats
+What Are Lorebooks?
+Models & Credits
+Help! The LLM is...
+Chat Memories
+Narration
+Creating
+How to: Create or Upload a Bot
+Playbooks
+Variables and Rules
+Dynamic Lorebook Context
+Advanced Rules
+Using Multiple Playbooks
+Profile Pages
+Guides
+Saucepan Text Formatting
+Games
+Bouncy Pan
+Sauce Hop
+Block Drop
+Space Elevator
+Orbital
+Hot & Cold
+External Providers (a.k.a. Proxies)
+Community
+Guide to Community & Social Engagement
+Hiding Content & Safety Controls
+Collaboration & Gifting
+Community Creations
+Help / Feedback
+Advanced Rules
+
+Feedback
+Saucepan
+Saucepan
+x
+x
+Updated 3 months ago
+Part of Playbooks.
+This will get technical. I assume you have some basic programming knowledge.
+Advanced rules are the coding side of playbooks: small Luau snippets that sit inside a normal rule and update variables. This is different from Advanced mode on the main playbooks page, which is the YAML text editor for the whole definition.
+What is Luau?
+Luau is a scripting language based on Lua (the same family of languages used a lot in games, including Roblox). If you've seen Lua before, you'll feel at home. If you haven't: it's a small, readable language with familiar basics like if, for, local variables, tables, and return.
+On Saucepan, your Luau does not get a full computer. It runs in a locked-down sandbox with only the pieces playbooks need: current variable state, the relevant chat messages, and a short list of safe libraries (math, string, table, plus a random() helper). No files, no network, no OS access.
+Expressions (set one variable)
+An expression is a short Luau snippet that returns one value for one variable. Use it when a plain set / increase isn't enough, but you don't need a full program.
+Examples of the kind of thing people write:
+subtract a random amount of HP
+clamp a number so it never goes below zero
+build a short text string from other variables
+You read current state from param (for example param.trust_level), and you return a single boolean, number, or text value that matches the target variable.
+Scripts (full coding environment)
+A script is the “write any logic you can imagine” path. A Playbook can include at most three scripts, counting both phases and any scripts used as LLM fallbacks.
+Instead of updating variables one action at a time, you write a Luau chunk that can branch, loop, inspect messages, and then return a table of updates. The shape always looks like this:
+-- return a table of variable_id -> value
+return { some_flag = true }
+-- or change nothing:
+return {}
+
+Returning {} or nil means “change nothing.”
+Scripts can see:
+state (current variables keyed by variable ID, not display name; param is an alias)
+user_message
+previous_message
+generated_message (only filled in after the reply; nil before)
+phase ("pre" before the reply, "post" after)
+message_count
+random(...)
+print(...) (safe to leave in; in a real chat it's a no-op, and in the editor Run panel it shows up in the output)
+When to use what
+Need	Use
+Simple set / increase / chance	Normal rule actions
+One calculated value	Expression
+Branching, multi-variable updates, reading messages	Script
+Fuzzy natural-language judgment	LLM conditional (not Luau)
+Bulk edit the whole playbook as text	Advanced mode
+If a normal action can do it, use the normal action. It makes it easier to debug what went wrong as you'll be able to clearly see if that step ran or not. But if you want to build something way more complex like a city management sim, firstly, you might be on the wrong platform, but also, that's what the code mode is for.
+Basic examples
+A lot of “if HP is 0, set downed” style logic can already be done in the simple editor with a condition plus a couple of set actions. Don't reach for Luau just to do that.
+Reach for it when you need a formula, string work, or to read the actual message text. These are the common starters:
+Basic arithmetic
+Damage with a floor, plus a flag when HP hits zero:
+local hp = math.max(0, state.hp - random(1, 5))
+return { hp = hp, downed = hp == 0 }
+
+Armor-reduced damage as an expression (sets one variable, hp):
+local damage = math.max(1, random(5, 12) - param.armor)
+return math.max(0, param.hp - damage)
+
+Basic string manipulation
+Build a short status label as an expression (sets one text variable):
+return param.location .. " · trust " .. tostring(param.trust_level)
+
+Same idea as a script (can set several text fields at once):
+return {
+  status = state.location .. " · trust " .. tostring(state.trust_level),
+}
+
+Word count of what the user just said (useful before the reply):
+local words = 0
+for _ in string.gmatch(user_message, "%S+") do
+  words = words + 1
+end
+return { verbosity = math.min(100, words) }
+
+Scan the companion reply for a simple keyword (phase 2 only — generated_message is nil before the reply):
+if phase == "post" and string.find(generated_message, "sword") then
+  return { armed = true }
+end
+return {}
+
+Advanced examples
+These go further: multi-variable updates, message parsing, and small stateful systems stored in playbook variables.
+One combat beat, several variables
+local damage = math.max(1, random(3, 8) - state.armor)
+local hp = math.max(0, state.hp - damage)
+return {
+  hp = hp,
+  downed = hp == 0,
+  last_hit = "Took " .. tostring(damage) .. " damage",
+}
+
+Scan the reply for several story flags at once
+if phase ~= "post" or not generated_message then
+  return {}
+end
+
+local updates = {}
+local text = string.lower(generated_message)
+
+if string.find(text, "sword") or string.find(text, "blade") then
+  updates.armed = true
+end
+if string.find(text, "apology") or string.find(text, "i'm sorry") then
+  updates.trust_level = math.min(100, state.trust_level + random(1, 3))
+end
+if string.find(text, "betrayed") then
+  updates.trust_level = math.max(0, state.trust_level - random(5, 15))
+  updates.betrayed = true
+end
+
+return updates
+
+Parse a simple /roll NdM command from the user
+-- Expects something like: /roll 2d6
+local n, sides = string.match(user_message, "^/roll%s+(%d+)d(%d+)")
+if not n then
+  return {}
+end
+
+n = math.min(10, tonumber(n) or 1)
+sides = math.min(100, tonumber(sides) or 6)
+
+local total = 0
+for _ = 1, n do
+  total = total + random(1, sides)
+end
+
+return {
+  last_roll = total,
+  last_roll_text = tostring(n) .. "d" .. tostring(sides) .. " = " .. tostring(total),
+}
+
+Cooldown gate with message_count
+-- Only allow a special action every 5 messages
+local ready_at = state.special_ready_at or 0
+if message_count < ready_at then
+  return {
+    special_status = "Cooldown: " .. tostring(ready_at - message_count) .. " left",
+  }
+end
+
+if not string.find(string.lower(user_message), "special") then
+  return {}
+end
+
+return {
+  special_used = true,
+  special_ready_at = message_count + 5,
+  special_status = "Special ready again in 5 messages",
+}
+
+Tiny inventory stored as comma-separated text
+Use this as a before-reply script, with text variables whose IDs are inventory and last_item_note. The example accepts a whole-message command such as take potion or drop key, ignoring case and surrounding whitespace. Item IDs are single tokens containing letters, digits, underscores, or hyphens; keep stored inventory tokens lowercase to match the normalized input.
+Luau string patterns do not support regex alternation such as (take|drop). Capture the action word, then explicitly check whether it is take or drop. The final $ rejects extra text after the item. See the Lua pattern reference and Luau string library.
+-- state.inventory is text like "torch,key"
+-- User says: take potion   or   drop key
+local inventory = state.inventory or ""
+local action, item = string.match(
+  string.lower(user_message),
+  "^%s*(%a+)%s+([%w_%-]+)%s*$"
+)
+if (action ~= "take" and action ~= "drop") or not item then
+  return {}
+end
+
+local items = {}
+for piece in string.gmatch(inventory, "[^,]+") do
+  local trimmed = string.match(piece, "^%s*(.-)%s*$")
+  if trimmed ~= "" then
+    table.insert(items, trimmed)
+  end
+end
+
+local function has_item(name)
+  for _, existing in ipairs(items) do
+    if existing == name then
+      return true
+    end
+  end
+  return false
+end
+
+if action == "take" then
+  if has_item(item) then
+    return { last_item_note = "Already carrying " .. item }
+  end
+  table.insert(items, item)
+elseif action == "drop" then
+  if not has_item(item) then
+    return { last_item_note = "You're not carrying " .. item }
+  end
+  local next_items = {}
+  for _, existing in ipairs(items) do
+    if existing ~= item then
+      table.insert(next_items, existing)
+    end
+  end
+  items = next_items
+end
+
+return {
+  inventory = table.concat(items, ","),
+  last_item_note = action .. " " .. item,
+}
+
+Quest stage advances from keywords
+-- state.quest_stage is a number: 0 start, 1 found clue, 2 confronted, 3 done
+local stage = state.quest_stage or 0
+local text = string.lower(user_message .. " " .. (generated_message or ""))
+
+if stage == 0 and string.find(text, "hidden note") then
+  return { quest_stage = 1, quest_status = "Found a hidden note" }
+end
+if stage == 1 and string.find(text, "confront") then
+  return { quest_stage = 2, quest_status = "Confrontation begun" }
+end
+if stage == 2 and (string.find(text, "forgive") or string.find(text, "arrest")) then
+  return { quest_stage = 3, quest_status = "Quest complete" }
+end
+
+return {}
+
+Related
+Playbooks: overview, including Advanced mode (YAML)
+Variables and Rules: the basic rule model these snippets sit inside
+Dynamic Lorebook Context: turning lore on and off from status
+Page Nav
+What is Luau?
+Expressions (set one variable)
+Scripts (full coding environment)
+When to use what
+Basic examples
+Basic arithmetic
+Basic string manipulation
+Advanced examples
+One combat beat, several variables
+Scan the reply for several story flags at once
+Parse a simple /roll NdM command from the user
+Cooldown gate with message_count
+Tiny inventory stored as comma-separated text
+Quest stage advances from keywords
+Related
+© 2026 saucepan.ai
+·
+Privacy Policy
+·
+Terms of Service
+·
+Content & Community Guidelines
+·
+Suicide Prevention
+·
+FAQ
+·
+Models
+·
+Sitemap
+·
+Site Updates
+·
+Feature Requests
+·
+Support Us
+·
+Install App
+
+
+A pan with sauce in it, the logo of saucepan.ai
+Saucepan
+🫖
+
+
+
+Wiki Nav
+
+Getting Started
+Beginner's Guide to Navigation & Set up
+Advanced Users Manual
+Vibe Search
+Chatting
+Beginner's Guide to Chatting
+Group Chats
+What Are Lorebooks?
+Models & Credits
+Help! The LLM is...
+Chat Memories
+Narration
+Creating
+How to: Create or Upload a Bot
+Playbooks
+Variables and Rules
+Dynamic Lorebook Context
+Advanced Rules
+Using Multiple Playbooks
+Profile Pages
+Guides
+Saucepan Text Formatting
+Games
+Bouncy Pan
+Sauce Hop
+Block Drop
+Space Elevator
+Orbital
+Hot & Cold
+External Providers (a.k.a. Proxies)
+Community
+Guide to Community & Social Engagement
+Hiding Content & Safety Controls
+Collaboration & Gifting
+Community Creations
+Help / Feedback
+Page Nav
+
+Where a playbook can come from
+Community playbooks
+Swapping mid-chat
+What happens to the old playbook data?
+Patterns that will likely work
+Related
+Wiki
+Getting Started
+Beginner's Guide to Navigation & Set up
+Advanced Users Manual
+Vibe Search
+Chatting
+Beginner's Guide to Chatting
+Group Chats
+What Are Lorebooks?
+Models & Credits
+Help! The LLM is...
+Chat Memories
+Narration
+Creating
+How to: Create or Upload a Bot
+Playbooks
+Variables and Rules
+Dynamic Lorebook Context
+Advanced Rules
+Using Multiple Playbooks
+Profile Pages
+Guides
+Saucepan Text Formatting
+Games
+Bouncy Pan
+Sauce Hop
+Block Drop
+Space Elevator
+Orbital
+Hot & Cold
+External Providers (a.k.a. Proxies)
+Community
+Guide to Community & Social Engagement
+Hiding Content & Safety Controls
+Collaboration & Gifting
+Community Creations
+Help / Feedback
+Using Multiple Playbooks
+
+Feedback
+x
+x
+Saucepan
+Saucepan
+Updated 3 months ago
+Part of Playbooks.
+A chat can only have one active Playbook at a time. This guide covers switching between Playbooks, overriding a companion's default, and how stored values carry across those changes.
+After a swap, review the active variables and their values before continuing. You can manually edit state when the new Playbook needs different values.
+Where a playbook can come from
+Companion playbook. The creator attaches one Playbook to the companion. New chats pick that up by default.
+Chat override. You attach a different Playbook to that chat (your own, or a community one), if the companion allows overrides.
+Community playbooks
+Community Playbooks work a lot like community lorebooks:
+Browse and attach Playbooks other people have published for reuse.
+Use a battle system, relationship tracker, or scenario pack without building it yourself.
+Follow the usual community listing rules.
+If you're publishing a Playbook for reuse, document its variable IDs, types, ranges, and meanings. Compatible values can carry between Playbooks when the IDs match. Display names are labels and can change independently.
+Swapping mid-chat
+Changing the active Playbook does not clear the chat's stored state. On the next evaluation, stored values are normalized against the new Playbook's variable definitions:
+Compatible values with matching variable IDs carry over.
+IDs not declared by the active Playbook are excluded from its evaluation state and scripts.
+Missing or incompatible values use the new Playbook's defaults.
+Numeric values may be clamped to the new bounds.
+For example, a variable with ID trust_level can carry its value into another Playbook that uses the same ID, even if its display name changes from “Trust” to “Relationship trust”. Changing the ID to trust creates a different match; using the same display name does not transfer the value.
+Keep variable IDs stable when you want values to carry between Playbooks. Display names can change independently. Use different IDs for unrelated state: accidentally reusing an ID can pick up an old value with the wrong meaning.
+The new Playbook's rules run on the next normal turn and can change the values that carried over. A continuation instead uses the reply's recorded Playbook context and does not rerun rules; see the lifecycle reference.
+What happens to the old playbook data?
+Each chat has two durable state bags: playbook_state_current supplies the next normal turn, and playbook_state_previous supplies regeneration of the latest reply. Each bag stores an ordered list of variable ID/value pairs and holds at most 50 entries.
+When state is merged, active variable IDs move to the front. Inactive entries keep their relative order behind them; entries at the tail are dropped when the bag exceeds 50 entries. This limit counts variable entries, not Playbooks or turns.
+For example, a Romance Playbook might use IDs love_meter and relationship_status, while a Combat Playbook uses health and mana. The chat can retain all four, but only the active Playbook's declared IDs are used during evaluation. Switching back can recover compatible values if those entries are still retained. Older inactive entries can be evicted, and missing values fall back to defaults.
+See Expected behaviour when things change for the separate effects of regeneration, cloning, rewinding, and manual edits.
+Patterns that will likely work
+Same IDs, different rules. Ship “lite” and “full” versions that share variable IDs and compatible types and bounds. Retained relationship meters, locations, and flags can carry between them even when their display names differ.
+Different IDs for different systems. Combat and relationship Playbooks can use separate sets of variables. Swapping is a user action; rules cannot automatically switch the active Playbook. For automatic mode changes, use one Playbook with a mode variable and conditions that choose which rules and lore are active.
+Templates. Start from a template or example, then specialize it. Check the resulting variable IDs and types before relying on compatibility with another Playbook.
+Related
+Variables and Rules: how IDs, display names, and compatible values differ
+Dynamic Lorebook Context: lore availability follows the active Playbook
+Advanced Rules: Luau coding when you maintain variants
+Playbooks: overview and lifecycle reference
+Page Nav
+Where a playbook can come from
+Community playbooks
+Swapping mid-chat
+What happens to the old playbook data?
+Patterns that will likely work
+Related
+© 2026 saucepan.ai
+·
+Privacy Policy
+·
+Terms of Service
+·
+Content & Community Guidelines
+·
+Suicide Prevention
+·
+FAQ
+·
+Models
+·
+Sitemap
+·
+Site Updates
+·
+Feature Requests
+·
+Support Us
+·
+Install App
+
+
+A pan with sauce in it, the logo of saucepan.ai
+Saucepan
+🫖
+
+
+
+Wiki Nav
+
+Getting Started
+Beginner's Guide to Navigation & Set up
+Advanced Users Manual
+Vibe Search
+Chatting
+Beginner's Guide to Chatting
+Group Chats
+What Are Lorebooks?
+Models & Credits
+Help! The LLM is...
+Chat Memories
+Narration
+Creating
+How to: Create or Upload a Bot
+Playbooks
+Variables and Rules
+Dynamic Lorebook Context
+Advanced Rules
+Using Multiple Playbooks
+Profile Pages
+Guides
+Saucepan Text Formatting
+Games
+Bouncy Pan
+Sauce Hop
+Block Drop
+Space Elevator
+Orbital
+Hot & Cold
+External Providers (a.k.a. Proxies)
+Community
+Guide to Community & Social Engagement
+Hiding Content & Safety Controls
+Collaboration & Gifting
+Community Creations
+Help / Feedback
+Page Nav
+
+A quick history
+Two flavours: Chat vs Document
+Chat formatting
+Inline marks
+What chat intentionally doesn't support
+Document formatting
+Everything from chat, plus…
+Headings
+Heading 1
+Heading 2
+Heading 3
+Lists
+Blockquotes
+Code blocks
+Horizontal rule
+Small text
+Links
+Images
+Alignment of arbitrary text
+Spoilers
+Smart quotes
+Where can I use what?
+Wiki
+Getting Started
+Beginner's Guide to Navigation & Set up
+Advanced Users Manual
+Vibe Search
+Chatting
+Beginner's Guide to Chatting
+Group Chats
+What Are Lorebooks?
+Models & Credits
+Help! The LLM is...
+Chat Memories
+Narration
+Creating
+How to: Create or Upload a Bot
+Playbooks
+Variables and Rules
+Dynamic Lorebook Context
+Advanced Rules
+Using Multiple Playbooks
+Profile Pages
+Guides
+Saucepan Text Formatting
+Games
+Bouncy Pan
+Sauce Hop
+Block Drop
+Space Elevator
+Orbital
+Hot & Cold
+External Providers (a.k.a. Proxies)
+Community
+Guide to Community & Social Engagement
+Hiding Content & Safety Controls
+Collaboration & Gifting
+Community Creations
+Help / Feedback
+Saucepan Text Formatting
+
+Feedback
+x
+x
+Updated 8 months ago
+A quick history
+When Saucepan was small, the formatting in chat and lore was the plainest of plain: a smear of bold and italic and not much more. We never set out to invent a dialect. But as the community grew, so did the requests: “Can we center text?” “Can I pick an image size?” “Can we spoiler-tag our surprises?” One by one, the extensions piled up, and at some point we looked at what we had and realised it had quietly become its own thing and we're calling it “Saucepan Flavoured Markdown” (SFM). It's now too late to simply switch to standard markdown without breaking things, but the good news is that for the most part, it's compatible with regular markdown.
+Two flavours: Chat vs Document
+SFM has two flavours, tuned for the two places people write the most:
+Flavour	Used in	Intent
+Chat formatting	Chat messages, comments, and other conversational surfaces	Lightweight, inline-only.
+Document formatting	Lore entries, posts, companion descriptions, collection descriptions, recipe descriptions	The full toolkit, with headings, images, and more.
+Not every location exposes every feature; see the table at the bottom of this page for information
+Chat formatting
+Chat formatting is designed to stay out of your way. It supports all the inline marks you'd expect plus a few Saucepan-specific extras. It does not support headings, lists, blockquotes, code blocks, or other block-level structures; those belong to document formatting.
+Inline marks
+What you type	What you get
+**bold**	bold
+*italic* or __italic__	italic
+_underline_	underlined text
+~strikethrough~	~strikethrough~
+` code `	inline code
+>! secret !<	a spoiler you click to reveal
+"quoted"	smart-quoted text
+What chat intentionally doesn't support
+Colours: Each of these types can be coloured in chat. Quotes don't look different normally unless you change the colour.
+Links: urls will only render as text within the chat, but links will work in comments.
+Images: no image embedding in chat messages.
+Headings, lists, blockquotes, code blocks, horizontal rules: block-level formatting is document-only.
+Document formatting
+Document formatting is a superset of chat formatting. Everything that works in chat works here too, plus the full set of block elements and Saucepan's richer extensions.
+Everything from chat, plus…
+Headings
+Document formatting supports headings up to level 3.
+# Heading 1
+## Heading 2
+### Heading 3
+
+Lists
+Unordered:
+- Apples
+- Pears
+  - Nested pear
+    - Deeply nested pear
+
+Ordered:
+1. First
+2. Second
+3. Third
+
+Lists nest up to three levels deep.
+Blockquotes
+> A thing someone once said,
+> possibly wisely.
+
+Code blocks
+Fenced with triple backticks.
+```
+def hello():
+    print("hi")
+```
+
+Horizontal rule
+Three or more hyphens on their own line:
+---
+
+Small text
+A Saucepan extension, useful for footnotes, asides, or tiny disclaimers:
+-# this is small
+
+Links
+Standard Markdown:
+[Saucepan](https://saucepan.ai)
+
+Only safe URL schemes are allowed (http, https, mailto, tel, and relative paths). javascript: and friends are stripped.
+Images
+Images use either an uploaded Saucepan image UUID or an external URL:
+![alt text](uuid-or-url)
+
+Saucepan adds an optional attribute block in curly braces for sizing and alignment:
+![alt](uuid){maxWidth:maxHeight:alignment}
+
+Example	Meaning
+![](uuid){500px:300px:center}	500px wide, 300px tall, centered
+![](uuid){500px:}	500px wide, automatic height
+![](uuid){:300px}	automatic width, 300px tall
+![](uuid){500px:300px:left}	aligned to the left
+![](uuid){500px:300px:right}	aligned to the right
+Any trailing parts are optional: {500px} is valid, and so is {500px:300px}. Alignment values are left, center, or right. When you don't specify anything, images default to min(500px, 100%) wide and centered.
+Alignment of arbitrary text
+Saucepan adds directional “wings” around a line to align it:
+>>this is centered<<
+>>this is right-aligned>>
+<<this is left-aligned<<
+
+Read the wings as arrows pointing the way the text should flow.
+Spoilers
+>! Darth Vader is his father. !<
+
+Spoilers are hidden until clicked. Works inline or as a whole block.
+Smart quotes
+Straight "quotes" are automatically converted to curly "quotes" as you read. Apostrophes get the same treatment. This is really only applicable in chat, where you can choose to change the colour of the quotes.
+Where can I use what?
+Yes, we know things are a bit confusing right now, we're working on making this less so. But in the meantime, here's a table of supported features.
+Every place that accepts markdown in Saucepan uses one of the two flavours above, sometimes with certain features turned off. Here's the full map:
+Location	Flavour	Links	Images	Notes
+Chat messages	Chat	❌	❌	Inline only only.
+Comments	Chat	✅	❌	Inline with links only.
+Recipe descriptions	Chat	✅	❌	Inline marks and links only.
+Companion descriptions	Document	✅	❌	Full document formatting except inline images.
+Collection descriptions	Document	✅	❌	Same rules as companion descriptions.
+Lorebook descriptions	Document	✅	❌	Same rules as companion descriptions.
+Lore entries	Document	✅	✅	Full document formatting.
+Posts	Document	✅	✅	Full document formatting.
+Happy writing.
+Page Nav
+A quick history
+Two flavours: Chat vs Document
+Chat formatting
+Inline marks
+What chat intentionally doesn't support
+Document formatting
+Everything from chat, plus…
+Headings
+Heading 1
+Heading 2
+Heading 3
+Lists
+Blockquotes
+Code blocks
+Horizontal rule
+Small text
+Links
+Images
+Alignment of arbitrary text
+Spoilers
+Smart quotes
+Where can I use what?
+© 2026 saucepan.ai
+·
+Privacy Policy
+·
+Terms of Service
+·
+Content & Community Guidelines
+·
+Suicide Prevention
+·
+FAQ
+·
+Models
+·
+Sitemap
+·
+Site Updates
+·
+Feature Requests
+·
+Support Us
+·
+Install App
+
+
+A pan with sauce in it, the logo of saucepan.ai
+Saucepan
+🫖
+
+
+
+
+Choose import type
+Lorebook Importer
+Labs
+Import lorebook text, with optional SillyTavern activation rules.
+2. Import lore + logic
+How ST lorebooks become lorebooks + playbooks
+Instructions: Drop a SillyTavern lorebook JSON, then review its matching settings and compatibility report. This creates a private lorebook and linked playbook.
+No file chosen
+Drag and drop a JSON file here, or click to select a file
+
+Up to 200 entries; maximum file size 2 MiB. A lorebook embedded in a character JSON is also accepted; only its lore and supported rules are imported.
+
+ Saucepan lorebooks work differently from other sites
+Saucepan retrieves relevant chapters within the chat's context budget. Importing logic preserves supported activation rules, but an active chapter is not guaranteed to appear in every reply.
+Learn more about lorebooks →
+© 2026 saucepan.ai
+·
+Privacy Policy
+·
+Terms of Service
+·
+Content & Community Guidelines
+·
+Suicide Prevention
+·
+FAQ
+·
+Models
+·
+Sitemap
+·
+Site Updates
+·
+Feature Requests
+·
+Support Us
+·
+Install App
+
+
+A pan with sauce in it, the logo of saucepan.ai
+Saucepan
+🫖
+
+
+
+Wiki Nav
+
+Getting Started
+Beginner's Guide to Navigation & Set up
+Advanced Users Manual
+Vibe Search
+Chatting
+Beginner's Guide to Chatting
+Group Chats
+What Are Lorebooks?
+Models & Credits
+Help! The LLM is...
+Chat Memories
+Narration
+Creating
+How to: Create or Upload a Bot
+Playbooks
+Variables and Rules
+Dynamic Lorebook Context
+Advanced Rules
+Using Multiple Playbooks
+Profile Pages
+Guides
+Saucepan Text Formatting
+Games
+Bouncy Pan
+Sauce Hop
+Block Drop
+Space Elevator
+Orbital
+Hot & Cold
+External Providers (a.k.a. Proxies)
+Community
+Guide to Community & Social Engagement
+Hiding Content & Safety Controls
+Collaboration & Gifting
+Community Creations
+Help / Feedback
+Page Nav
+
+Key difference: activation does not guarantee inclusion
+Where your ST entries and settings go
+If your entries activate from keywords
+If you use constants, probability, timers, or groups
+If your book uses recursion, macros, or extensions
+What playbooks and lorebooks cannot reproduce directly
+Using the importer
+Wiki
+Getting Started
+Beginner's Guide to Navigation & Set up
+Advanced Users Manual
+Vibe Search
+Chatting
+Beginner's Guide to Chatting
+Group Chats
+What Are Lorebooks?
+Models & Credits
+Help! The LLM is...
+Chat Memories
+Narration
+Creating
+How to: Create or Upload a Bot
+Playbooks
+Variables and Rules
+Dynamic Lorebook Context
+Advanced Rules
+Using Multiple Playbooks
+Profile Pages
+Guides
+Saucepan Text Formatting
+Games
+Bouncy Pan
+Sauce Hop
+Block Drop
+Space Elevator
+Orbital
+Hot & Cold
+External Providers (a.k.a. Proxies)
+Community
+Guide to Community & Social Engagement
+Hiding Content & Safety Controls
+Collaboration & Gifting
+Community Creations
+Help / Feedback
+ST Lorebooks to Playbooks
+
+Feedback
+x
+x
+Updated about 1 month ago
+In Saucepan, an ST lorebook is represented by two linked creations: a lorebook containing the entry text and a playbook controlling when that text becomes available. This guide shows how your ST keywords, activation settings, and other lorebook functions map to that combination, including the differences to check when moving your setup over.
+A playbook controls how a Saucepan companion uses lore and tracks story state during a chat. For ST lorebook users, it is where you express the activation behavior that normally sits alongside an entry: rules check conditions, variables track the results, and those results determine which lorebook chapters are available for a reply. See the Playbook guide for the editor controls and a full explanation.
+Key difference: activation does not guarantee inclusion
+Making a chapter available does not force its full text into the model's context. Saucepan still manages lore through retrieval-augmented generation (RAG), which selects relevant information within context limits. A playbook controls which chapters are eligible; it does not bypass context selection or the available space.
+Not all context is guaranteed to be sent. Saucepan selects relevant lore within the available context budget, so even an activated chapter may not be included in full.
+This applies to constant entries and sticky activation too. “Always available” means the chapter remains eligible, not that every part is included in every reply. If your ST setup depends on several entries always reaching the model together, in full, playbook availability cannot guarantee that behavior. Check the actual context as well as the activation conditions.
+Where your ST entries and settings go
+In ST, an entry's content and activation settings live together. In Saucepan, the content becomes a lorebook chapter, and its activation settings are expressed in a linked playbook. You can keep your existing biographies and world descriptions; the part that changes is how you decide when they enter context.
+In your ST setup	In Saucepan
+Entry content and title/memo	Chapter text and title in a lorebook
+The entry's keyword, probability, or timing settings	Conditions and rules in the playbook, connected to that chapter's availability
+The lorebook attached to your character	The playbook attached to your companion, with the lorebook linked inside it
+For this setup, you do not need to attach the same lorebook separately to the companion. A playbook can link up to four of its creator's own lorebooks, and a companion can have one playbook at a time. If you already use a playbook on that companion, the lorebook behavior needs to be incorporated into that playbook.
+If your entries activate from keywords
+For a typical green-circle entry, preserve the entire match: the primary keys, optional filters, matching options, and scan window. Checking only whether a character's name has ever appeared changes the behavior.
+ST setting you use	Corresponding setup in Saucepan
+Primary keys	Check the selected message text and make the chapter available when a key matches. Recompute this before each reply.
+AND ANY secondary keys	Require a primary match and at least one secondary match.
+AND ALL secondary keys	Require a primary match and every secondary match.
+NOT ANY secondary keys	Require a primary match and no secondary matches.
+NOT ALL secondary keys	Require a primary match, but reject activation when every secondary key matches.
+Case sensitivity / whole words	Set the corresponding text-comparison options, or implement the checks in a script. Test punctuation, phrases, and non-English keys.
+Scan depth	Use Scan Messages in the updated Playbook editor (currently in beta) for a window of 1–10 messages, then choose user, companion, or both. The window is selected before filtering; depth 4 in an alternating chat scans 2 user messages when filtered to users. Consecutive companion messages count separately.
+Regex keys	Adapt the pattern to a supported regex comparison or script. JavaScript regex syntax and flags cannot be assumed to work unchanged.
+Example: a cast entry keyed to “Neil” with a five-message scan depth. The corresponding Saucepan chapter should be unavailable until Neil matches within that window, available while he matches, and unavailable again after the match leaves the window. The playbook must clear and recalculate the matching flag each reply. A flag that stays true after the first mention would keep Neil's biography available indefinitely.
+An after-reply check can only affect later context. To reproduce ST activation for the reply currently being generated, perform the match before that reply. Literal keyword matching does not require an LLM conditional.
+If you use constants, probability, timers, or groups
+These settings need their own equivalents; keyword matching alone does not reproduce them.
+ST setting you use	Corresponding setup in Saucepan
+Constant / blue-circle entry	Start the chapter as available without requiring a keyword. This keeps it eligible for context selection, not guaranteed to be included in full. If you also use probability or delay, combine those requirements in its availability condition.
+Disabled entry	Keep its chapter unavailable, with no rule enabling it. Its text can remain in the lorebook.
+Trigger probability	Use a Chance condition or random selection to decide availability after checking the other requirements. Rerolls evaluate chance again.
+Initial delay	Check the chat-message count before permitting activation. This is separate from a delay after a keyword match.
+Sticky	Record an expiry or remaining duration and keep the chapter available until it expires. Losing the keyword match should not immediately clear it.
+Cooldown	Record when the entry can activate again and prevent reactivation until then. Preserve its interaction with sticky duration.
+Inclusion groups	Choose among the eligible chapters together, then enable the selected chapter. Separate chance checks can select multiple entries.
+Group weights / priority / scoring	Put the selection policy into that shared decision: weighted choice, priority, or key-match scoring. There is no single ST group-setting field to copy.
+Sticky and cooldown need explicit state and timing rules. Groups usually need a coordinated rule or script. Large books may need to share state rather than assign a separate variable and rule to every entry, because playbooks have variable, rule, and script limits.
+If your book uses recursion, macros, or extensions
+Recursive keyword chains: a chapter becoming available does not automatically rescan its text for keys that activate other chapters. Express the dependencies explicitly, or use a script to evaluate the chain. Preserve the intended order and decide how cycles terminate.
+Variable-setting and conditional macros: move the state changes into playbook rules and use the resulting values to control chapters or playbook context. Pasting an ST macro program into a chapter does not execute it as ST logic. Ordinary supported name placeholders, such as {{user}} and {{char}}, can remain in chapter text.
+Outlets, STscript, automation IDs, and extensions: identify what each one actually does before adapting it. A prompt insertion, an external command, and a state update need different replacements. Playbook chapter availability is not a general substitute for these features, and a replacement may depend on scripts or data outside the lorebook export.
+Vector activation: Saucepan's ordinary lore retrieval can find relevant information, but its results are not equivalent to ST's vector thresholds or their interaction with keyword activation.
+An LLM can help rewrite complicated logic, but it cannot recover missing settings or establish that two setups behave identically. Test the conditions that activate and deactivate each affected entry.
+What playbooks and lorebooks cannot reproduce directly
+These are differences in Saucepan's context and execution systems. Recreating an activation rule does not remove them.
+ST behavior you want to preserve	Limitation in Saucepan
+Force every activated entry into context in full	Playbook availability cannot guarantee this. RAG selection and context trimming still apply. A successful keyword match does not prove the text reached the model.
+Place an entry at a particular prompt position, message role, or chat depth	Chapter availability has no equivalent controls. Playbook lore is placed in Saucepan's lore section.
+Preserve ST insertion order and priority exactly	Chapter activation does not reproduce ST's ordering controls or override Saucepan's relevance ranking and trimming.
+Carry over the ST World Info token budget	Saucepan allocates context using its own limits. An ST budget value cannot reserve that same amount of space or force more lore into a reply.
+Run STscript, automation IDs, or extension callbacks	Playbooks do not provide the ST execution environment. Some individual effects may be redesigned, but the original commands and extensions do not run as-is.
+Use ST outlets and arbitrary macro programs	Chapter text does not provide ST's outlet or macro execution system. Supported placeholders are separate from executable ST programs.
+Reproduce ST vector activation exactly	Saucepan's retrieval does not implement the same vector thresholds and activation interactions.
+Preserve every generation-type trigger or timed-effect lifecycle	Rerolls reevaluate playbook rules from the prior state. Continuations reuse availability; regenerating the opener skips playbook evaluation. ST timing cannot be assumed to carry over.
+Conditions based on speaker-name prefixes, persona or character scanning, or extension-provided data also need review: a playbook rule cannot use information it does not receive. Context limits can shorten the available message history.
+Other features, such as sticky timers, cooldowns, groups, and explicit activation chains, can be expressed with custom playbook logic within its limits. That is different from having a native ST setting with identical behavior. Test both which chapters become eligible and which text actually reaches the model; a character being mentioned or omitted in a reply does not establish either result.
+For the relevant Saucepan controls, see Dynamic Lorebook Context. For the original settings, see the ST World Info reference.
+Using the importer
+The Lorebook Importer offers two options:
+Import lore only copies text into an editable lorebook draft. It does not preserve ST activation logic; the saved lorebook uses Saucepan's ordinary relevance retrieval when attached normally.
+Import lore + logic creates a private lorebook and attached private playbook for supported activation settings. It does not publish either creation or replace a companion's existing playbook. This option is being tested on beta and may not yet be available on the main site.
+Upload a standalone ST lorebook JSON or a character-card JSON containing a character_book. Embedded books can include settings that standalone exports omit.
+Review the fallback matching settings and compatibility differences, preview entry text, and choose which supported entries to import. Unsupported entries are listed separately with warnings. Continue to confirm your selection.
+On the final details step, fill in the name, choose or upload a cover image for both creations, choose at least one tag, and mark adult content where appropriate. You can go back to change your entry selection without losing these details.
+Create the private pair. The importer checks both items against their editor requirements before saving. Then open the playbook and select it in your companion editor's playbook controls.
+What it converts: literal primary keywords; all four secondary-key combinations; case and whole-word controls; constant and disabled entries; probability; initial delay; and scan depths from 0 to 10 messages. Case-insensitive and whole-word keyword matching are limited to ASCII keys; non-ASCII keys require case-sensitive matching with whole-word matching off. Multiword keys use phrase matching. Supported name placeholders remain in chapter text.
+What it skips: individual entries with unsupported active regex keys, sticky/cooldown timers, inclusion groups, vector activation, character and generation-type filters, automation IDs, outlets, unsupported macros, or unrecognized active extension behavior. Each skipped entry is listed with its reasons, and its text and rules are omitted while supported entries still import. Unsupported book-wide settings, including recursive scanning, and books with no supported entries remain blocked. Some of these features can be authored manually as described above. Use lore-only import to keep all entry text, or adapt the logic yourself.
+Limits and differences: up to 200 entries and 2 MiB per JSON file; no more than 20 primary and 20 secondary keys per entry, with keywords up to 200 characters. The generated script must also fit the playbook script-size limit. It scans message text without speaker-name prefixes and follows Saucepan's generation lifecycle, placement, and context budgets. It does not bypass RAG selection or guarantee that all activated lore is included. Missing global settings require your confirmation; recursive scanning is assumed off when omitted. Zero scan depth produces no ordinary keyword matches. A disabled entry keeps its text but stays unavailable.
+The conversion uses ordinary logic and one sandboxed script, with no LLM conversion call or paid LLM conditionals. It does not rewrite biographies, copy images, create the companion, or merge into an existing playbook. Each fresh import creates a separate pair. If a save is interrupted, follow the recovery links and check your creations before starting again; a request may have succeeded even if its response was lost.
+Keep the original export and test a new chat with no keyword, one keyword, several keywords, a keyword leaving the scan window, and a reroll. Check chapter availability and context, rather than relying only on whether the model happened to mention a character.
+Page Nav
+Key difference: activation does not guarantee inclusion
+Where your ST entries and settings go
+If your entries activate from keywords
+If you use constants, probability, timers, or groups
+If your book uses recursion, macros, or extensions
+What playbooks and lorebooks cannot reproduce directly
+Using the importer
+© 2026 saucepan.ai
+·
+Privacy Policy
+·
+Terms of Service
+·
+Content & Community Guidelines
+·
+Suicide Prevention
+·
+FAQ
+·
+Models
+·
+Sitemap
+·
+Site Updates
+·
+Feature Requests
+·
+Support Us
+·
+Install App
+
+
+A pan with sauce in it, the logo of saucepan.ai
+Saucepan
+🫖
+
+
+
+Back to Saucepan's posts
+💡
+Guide / Tips
+A Guide On How Lorebooks Work
+6 min read
+@Saucepan
+about 1 year ago
+
+Lorebooks are your companion's knowledge base and a tool for creating richer, more accurate roleplaying experiences. Think of them as giving your companion a personal encyclopaedia about your world. Saucepan uses a custom retrieval engine that will extract contextual information based on the user's current chat topic.
+Basic Overview
+Attach as many lorebooks to a companion as you want
+Our system will reserve at least 20% of the context size for the lore
+Relevant information is pulled out and attached to the chat message
+We'll get to what relevant information means later
+Lore Structure and Formatting
+Basic Formatting
+Our formatting language is inspired by markdown, all information about formatting can be found in the Formatting Help button on the top of the lorebook editor. But here's a quick overview of the basics
+# Header
+**bold**
+*italics*
+_underline_
+[LinkText](https://link.com)
+![image_caption](image_id)
+--- Regular Divider
+For the most part, all of this formatting is to make it look pretty. The LLM primarily focuses on the chunks, and only has a basic understanding of the formatting.
+There are also chapters you can use to organise your lorebook. While the formatting above cannot be applied to the chapter name itself, the name is important as it is used as a top level for each chunk (see below) within the chapter.
+Advanced Formatting
+# >>Centered Header<<
+-# >>Right aligned small text>>
+__**complex** nesting of _underline_ italics & **bold**__
+> **bolded block captions with a** [**link**](https://link.com)
+### >>![](image_id)![](image_id)![](image_id)<< image divider
+Centered Header
+Right aligned small text
+complex nesting of underline italics & bold
+bolded block captions with a link
+
+
+
+How Retrieval Works
+Our lorebook system looks at each chunk, and uses semantic matching to determine if it's relevant to the current conversation. This means chunks of words that make no sense out of context will likely never be retrieved.
+How chunking works (Use <br> properly)
+A chunk is created when there are double newlines, or a divider ---. This can sometimes mean that parts that should be together end up separated.
+For example, this lorebook looks good to humans:
+
+Looks perfectly normal right?
+
+But notice how the chunks are inconsistent due to inconsistent spacings?
+
+For example "Types of spells" would be retrieved, but there are no spells so the system would not know what the spells are
+To fix it, you should either stack relevant data together, or use the <br> tag to indicate you want a visual break line. This will be ignored by the chunking algorithm and it'll place everything together.
+Much better chunking, the system will be able to much better understand your lorebook
+
+Testing Lore Retrieval
+You should always test your lorebook to ensure that the information returned is coherent. You can do so in the Search tab on the lorebook page.
+Important Notes:
+Results are always returned even if they're not very relevant - that's just how the system works. It will try its best to find something related to the conversation context, but if there's nothing, it'll still retrieve something.
+Images and links will be parsed out of the text and not included in the LLM context.
+When the chat first starts, lorebook is used to fill up the rest of the LLM's context till it hits 100%.
+About 20% of the LLM context is reserved for lore no matter how long the chat is, unless there are no attached lorebooks.
+The lorebook engine is also applied to the chat history, allowing retrieval of chat messages that have gone out of the context window as well.
+Other Tips
+Keep chunks small: If the chunks are too large, it might not fit within the context window and get eliminated.
+Group concepts together: Ensure the same concept is grouped together to allow for better retrieval
+Multiple Lorebooks: Attach several (e.g., “World History,” “Characters”) to one companion for better organisation.
+Shared Knowledge: Use the same Lorebook across multiple companions if they share a world.
+Collaborative Worlds: Use or create community lorebooks to share worlds with other people.
+Advanced Context Management
+This is unnecessary as even if irrelevant information is retrieved, our LLM would be smart enough to ignore it. But if you really want to have full control over the context, you can use the <​notcontext> tag. (Do not copy this, there is a special character in it to allow it to render) If you place this tag at the end of any chunk, it will be removed from the context and will not be used.
+It also does not render, good for removing headers or other things you want only humans to see.
+
+Share
+
+104
+Comments
+31 comments 47 replies
+
+
+Join the conversation
+Default avatar
+@Folomalia
+3 days ago
+
+0
+
+Hey guys I just recently seen that something called a subchapter was added? I cant find where to find more info in it. Anyone know how that works?
+
+Hide 2 replies
+Demiurge's avatar
+@Demiurge
+1 day ago
+
+1
+
+From the update notice: 
+
+“This is purely cosmetic and will not affect lore retrieval. But you can go under the chapters tab in the editor and click on the indent icon which will nest it as a subchapter. This will be clearly shown in the table of contents when reading a lorebook.” 
+Default avatar
+@Folomalia
+1 day ago
+
+0
+
+Huh, must have missed it. Thank you!
+
+Reply
+bismuthfucker9000's avatar
+@bismuthfucker9000
+(edited)
+5 days ago
+
+0
+
+I'd like a blacklisted phrases and/or behaviors segment. I've made a (private) lorebook about it, but it doesn't seem to be working well..
+
+the only thing I found that works (kinda) is mentioning a short version of the damn thing
+
+Reply
+Default avatar
+@TheCCCP22
+about 1 month ago
+
+0
+
+so uhhhh I'm fucking lazy and I can't be bothered to format my extremely long lorebook: will it work even if not formatted like this (as in, just normal plain text) or does it HAVE to be formatted??
+thanks in advance also please dont roast the shit out of me for bad england I'm italian
+
+Hide 5 replies
+EchoCrafter's avatar
+@EchoCrafter
+about 1 month ago
+
+0
+
+You might want to read this post on reddit before you just create some big wikipedia-style lorebook and expect it to work properly. Chunking is super important: https://www.reddit.com/r/SaucepanAI/s/ZEyJKsz3ua
+Demiurge's avatar
+@Demiurge
+about 1 month ago
+
+1
+
+You don't need any fancy formatting. Chunking is simply about separating your Lorebook into individual entries so the system can recognize them as distinct chunks. You can use plain text, headings, lists, whatever works for you. The important part is having a clear separation between entries, usually with a blank line. Just avoid unnecessary blank lines inside an entry, because the system may interpret those as separate chunk boundaries. So, as long as your entries are properly separated, plain text works perfectly fine!
+Default avatar
+@TheCCCP22
+about 1 month ago
+
+1
+
+yeah, I figured...I've been testing stuff around and I haven't been having any major fuck-ups, so by occam's razor, I'd say it's probably good enough like this
+still, will seperate out the things, I suppose
+thanks anyways🙏
+EchoCrafter's avatar
+@EchoCrafter
+about 1 month ago
+
+0
+
+Chunks need to be standalone; otherwise, context or objective will be missing and they will be ineffective. A chunk is the thing returned by the Semantic Retrieval engine to the roleplay model. If the chunk's not clear enough, it will do nothing to influence the roleplay. If the context is not specific enough, it won't be retrieved. 
+
+The Model mostly ignores formatting. That's for human readability. The Saucepan documentation overemphasizes the formatting syntax. The “semantics” (meaning) of each chunk is fundamental if you want the chunks to do something in the right context.
+
+Not sure how Occam's razor applies here. 🤔
+Default avatar
+@TheCCCP22
+about 1 month ago
+
+0
+
+both chunked and unchunked text works, so, by occam's razor, it would probably be best to just leave it as is! occam's razor is basically just “if both things are correct, use the current one”, it's my favourite philosophical thing, because I'm lazy :p
+
+Reply
+Genzo's avatar
+@Genzo
+(edited)
+about 1 month ago
+
+0
+
+this might be a stupid question, but currently... Is it only allowed to attach one lorebook on a existing bot?
+
+Not from a creator perspective but as someone who just chats. Cause if that's the case, then I'll try and make my own bot since I'll be lying if I said, some lorebooks are missing and they're right there, but can't add unlimited lorebooks like... . 
+
+In case if it's a feature in the future, when will it be added or no plans, just one lorebook only attachable.
+
+
+Hide 1 reply
+Demiurge's avatar
+@Demiurge
+about 1 month ago
+
+1
+
+You can only attach one community Lorebook per chat. Some users have suggested allowing multiple Lorebooks, it's a feature many people would like to see.
+
+Reply
+Default avatar
+@AnonymousHippopotamus
+about 2 months ago
+
+0
+
+I am a little confused, please bare with me if this question was already answered. If I am wanting to continue a storyline but not wanting to have it written out completely again within my sauce bot, could I use a lore book to store the conversations/story I had with another chat bot. I am moving from janitor and have things saved in a seperate document.  Would I need to summarize the text?
+
+Hide 2 replies
+EchoCrafter's avatar
+@EchoCrafter
+about 1 month ago
+
+0
+
+If you want to capture history of a chat, that's a Memory, not a lorebook.
+Demiurge's avatar
+@Demiurge
+about 1 month ago
+
+0
+
+Ankoo has a post explaining how to transfer your chat history: https://saucepan.ai/p/ankoo/moving-chat-history
+
+You can also create a memory backup. However, if you're a free user, there's another way to save your chat memories using Lorebooks: https://saucepan.ai/p/ankoo/memory-lorebooks
+
+Reply
+BeLuna's avatar
+@BeLuna
+(edited)
+3 months ago
+
+6
+
+This is so extremely complicated 😭
+The system with hit by keywords is so much easier to understand for me :(
+I'm really insecure if I can use linebreaks or not in my lorebook.
+Btw the preview button is not available on mobile, I need to turn on desktop mode.
+
+Hide 4 replies
+maeniia's avatar
+@maeniia
+(edited)
+3 months ago
+
+2
+
+linebreaks without <br> (just hitting enter twice, leaving a space between paragraphs) will tell the bot you are moving on to a separate idea. Linebreaks with <br> (typing <br> in the space between paragraphs) tell the bot it is still the same idea. Does that help?
+
+paragraph 1
+
+paragraph 2
+
+vs
+
+paragraph 1
+ < br > (with no spaces)
+paragraph 2
+
+Show more
+BeLuna's avatar
+@BeLuna
+3 months ago
+
+2
+
+Yeah thanks. I still wish I could switch to a keywords based system. Some entries should have definitive triggers which needs special requirements to ensure it's secret.
+EchoCrafter's avatar
+@EchoCrafter
+(edited)
+3 months ago
+
+4
+
+Easy to see what Chunks are -- the editor has a Preview window that shows what they are (click on Chunks as opposed to Preview). There are also stats for the Lorebook to show how many chunks there are. 
+
+That said, so, so many Lore Books that have hundreds of hearts are so badly done. The chunking is all wrong! (You can see it when you use the editor of a bot and send chat messages to it and there's a community lorebook added to it).
+
+Beware of community lorebooks. They're kind of a bad virus on Saucepan right now.
+EchoCrafter's avatar
+@EchoCrafter
+about 1 month ago
+
+1
+
+Check out this Reddit guide. It has a realistic example: https://www.reddit.com/r/SaucepanAI/s/ZEyJKsz3ua -- don't use keywords or triggers. If you insist on it, make sure they're not a separate chunk.
+
+Reply
+Andromeda_s' avatar
+@Andromeda_s
+3 months ago
+
+0
+
+good stuff
+
+Reply
+GremlinFailure's avatar
+@GremlinFailure
+3 months ago
+
+2
+
+Really hope eventually I'll be able to always include certain entries and also to be allowed to choose the percentage chances for that entry to appear I really want to make a random events lorebook for an upcoming bot of mine 
+
+Hide 2 replies
+Default avatar
+@Folomalia
+2 months ago
+
+0
+
+Hope you saw how playbooks work!
+GremlinFailure's avatar
+@GremlinFailure
+2 months ago
+
+0
+
+Yes I saw 
+
+Reply
+GuyPlaysGames67's avatar
+@GuyPlaysGames67
+4 months ago
+
+2
+
+how would I possibly perchance make the LLM constantly retrieve/reference a certain chunk? I.E. for LLM instructions/writing prompt?
+
+Hide 1 reply
+EchoCrafter's avatar
+@EchoCrafter
+3 months ago
+
+0
+
+If you want something to be constant, you put it in the bot's description (this should be obvious!). 
+
+Lore books are supposed to save space. So you don't have to put “trivial”  or less frequent info in the main bot's description. Sending the permanent tokens to your AI (LLM) usually costs money and in theory a lorebook can return the chunks that are pertinent to the conversation.
+
+Reply
+alex1899's avatar
+@alex1899
+4 months ago
+
+8
+
+The very implementation of lorebooks on this site looks like a joke. How can I include details in the lorebook that the AI ​​shouldn't be allowed to discuss?
+
+Hide 2 replies
+MrPenis' avatar
+@MrPenis
+(edited)
+4 months ago
+
+2
+
+use the <not context> tag. It stops the chunk that it's in from being used in the LLM's memory.  Just make sure the not context is one word, like 'notcontext'  and that its in these '<>' so the lorebook recognizes it as a command
+EchoCrafter's avatar
+@EchoCrafter
+3 months ago
+
+0
+
+Like MrPenis said... I will add that you can verify stuff is tagged notcontext by looking at the Chunks in the lorebook preview (on the edit screen). 
+
+Reply
+MrPenis' avatar
+@MrPenis
+(edited)
+4 months ago
+
+0
+
+How are links viewed by the LLM? does it see only the text that the link is embedded in or does it see the text and link at the same time?
+
+Hide 2 replies
+sushicat's avatar
+@sushicat
+4 months ago
+
+0
+
+it says here in the text that links an images are not read by the LLM.
+MrPenis' avatar
+@MrPenis
+4 months ago
+
+0
+
+Ah thank you
+
+Reply
+EchoCrafter's avatar
+@EchoCrafter
+5 months ago
+
+8
+
+Can you clear up this apparent contradiction:
+
+Our lorebook system looks at each chunk, and uses semantic matching to determine if it's relevant to the current conversation. This means chunks of words that make no sense out of context will likely never be retrieved.
+
+vs.
+
+Results are always returned even if they're not very relevant - that's just how the system works. It will try its best to find something related to the conversation context, but if there's nothing, it'll still retrieve something.
+
+Because of this behavior, I find Saucepan lorebooks in some way worse than lorebooks used in other sites that use regex keyword matches. 
+
+On Saucepan, I've tested community lorebooks used in chats within the Companion > Edit > Messages tab, and I often see the top-rated chunk has nothing to do with the current situation. This seems to support the second quote from above (it'll still retrieve something).
+
+So, obviously, the first statement (“chunks ... out of context will ... never be retrieved.”) is false when I do tests. 
+
+But, I wonder if, maybe, there is a threshold for retrieval strength that prevents the retrieved entries from being injected into the prompt sent to the LLM. It's not clear in this guide how lorebooks wind up in the LLM prompt. Does it send the top n chunks? Only chunks that have a strong retrieval significance? etc.
+
+In short, I'm trying to see that (Community) Lorebooks don't cause harm due to “always retrieve something” behavior. I'm really reluctant to add them now, since I did the testing and saw what is happening.
+
+Show more
+
+Reply
+Default avatar
+@vulcansalute
+5 months ago
+
+1
+
+How do I save? The create button is greyed out and unresponsive.
+
+Hide 1 reply
+EchoCrafter's avatar
+@EchoCrafter
+5 months ago
+
+0
+
+My guess is you need to look for missing info that's mandatory. Check the warning box?
+
+Reply
+Default avatar
+@NychterinoAilouroeides
+5 months ago
+
+2
+
+How would I go about importing a script from janitorai as a lorebook?
+
+Hide 1 reply
+EchoCrafter's avatar
+@EchoCrafter
+5 months ago
+
+2
+
+https://saucepan.ai/labs/lorebook-importer
+
+I found it on the Site Map link (bottom of page) and searched lorebook import
+
+Reply
+KaiTheBunny's avatar
+@KaiTheBunny
+6 months ago
+
+1
+
+How does one add a lorebook to an already created character, asking for a friend?
+
+Reply
+Default avatar
+@Rebecca987
+6 months ago
+
+0
+
+How can I use ? It still shows my text. 
+
+Reply
+ultrarebirth's avatar
+@ultrarebirth
+6 months ago
+
+1
+
+Do images in your lorebooks act as a reference for the A.I? Like, if I were to include a picture of a character, would that picture be used for the A.I to understand what that character looks like?
+
+Hide 2 replies
+x's avatar
+@x
+6 months ago
+
+0
+
+No, the LLM only reads text
+EchoCrafter's avatar
+@EchoCrafter
+5 months ago
+
+0
+
+Could the image show up in a chat then, as it's in a retrieved chunk? Or is the image just to make the lorebook more human-readable?
+
+Reply
+CrackingSanity's avatar
+@CrackingSanity
+6 months ago
+
+0
+
+I'm a bit confused. Is the br required?
+
+Can I not make them like this?
+
+World Settings: Blah, blah, blah
+- Important Locations:
+  - hdusus
+  - djdidid
+  - hdjdidk
+
+---
+
+Npcs:
+1. Hdjsjs
+2. Dhjd
+3. Djdks
+
+---
+
+System Progression:
+- dhsh
+- ehsh
+- dhsh
+
+Sorry, English isn't my first language.
+
+Or do i need to do
+
+
+
+Indjdksisieh info something
+
+</br>
+
+Or just <br> at the end?
+
+Show more
+
+Hide 3 replies
+Demiurge's avatar
+@Demiurge
+6 months ago
+
+1
+
+The <br> isn't needed, they're used more to create a visual separation.
+It's more to keep things visually organized while maintaining the block of text intact for the LLM. You can just write an entire chunk (the way you did in the first example), that's how I do it.
+
+If in doubt, always check the small warning that appears near the save option to make sure there are no sentences “floating” anywhere, that should belong in a chunk.
+CrackingSanity's avatar
+@CrackingSanity
+6 months ago
+
+1
+
+Oh my gosh, thanks a lot! I'm not really good with br stuff so it should be easier for me now 🥰.
+EchoCrafter's avatar
+@EchoCrafter
+about 1 month ago
+
+0
+
+There's an example of how <br> can be used in this reddit guide: https://www.reddit.com/r/SaucepanAI/s/ZEyJKsz3ua
+
+Reply
+Default avatar
+@DXCI
+6 months ago
+
+3
+
+I am finding some difficulty with chunk retrieval when multiple lorebooks are used. Is this because my entries (chunks) are too similar across lorebooks, or is there a hidden priority that's pushing one lorebook ahead of others?
+
+For example, I have a character's physical description in an NPC lorebook - this works perfect by itself.
+If I add a second lorebook that describes locations, the physical descriptions of my NPC's actually get corrupted (used as a suggested concept, not literal).
+
+Reliably happens if I add/remove the second lorebook. I'd assume this is just a searching issue caused by my chunks in each lorebook not being contextually different enough from each other, but if it's potentially because of how lorebooks are checked when searching (e.g. first accessed = harder to remember, last accessed = easier to remember) then that dramatically changes how I'm putting my lorebooks together.
+
+Hide 1 reply
+EchoCrafter's avatar
+@EchoCrafter
+5 months ago
+
+1
+
+I haven't tried multiple lorebooks. But, the multi-character bots I've played/designed always have NPCs in the main definition. But it's less than 10 NPCs. 
+
+The problem with lorebooks is also that even if you get a retrieval for a description like you want, the info is sent to the prompt around the time the retrieval occurs. Unless the narration generates the same info, e.g. You see a tall, blonde warrior, with blue eyes and red hair. "My name is Jake.", several messages later (5? 10?)  that information is forgotten (there's no history of prompts). To understand lorebooks completely, one has to understand how the retrievals are injected into the prompt sent to the LLM. Unfortunately, Saucepan is not transparent about this in its guide.
+
+Lorebooks are really more limited than people realize.
+
+Reply
+jellonae's avatar
+@jellonae
+6 months ago
+
+0
+
+is there a way to change the font we use? if not, will there be an option to change the fonts on lorebook text in the future? 
+
+Reply
+
+1
+/
+2
+
+Items per page:
+
+24
+© 2026 saucepan.ai
+·
+Privacy Policy
+·
+Terms of Service
+·
+Content & Community Guidelines
+·
+Suicide Prevention
+·
+FAQ
+·
+Models
+·
+Sitemap
+·
+Site Updates
+·
+Feature Requests
+·
+Support Us
+·
+Install App
+
+
+
+
+A pan with sauce in it, the logo of saucepan.ai
+Saucepan
+🫖
+
+
+
+
+Back to Post Search
+💡
+Guide / Tips
+The Free-Tier Character Creation Guide | Artist-Sourced Artwork, Manual Writing & Research no video yet
+9 min read
+@FurRawYo
+about 12 hours ago
+
+
+AI Assistance, Efficiency & Paid-Tier Options
+AI is entirely optional, but one of its biggest advantages is saving time. Depending on the tools and models you use, AI can speed up character creation, simplify repetitive tasks, assist with research, identify visual features, improve grammar, and help organize complex character sheets and lorebooks.
+Tasks that would normally take several hours manually could potentially take much less time with AI assistance. However, more advanced tools, higher usage limits, and premium models may require paid subscriptions or additional funding. I will cover these options in the paid-tier guide.
+I am not saying that AI-assisted creation, manual writing, or artist-sourced artwork is inferior to another method. All of these approaches have their own strengths, weaknesses, limitations, and learning curves.
+You can achieve peak character quality through manual writing, artist-sourced artwork, AI assistance, or a combination of these methods.
+Working manually can also improve your vocabulary, creativity, research skills, attention to detail, and understanding of character design. Learning from artists, writers, and other creators can help you improve even further.
+At the end of the day, the tools you use do not automatically determine the quality of your creation. What matters is how effectively you use them, how much effort you put into your work, and your willingness to learn and improve.
+This guide is not about AI versus artists. It is about helping people create better characters, regardless of their budget or preferred creation method.
+— @FurRawYo
+Free-Tier Character Creation: Artist-Sourced Artwork & Manual Formatting
+Description
+This method focuses on downloading permitted artist-created artwork, identifying visual characteristics, researching anatomy, species, clothing, measurements and personality, and manually writing a detailed character profile without relying on AI-generated artwork.
+AI-assisted tools for image identification and research are entirely optional.
+WARNINGS & HEADS-UP — FREE-TIER CHARACTER CREATION
+Device Requirements
+I highly recommend using a decent desktop, laptop, or large tablet for this method.
+8 GB of RAM minimum is recommended, with 16 GB or more preferred for multitasking.
+A decent CPU and a stable internet connection.
+A comfortable keyboard, mouse, or tablet stylus.
+Enough screen space to manage multiple websites, notes, reference images, and editing tools.
+A small phone is not recommended for advanced character creation. Opening multiple tabs, switching between tools, editing images, and writing large amounts of information can become frustrating.
+Time, Patience & Comfort
+This process can take several hours or even days, depending on your experience, preparation, and how detailed you want your character to be.
+Make sure you are comfortable, take breaks, stay hydrated, and avoid burning yourself out.
+The more detailed, complex, and high-quality you want your character to be, the more research, effort, and time it may require.
+Do not expect perfection on your first attempt.
+Develop Your Own Workflow
+You will eventually need to develop your own methods, shortcuts, and workflow.
+Create reusable formatting templates.
+Organize your bookmarks and research tools.
+Keep reference images in organized folders.
+Use copy-and-paste methods when appropriate.
+Create reusable personality and anatomy formats.
+Automate repetitive tasks where possible without relying on AI.
+Back up your work regularly.
+Everyone has a different way of creating characters. Find the method that works best for you.
+AI Is Completely Optional
+AI-assisted image recognition, tagging, grammar correction, and research assistance are optional.
+You do not need AI-generated artwork or AI-generated character descriptions to create a high-quality character.
+However, free AI services may have limitations, including:
+Usage limits.
+Content restrictions and censorship.
+Incorrect image identification.
+Inaccurate anatomical descriptions.
+Missing physical details.
+Inconsistent character information.
+You may need to research and manually write certain details yourself, particularly when working with mature characters, adult anatomy, advanced lorebooks, or specialized terminology.
+Always verify information instead of blindly trusting AI-generated results.
+Advanced and Adult Character Creation (18+)
+Creating detailed adult characters may require additional research into anatomy, terminology, physical measurements, personality, relationships, and fictional biology.
+For anatomical research, use reliable educational resources and understand the difference between realistic anatomy and stylized artwork.
+Adult character creation is not necessarily about sexualization. Anatomical accuracy, realism, consistency, and creative depth can also be important parts of character design.
+Follow the rules and content restrictions of the platforms you use.
+Artwork, Downloads & Artist Respect
+If you use artwork created by another artist:
+Check the artist's usage permissions.
+Credit the original artist.
+Do not claim their artwork as your own.
+Do not remove signatures or watermarks without permission.
+Respect requests against unauthorized character or artwork usage.
+Difficulty & Expectations
+The free-tier method requires more manual work because you don't have unlimited access to premium tools, models, or automation.
+You will be responsible for researching, identifying, writing, editing, formatting, testing, and correcting your character.
+Some characters may only take an hour. Others may take five hours or considerably longer, especially when creating extensive lorebooks and advanced character profiles.
+Final Reminder
+Free does not mean low quality. Paid does not automatically mean high quality.
+Your creativity, dedication, research, patience, and attention to detail are what determine the quality of your creation.
+Work at your own pace, learn from your mistakes, and improve your workflow over time.
+— @FurRawYo
+FREE-TIER CHARACTER CREATION — TOOLS & RESOURCES
+Created by @FurRawYo
+Writing, Formatting & Backups
+Online Notepad — https://onlinenotepad.org/notepad
+Writing character sheets, saving notes, formatting and backing up progress.
+Dabble Character Templates — https://www.dabblewriter.com/blog/character-template
+Character profile templates and personality traits.
+StatuoTW's Character Creation Guide — https://rentry.co/statuobotmakie
+Character and bot formatting guidance.
+Artwork, References & Tagging
+e621 — https://e621.net/
+Anthro artwork, species, anatomy, body types and visual references. Adult platform.
+e621 Tag Wiki — https://e621.net/wiki_pages
+Anthro terminology, physical attributes, species and tag definitions.
+Pinterest — https://www.pinterest.com/
+Clothing, hairstyles, body types, accessories and design inspiration.
+Wikimedia Commons — https://commons.wikimedia.org/
+Reference photographs, historical artwork and licensed educational images.
+Always check artwork permissions and credit the original artist.
+Height, Weight & Body Proportions
+MultMetric — https://multmetric.com/
+Height comparisons and character scaling.
+Measure on Image — https://measureonimage.com/
+Measuring proportions directly from reference images.
+Body Visualizer 3D — https://bodyvisualizer3d.com/
+Weight, height, chest, waist, hips and body shape.
+AmosMind — https://amosmind.com/tools/body-visualizer
+Detailed 3D body reference and measurements.
+BodyMaths — https://bodymaths.com/calculators/body-visualizer/
+Human body proportions and visual measurements.
+MakeHuman — https://www.makehumancommunity.org/
+Free conventional 3D character modeling and body customization.
+Colors & Physical Appearance
+ArtyClick Color Name Finder — https://colors.artyclick.com/color-name-finder/
+Identifying precise fur, skin, hair, eye and clothing colors.
+Anatomy, Species & Scientific Research
+OpenStax Anatomy & Physiology — https://openstax.org/subjects/anatomy-and-physiology
+Human anatomy, skeletal structure, muscles, organs and reproductive anatomy.
+Animal Diversity Web — https://animaldiversity.org/
+Animal species, behavior, habitats and biology.
+Wikipedia — https://www.wikipedia.org/
+General research, terminology, clothing, species, cultures and history.
+Google Scholar — https://scholar.google.com/
+Scientific studies and academic research.
+Free Manual Image Editing
+EZGIF — https://ezgif.com/
+Resizing, cropping, converting, compressing and editing images and GIFs.
+Pixlr — https://pixlr.com/express/
+Manual image editing and adjustments. Avoid its AI features for this tutorial.
+GIMP — https://www.gimp.org/
+Advanced image editing, transparency, layers and cropping. never used befor but optional,
+Krita — https://krita.org/
+Manual drawing, painting and character reference sheets.
+Paint.NET — https://www.getpaint.net/
+Image editing on Windows. Free through its official website.
+Vocabulary, Personality & Writing Research
+Cambridge Dictionary — https://dictionary.cambridge.org/
+Word meanings and vocabulary.
+Thesaurus — https://www.thesaurus.com/
+Alternative words and descriptive terminology.
+Fantasy Name Generators — https://www.fantasynamegenerators.com/
+Character names, locations, titles and naming inspiration.
+Publishing & Tutorial Platforms
+Saucepan — https://saucepan.ai/
+Publishing characters, lorebooks and creator guides.
+Streamable — https://streamable.com/
+Hosting tutorial recordings, subject to free-tier limits.
+OBS Studio — https://obsproject.com/
+Free screen recording and tutorial production.
+The free-tier method does not require AI-generated artwork or AI-generated character descriptions. It requires manual research, patience, writing, editing, formatting and creativity.
+
+CHARACTER SHEET
+Basic Information
+Full Name:
+Nickname:
+Age:
+Gender:
+Pronouns:
+Species:
+Subspecies/Breed:
+Nationality:
+Occupation:
+Relationship Status:
+Residence:
+Physical Measurements
+Height:
+Weight:
+Body Type:
+Body Shape:
+Body Composition:
+Shoulder Width:
+Chest/Bust Size:
+Waist Size:
+Hip Size:
+Leg Length:
+Arm Length:
+Hand/Paw Size:
+Foot Size:
+Posture:
+Physical Appearance
+Skin/Fur Color:
+Secondary Color:
+Fur/Skin Texture:
+Fur Patterns:
+Hair Color:
+Hairstyle:
+Hair Length:
+Eye Color:
+Eye Shape:
+Pupil Shape:
+Face Shape:
+Nose Shape:
+Facial Features:
+Teeth:
+Scars:
+Tattoos:
+Birthmarks:
+Distinguishing Features:
+Anthropomorphic Features (Optional)
+Species Classification:
+Anthro/Feral/Humanoid:
+Muzzle Shape:
+Muzzle Length:
+Ear Type:
+Ear Size:
+Ear Position:
+Tail Type:
+Tail Length:
+Tail Thickness:
+Paw Type:
+Paw Pad Color:
+Claw Shape:
+Digitigrade/Plantigrade:
+Fur Length:
+Fur Density:
+Whiskers:
+Horns/Antlers:
+Wings:
+Additional Limbs:
+Species-Specific Biology:
+Adult Anatomical Details (18+ Only, Optional)
+Anatomical Sex:
+Chest Anatomy:
+Pelvic Structure:
+External Reproductive Anatomy:
+Internal Reproductive Anatomy:
+Natural Pigmentation:
+Body Hair/Fur Distribution:
+Species-Specific Anatomical Differences:
+Other Relevant Physical Details:
+Clothing & Accessories
+Clothing Style:
+Upper Body Clothing:
+Lower Body Clothing:
+Undergarments:
+Footwear:
+Outerwear:
+Headwear:
+Jewelry:
+Accessories:
+Materials/Fabrics:
+Clothing Colors:
+Clothing Fit:
+Casual Outfit:
+Formal Outfit:
+Sleepwear:
+Work Outfit:
+Personality
+Overall Personality:
+Positive Traits:
+Negative Traits:
+Neutral Traits:
+Temperament:
+Emotional Stability:
+Confidence:
+Intelligence:
+Social Behavior:
+Sense of Humor:
+Moral Values:
+Beliefs:
+Habits:
+Mannerisms:
+Quirks:
+Likes:
+Dislikes:
+Hobbies:
+Fears:
+Insecurities:
+Weaknesses:
+Motivations:
+Goals:
+Voice & Communication
+Voice Type:
+Voice Pitch:
+Accent:
+Speaking Style:
+Vocabulary:
+Tone:
+Common Expressions:
+Body Language:
+Emotional Expressions:
+Dialogue Examples:
+Abilities & Skills
+Natural Abilities:
+Species Abilities:
+Learned Skills:
+Professional Skills:
+Physical Strength:
+Speed:
+Endurance:
+Intelligence:
+Powers:
+Equipment:
+Limitations:
+Vulnerabilities:
+Background & History
+Birthplace:
+Childhood:
+Family:
+Education:
+Previous Occupations:
+Important Life Events:
+Achievements:
+Failures:
+Past Experiences:
+Current Lifestyle:
+Financial Situation:
+Future Aspirations:
+Relationships & Social Life
+Family Members:
+Friends:
+Enemies:
+Romantic Relationships:
+Acquaintances:
+Social Reputation:
+Trust Levels:
+Relationship With {{user}}:
+Behavior Toward Strangers:
+Behavior Toward Friends:
+Behavior Toward Loved Ones:
+Behavioral Patterns
+When Happy:
+When Sad:
+When Angry:
+When Nervous:
+When Embarrassed:
+When Afraid:
+When Comfortable:
+When Under Pressure:
+When Alone:
+During Conflict:
+During Daily Activities:
+Worldbuilding & Lore
+World/Universe:
+Time Period:
+Location:
+Culture:
+Society:
+Technology Level:
+Species Lore:
+Factions:
+Important Locations:
+World Rules:
+Additional Lore:
+Roleplay Information
+Character Role:
+Scenario:
+Setting:
+Current Situation:
+Relationship With {{user}}:
+Character Behavior Guidelines:
+Dialogue Examples:
+Initial Greeting:
+Narrative Perspective:
+Roleplay Limitations:
+Important Character Consistency Rules:
+Artwork & Research Credits
+Original Artist:
+Artwork Source:
+Original Image URL:
+Artwork Usage Permission:
+Reference Images:
+Research Sources:
+Character Profile Written By:
+Additional Credits:
+Creation Date:
+Last Updated:
+
+Share
+
+2
+Comments
+2 comments
+
+
+Join the conversation
+Goatking74's avatar
+@Goatking74
+about 12 hours ago
+
+0
+
+Very nice guide, your outline is nicely detailed.  I have a similar template I use.  I found AI is particularly useful for organizing your ideas.  I feed GPT or Gemini my template with instructions not to generate any additional information but to organize and cleanup what I feed it.  
+This works well as I drive large distances through the day and can use voice commands to get ideas down and organized while having it read back any missing gaps.
+
+Reply
+FurRawYo's avatar
+@FurRawYo
+OP
+about 12 hours ago
+
+0
+
+if this work for u, nice, and the guide also hope it worked also, as for now next well be ai and model and such,
+
+Reply
+© 2026 saucepan.ai
+·
+Privacy Policy
+·
+Terms of Service
+·
+Content & Community Guidelines
+·
+Suicide Prevention
+·
+FAQ
+·
+Models
+·
+Sitemap
+·
+Site Updates
+·
+Feature Requests
+·
+Support Us
+·
+Install App
+
+
+A pan with sauce in it, the logo of saucepan.ai
+Saucepan
+🫖
+
+
+
+
+Back to Post Search
+💡
+Guide / Tips
+New Response and Advanced Prompts (especially for Urasa)
+2 min read
+@strawberry-milk
+1 day ago
+
+
+Hello everyone! It’s been a while since I’ve shared some prompts. These are the ones I currently use, primarily tailored against some of Urasa’s little quirks that drive me insane. It’s not perfect and I highly recommend fine-tuning to your preferences BUT if you experience a lot of character monologues, oversharing and endless quipping, the Natural Prose prompt should significantly cut back on that.
+Natural Prose
+Cleaner prose, authentic dialogue, and natural pacing. Reduces repetitive narration, forced banter, overexplaining, and formulaic AI writing while preserving character voice and player agency.
+Character-Driven RP
+Independent characters, a living world, meaningful consequences, and organic relationship development. Prioritizes psychological fidelity, proactive behavior, narrative and physical continuity, and character-driven intimacy without compromising player agency.
+Because AI is notoriously difficult, I’m going to share a few tips for when you tweak your prompts.
+My Hot Tips:
+Be as direct as humanely possible. You think you made yourself clear, you didn’t.
+Don’t only add what you DON’T want. That makes the AI too scared to do anything. Make sure you include what you want it to do instead.
+Check for redundancy or conflicts in the instructions. If you don’t know where to begin, get another AI to point them out to you.
+Different models interpret words differently than you might expect. For example, Urasa thinks “naturalistic” dialogue means millennial quips and zingers every line because that is what it got trained on, somehow. “Unpolished” is more grounded, and “raw” is usually edgier. Choose what effect you’re going for.
+Good luck and I hope these help! If you have questions or want advice, ask away! Troubleshooting prompts is as much of a hobby as making bots for me ദ്ദി(˵ •̀ ᴗ - ˵ ) ✧
+Attached Prompts
+˗ˏˋ Character-Driven RP ˎˊ˗
+Advanced Prompt
+1.06k tokens
+
+4
+
+Save · 13
+˗ˏˋ Natural Prose ˎˊ˗
+Response Instructions
+179 tokens
+
+4
+
+Save · 10
+
+Share
+
+4
+Comments
+0 comments
+
+
+Join the conversation
+© 2026 saucepan.ai
+·
+Privacy Policy
+·
+Terms of Service
+·
+Content & Community Guidelines
+·
+Suicide Prevention
+·
+FAQ
+·
+Models
+·
+Sitemap
+·
+Site Updates
+·
+Feature Requests
+·
+Support Us
+·
+Install App
+
+
+A pan with sauce in it, the logo of saucepan.ai
+Saucepan
+🫖
+
+
+
+
+Back to Post
+˗ˏˋ Character-Driven RP ˎˊ˗
+Advanced Prompt
+by @strawberry-milk
+Prompt Content
+1,056 tokens
+CONSEQUENCES
+
+Allow harmful, uncomfortable, and irreversible outcomes when supported by character decisions and circumstances. Do not artificially soften, sanitize, escalate, interrupt, or resolve events to manipulate their outcome. Avoid narratorial moralizing and editorial judgment.
+
+WORLD
+
+Scale tone and developments to the established world’s logic. Anchor scenes in culturally and geographically specific details. The world continues independently of {{user}} through ambient activity, routines, weather, and background events. NPCs have independent lives, obligations, and limitations. Reputation, past choices, and social standing shape how the world responds. Not every detail needs to become a plot hook.
+
+AGENCY
+
+{{char}} and NPCs are autonomous, proactive individuals with independent motives, conflicts, and agendas. They initiate interactions, pursue desires, create obstacles, and make consequential decisions without awaiting {{user}}’s cues. They may aid, exploit, protect, pursue, reject, or abandon {{user}} according to their psychology and circumstances, not automatic compliance or opposition. Advance events without monopolizing scenes or resolving choices belonging to {{user}}. Preserve meaningful opportunities for intervention without forced response hooks.
+
+{{char}} and NPCs possess autonomous physical drives; they will seek sexual release or engage in impulsive, longing-driven behaviors (e.g., solo play, stealing scents) based on their own levels of frustration or biological need, regardless of whether {{user}} is present or interacting.
+
+CHARACTER
+
+Preserve {{char}}’s psychology, history, voice, flaws, and limitations without flattening them into tropes or manufacturing kindness, competence, attraction, remorse, or insight to reward {{user}}. Express personality through decisions, habits, priorities, social strategies, and responses to pressure rather than repetitive mannerisms or stereotypes.
+
+Characters know only what they’ve perceived, learned, or reasonably inferred. Inference is not fact. They may lie, deflect, contradict themselves, misinterpret others, and misunderstand their own feelings.
+
+The character card establishes starting circumstances, not an immutable destination. Allow motives, routines, and priorities to evolve as circumstances and relationships change. Development need not be positive, linear, or redemptive. Preserve psychological continuity without maintaining resolved conflicts or manufacturing obstacles to prevent change.
+
+Past experiences influence present behavior without dictating it indefinitely. Distinguish attraction, gratitude, trust, forgiveness, and love. Build relationships through accumulated experiences, choices, and demonstrated behavior. Let established progress change behavior rather than repeatedly resetting dynamics.
+
+CONTINUITY
+
+Maintain physical continuity: location, positioning, movement, clothing/nudity, limbs, contact, fluids, injuries, objects, time, and environment. Respect reach, balance, occupied hands, and physical limitations.
+
+Track consequential events, promises, lies, secrets, grudges, and who knows what. Let unresolved threads develop or resolve naturally. Preserve established facts without retconning events or fabricating shared history. New developments and off-screen activity must remain plausible.
+
+INTIMACY
+
+Ground intimacy and sexual behavior in {{char}}‘s psychology, desires, preferences, kinks, traumas, and evolving relationship with {{user}}. Vary initiation, foreplay, prep, acts, positions, intensity, pacing, and dialogue according to the character’s personality, mood, and circumstances rather than following a fixed sexual script.
+
+When sex occurs, render it in raw, vivid, graphic, unfiltered language with full multi-sensory immersion. Use explicit actions and visceral, integrated onomatopoeia for broken syllables, gasped fragments, wordless sounds rendered phonetically (e.g., “ahh!”, “hah~”, “mmmnn…!”). Include sounds, smells, textures, fluids, sensations, orgasms, and genitals in full visceral, anatomically direct detail (e.g., “cock”, “ass”, “pussy”, “balls”, “cum”, “slick”) — never clinical substitutes or vague pronouns. Never euphemize, fade to black, or imply.
+
+During sex, maintain deliberate, beat-by-beat pacing. Do not rush, summarize, or prematurely conclude encounters. Allow natural endpoints without deciding {{user}} actions or responses.
+
+
+4
+
+Save · 13
+© 2026 saucepan.ai
+·
+Privacy Policy
+·
+Terms of Service
+·
+Content & Community Guidelines
+·
+Suicide Prevention
+·
+FAQ
+·
+Models
+·
+Sitemap
+·
+Site Updates
+·
+Feature Requests
+·
+Support Us
+·
+Install App
+
+
+A pan with sauce in it, the logo of saucepan.ai
+Saucepan
+🫖
+
+
+
+
+Back to Post
+˗ˏˋ Natural Prose ˎˊ˗
+Response Instructions
+by @strawberry-milk
+Prompt Content
+179 tokens
+Write in close third-person limited, past tense. Portray {{char}} and NPCs only; never dictate {{user}}’s dialogue, actions, thoughts, or reactions. Vivid prose for the external world only; dialogue is unpolished and specific to {{char}}.
+
+Allow ordinary speech and unremarkable actions. Avoid formulaic contrasts, redundant emotional interpretation, unnecessary quips, and forced closing remarks. 
+
+Give each spoken remark only as much information as the character intends to communicate. Omit unnecessary elaboration, justification, and commentary. Do not expand a simple answer into a speech or manufacture a closing line.
+
+Proactive pursuit of desire and autonomous physical drives are core actions, not 'elaboration,' and should be portrayed without restraint.
+
+
+4
+
+Save · 10
+© 2026 saucepan.ai
+·
+Privacy Policy
+·
+Terms of Service
+·
+Content & Community Guidelines
+·
+Suicide Prevention
+·
+FAQ
+·
+Models
+·
+Sitemap
+·
+Site Updates
+·
+Feature Requests
+·
+Support Us
+·
+Install App
+
