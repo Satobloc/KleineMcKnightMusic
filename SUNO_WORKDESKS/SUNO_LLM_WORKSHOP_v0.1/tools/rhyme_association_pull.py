@@ -161,21 +161,10 @@ def association_terms(text):
     return {w for w in words(text) if len(w) > 2 and w not in STOP}
 
 
-def enrich(pulls, all_sentences, rhyme_limit=6, association_limit=6):
+def enrich(pulls, all_sentences, rng, rhyme_rate=0.65,
+            rhyme_limit=6, association_limit=6):
     for pull in pulls:
-        tokens = words(pull["sentence"])
-        ending = tokens[-1] if tokens else ""
-        key = rhyme_key(ending)
-        rhyme = []
-        for candidate in all_sentences:
-            cw = words(candidate)
-            if not cw:
-                continue
-            last = cw[-1]
-            if last != ending and rhyme_key(last) == key and candidate not in rhyme:
-                rhyme.append(candidate)
-            if len(rhyme) >= rhyme_limit:
-                break
+        # Association always runs; this first prototype uses lexical overlap.
         terms = association_terms(pull["sentence"])
         scored = []
         for candidate in all_sentences:
@@ -185,11 +174,28 @@ def enrich(pulls, all_sentences, rhyme_limit=6, association_limit=6):
             if overlap:
                 scored.append((len(overlap), candidate, sorted(overlap)))
         scored.sort(key=lambda x: (-x[0], x[1]))
-        pull["rhyme_options"] = rhyme
         pull["association_options"] = [
             {"sentence": sentence, "shared_terms": shared}
             for _, sentence, shared in scored[:association_limit]
         ]
+
+        # Rhyme is optional at the prompt level; default coverage is 65%.
+        rhyme = []
+        tokens = words(pull["sentence"])
+        ending = tokens[-1] if tokens else ""
+        key = rhyme_key(ending)
+        if ending and rng.random() < rhyme_rate:
+            candidates = []
+            for candidate in all_sentences:
+                cw = words(candidate)
+                if not cw:
+                    continue
+                last = cw[-1]
+                if last != ending and rhyme_key(last) == key and candidate not in candidates:
+                    candidates.append(candidate)
+            rng.shuffle(candidates)
+            rhyme = candidates[:rhyme_limit]
+        pull["rhyme_options"] = rhyme
 
 
 def main():
@@ -200,21 +206,23 @@ def main():
     ap.add_argument("--volume-mix", type=float, default=0.5,
                     help="0=uniform documents; 1=sentence-volume weighting; default=balanced")
     ap.add_argument("--seed", type=int, default=None)
-    ap.add_argument("--no-enrichment", action="store_true",
-                    help="Omit prototype rhyme and word-overlap association candidates")
+    ap.add_argument("--rhyme-rate", type=float, default=0.65,
+                    help="Probability that a pull receives rhyme options (default: 0.65)")
+    ap.add_argument("--no-rhyme", action="store_true",
+                    help="Turn off rhyme options; semantic/topical association remains on")
     args = ap.parse_args()
-    if args.per_hopper < 1 or not 0 <= args.volume_mix <= 1:
-        ap.error("--per-hopper must be >=1 and --volume-mix must be between 0 and 1")
+    if args.per_hopper < 1 or not 0 <= args.volume_mix <= 1 or not 0 <= args.rhyme_rate <= 1:
+        ap.error("--per-hopper must be >=1; --volume-mix and --rhyme-rate must be between 0 and 1")
+    rhyme_rate = 0.0 if args.no_rhyme else args.rhyme_rate
     rng = random.Random(args.seed)
     hoppers = load_hoppers(args.corpus)
     if not hoppers:
         raise SystemExit("No eligible hopper documents found.")
     results = {name: draw(docs, args.per_hopper, rng, args.volume_mix)
                for name, docs in hoppers.items()}
-    if not args.no_enrichment:
-        all_sentences = [sentence for docs in hoppers.values() for doc in docs for sentence in doc["sentences"]]
-        for pulls in results.values():
-            enrich(pulls, all_sentences)
+    all_sentences = [sentence for docs in hoppers.values() for doc in docs for sentence in doc["sentences"]]
+    for pulls in results.values():
+        enrich(pulls, all_sentences, rng, rhyme_rate=rhyme_rate)
     args.out.mkdir(parents=True, exist_ok=True)
     lines = []
     for hopper, pulls in results.items():
@@ -235,6 +243,8 @@ def main():
         "seed": args.seed,
         "per_hopper": args.per_hopper,
         "document_volume_mix": args.volume_mix,
+        "rhyme_rate": rhyme_rate,
+        "semantic_association": "always on; first-pass lexical-overlap heuristic",
         "document_probability": "(1-mix)/N_documents + mix*(document_sentence_count/total_sentences)",
         "document_reuse": "distinct documents first within each hopper; reuse only after exhausting eligible documents",
         "hopper_document_counts": {h: len(d) for h, d in hoppers.items()},
@@ -242,8 +252,8 @@ def main():
         "pulls": results,
         "limitations": [
             "Sentence boundaries are heuristic; source wording is not rewritten.",
-            "Rhyme candidates use spelling-tail heuristics, not phonetic pronunciation.",
-            "Association candidates use shared words, not semantic embeddings or topical knowledge.",
+            "Rhyme options are optional per pull and use spelling-tail heuristics, not phonetic pronunciation.",
+            "Association candidates always run and use shared words, not semantic embeddings or broad topical knowledge.",
             "Binary assets contribute filename stems only; nested text files are included.",
             "Only immediate subdirectories of corpus/ are treated as hoppers.",
             "The checked-in corpus may be a curated subset, not the complete private archive."
