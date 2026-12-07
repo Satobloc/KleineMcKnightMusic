@@ -288,3 +288,166 @@ Add dated entries below. Keep them concise enough to scan but detailed enough to
 ### Future entries
 
 Append dated entries here. If a topic becomes substantial, create a focused companion document or experiment record and link it here; this tracker remains the central index of ideas, questions, observations, and methodological findings.
+
+
+## 14. Existing documents and related work — central cross-reference
+
+This section is the central navigation point for material that already performs some of the same functions as this tracker, or that contains relevant ideas, methods, examples, prompt histories, and prior creative work. The linked documents remain where they are; this is an index, not a migration or a replacement. Their different purposes and evidence statuses should remain visible.
+
+### 14.1 Existing workbench and design documents
+
+| Existing document | What it already contains | Relationship to this tracker |
+|---|---|---|
+| [Future Prompt Workbench — Design Seed](../../docs/FUTURE_PROMPT_WORKBENCH_DESIGN_SEED.md) | A separate future-tool concept: song-world construction, entities/materials, relations, engines/states, events, persistence, locality, rupture, serialization, and evaluation. | Closely related design document. Keep its product/interface design purpose distinct from this broader creative idea and source index. |
+| [Workshop Project Map](SUNO_LLM_WORKSHOP_v0.1/00_PROJECT_MAP.md) | Navigation to the research workshop's live documents, tools, ledgers, and source references. | Operational navigation; should point here as the overarching idea/source register. |
+| [Operating Protocol](SUNO_LLM_WORKSHOP_v0.1/13_OPERATING_PROTOCOL.md) | Work routing, evidence distinctions, creative exploration, experiment practice, source/tool practice, and continuity. | Governs how work is conducted; this tracker stores the ideas and discoveries that the process handles. |
+| [Onboarding and Continuity](SUNO_LLM_WORKSHOP_v0.1/14_ONBOARDING_AND_CONTINUITY.md) | How a new collaborator enters the project and preserves continuity. | Read alongside the tracker when taking over or resuming work. |
+| [Action Plan](SUNO_LLM_WORKSHOP_v0.1/01_ACTION_PLAN.md) | Current work queue. | A task/status document, not an idea inventory. Do not mistake its current priorities for the full creative possibility space. |
+| [Working Theory](SUNO_LLM_WORKSHOP_v0.1/02_WORKING_THEORY.md) | Confidence-qualified working account of prompt communication and model behavior. | Interpretive framework; hypotheses here should not be silently promoted to findings. |
+| [Taste Model](SUNO_LLM_WORKSHOP_v0.1/03_TASTE_MODEL.md) | Aesthetic attractors, counterforces, and defaults to watch. | Useful when assessing whether a prompt or generation is actually desirable. |
+| [Prompt Grammar](SUNO_LLM_WORKSHOP_v0.1/04_PROMPT_GRAMMAR.md) | Relational notation and field-behavior concepts. | Existing representational/method system; candidate source for further ideas, not a required syntax. |
+| [Song Architecture](SUNO_LLM_WORKSHOP_v0.1/05_SONG_ARCHITECTURE.md) | Pre-prompt construction and rupture worksheet. | Existing compositional worksheet; compare with new constructions without assuming it is exhaustive. |
+| [Source Pools](SUNO_LLM_WORKSHOP_v0.1/09_SOURCE_POOLS.md) | Source families and recombination operations. | Directly related inventory; its categories are useful but do not delimit what may be sampled. |
+| [Open Questions](SUNO_LLM_WORKSHOP_v0.1/10_OPEN_QUESTIONS.md) | Unresolved questions about field behavior, relational control, rupture, vocals, and versioning. | Existing question register. Cross-link overlapping questions rather than creating duplicates. |
+| [Vocalics](SUNO_LLM_WORKSHOP_v0.1/11_VOCALICS.md) | Vocal-space exploration and vocabulary. | Specialized idea/method source. |
+| [HsH Archive Imports](SUNO_LLM_WORKSHOP_v0.1/12_HSH_ARCHIVE_IMPORTS.md) | Prior archive-derived music/Suno concepts and transferable LLM operating methods. | Source-derived ideas; preserve source lineage and evidence labels. |
+| [Experiment Ledger](SUNO_LLM_WORKSHOP_v0.1/06_EXPERIMENT_LEDGER.csv), [Model Behavior Registry](SUNO_LLM_WORKSHOP_v0.1/07_MODEL_BEHAVIOR_REGISTRY.csv), and [Case Study Index](SUNO_LLM_WORKSHOP_v0.1/08_CASE_STUDY_INDEX.csv) | Existing experiment, observation, and case records. | Results/history, not merely idea lists. Link to these rather than duplicating established records. |
+
+### 14.2 Existing idea mines and external research
+
+These documents already contain candidate creative ideas and alternative methods. They should be treated as existing entries in the larger idea landscape, not as a new authority or a fixed taxonomy.
+
+- [External Mining Quarry README](../../EXTERNAL_MINING/README.md) — explains the separation between user-originated hoppers and externally mined research/ideas.
+- [Idea Fragments](../../EXTERNAL_MINING/idea_mines/2026-11-10-idea-fragments.md) — prompt geography, parallel lanes, compound instructions, negative space, density, translation between representations, changing identities, designed failure, identity/style separation, formatting leakage, contradictions across time scales, interface collage, operations, and useful negative results.
+- [Operations, Source Material, and Creative Slack](../../EXTERNAL_MINING/idea_mines/2026-11-10-v6-operations-and-creative-slack.md) — prompt-as-operation sequences, source constellations, preservation versus mutation, and related affordances.
+- [Complex Systems and Emergent Composition](../../EXTERNAL_MINING/idea_mines/2026-11-10-complex-systems-and-emergent-composition.md) — stigmergy, narrow-role agents, local rules/global form, evolutionary selection, and emergent structure.
+- [Alternate Representational Languages for Music](../../EXTERNAL_MINING/idea_mines/2026-11-10-representational-languages-for-music.md) — score/event/geometry/grammar/phonetic/relational/timeline/procedural representations and lossy or generative translation.
+- [Entropy, Compression, and Emergence Idea Mine](../../EXTERNAL_MINING/idea_mines/2026-11-10-entropy-compression-emergence-idea-mine.md) and [Global, Local, and Temporal Idea Mine](../../EXTERNAL_MINING/idea_mines/2026-11-10-global-local-temporal-idea-mine.md) — adjacent conceptual material worth revisiting when relevant.
+- [Predict the Song Style — Phonetic, Linguistic, and Temporal Experiments, Pass 05](../../EXTERNAL_MINING/raw_dumps/2026-11-10-predict-the-song-style-phonetic-temporal-pass-05.md) — source-derived reconstruction of earlier phonetic substitution, structured nonsense, lyric and style work, temporal notation, and user-reported outcomes.
+- [Write Suno Prompts — Source Map and Method Extraction, Pass 06](../../EXTERNAL_MINING/raw_dumps/2026-11-10-write-suno-prompts-source-map-06.md) — earlier nano-genre method, straight-faced reconstruction, prompt lineage, and spoken-word case.
+- Other dated records in `EXTERNAL_MINING/raw_dumps/` and `EXTERNAL_MINING/structured_inputs/` may contain relevant source observations. Check their source/evidence labels before treating a mined suggestion as a user-originated idea or a demonstrated Suno behavior.
+
+### 14.3 Existing conversation archives — prior brainstorming and co-development
+
+The repository's `CONVERSATIONS/` directory contains source conversations and related artifacts. These are not just backup material: they are a major source of prior brainstorming, discarded alternatives, prompt evolution, user corrections, and methods that may never have been fully transferred into the workshop documents.
+
+Initial high-value entry points include:
+
+- [Conversation archive README](../../CONVERSATIONS/README.md) — archive scope and handling notes.
+- [Predict Suno's Sound — raw conversation exports](../../CONVERSATIONS/ND%20Predict%20Suno%E2%80%99s%20Sound%20-%20raw%20(2).json) and its duplicate/export variant — a large source conversation to mine for prior prompt construction, interpretive experiments, and explicit user reactions. Confirm which copy is canonical before extracting.
+- [Reboot KleineMcKnightMusik — raw conversation](../../CONVERSATIONS/ND%20Reboot%20KleineMcKnightMusik%20-%20raw%20(1).json) — likely relevant to project history and earlier planning; inspect before assigning specific claims.
+- [Reboot Music Research — raw conversation](../../CONVERSATIONS/ND%20Reboot%20Music%20Research%20-%20raw%20(1).json) — another source for earlier methods and ideas; inspect rather than assuming its scope from the filename.
+- [Review and Reboot Conversation — raw export](../../CONVERSATIONS/ND%20Review%20and%20reboot%20conversation%20-%20raw%20(2).json) — potential source for project continuity and prior decisions.
+- [Analyze Surreal Music Description — raw exports](../../CONVERSATIONS/ND%20Analyze%20surreal%20music%20description%20-%20raw%20(1).json) and the second export — candidate source for descriptive language, prompt interpretation, and creative method.
+- [Grumbletons Patent Music conversation note](../../CONVERSATIONS/2026-11-16-grumbletons-patent-music.md) — preserved prior conversation-derived material.
+
+These are mining targets, not yet a claim that every conversation has been reviewed or that every useful idea has been extracted. During review, capture both the user's original formulation and the relevant assistant response, while clearly marking whose idea or interpretation it was. Record the conversation filename and, where available, message ordinal or stable message identifier. Do not turn an assistant suggestion into a user preference merely because it appears in the same exchange.
+
+### 14.4 Existing hoppers and prompt collections — prior material actually used
+
+The hoppers contain several different kinds of evidence. They must not be collapsed into one undifferentiated "prompt corpus."
+
+| Hopper / collection | What to look for | Important distinction |
+|---|---|---|
+| [Prompt Hopper](../../corpus/Prompt_Hopper/) | Existing prompt text, prompt variants, style/lyric constructions, prompt notes, and prompt-related conversations. | Determine whether each item is an actual submitted prompt, a draft, a template, a discussion, or an unrelated image prompt. |
+| [Grab Bag](../../corpus/Grab_Bag/) | Broad mixed archive, including prompt collections, prompt refinement, old prompts, and source fragments. | Mixed-domain material; do not assume every prompt is for Suno. |
+| [Lyrics Hopper](../../corpus/Lyrics_Hopper/) | Lyrics, scratchpads, transformations, writing experiments, and source passages later adapted for music. | Distinguish source text from text actually submitted as lyrics. |
+| [Structure Hopper](../../corpus/Structure_Hopper/) | Song structures, hooks, arrangements, structural experiments, and associated notes. | Distinguish a compositional artifact from a Suno prompt or an observed generation. |
+| [Genre Hopper](../../corpus/Genre_Hopper/) | Genre vocabularies, invented genre systems, research, and generated lists. | Distinguish user-created taxonomies, external reference material, and genre strings actually used in prompts. |
+| [Prompt Examples Hopper](../../corpus/Prompt_Examples_Hopper/) | Externally authored examples and reported community prompt patterns. | External examples are not the user's own prompt history; retain author/source and evidence status. |
+| [Community Hopper](../../corpus/Community_Hopper/) and [Product Hopper](../../corpus/Product_Hopper/) | Community observations, public prompt guides, official product statements, and feature information. | External evidence; do not conflate community claims with verified platform behavior. |
+| [Source Hopper](../../corpus/Source_Hopper/) and [Research Hopper](../../corpus/Research_Hopper/) | Earlier source maps, research, and imported reference material. | Research and provenance, not automatically creative instructions. |
+
+Particularly obvious prompt-history leads include [PROMPT_CATALOGUE.txt](../../corpus/Grab_Bag/PROMPT_CATALOGUE.txt), [PROMPTS_ORGANIZED.txt](../../corpus/Grab_Bag/PROMPTS_ORGANIZED.txt), [NEW_PROMPTS.txt](../../corpus/Grab_Bag/NEW_PROMPTS.txt), [prompt_refining.txt](../../corpus/Grab_Bag/prompt_refining.txt), [nathan mcknight promptery.txt](../../corpus/Grab_Bag/nathan%20mcknight%20promptery.txt), [GOODSONG EXPERIMENTS.txt](../../corpus/Prompt_Hopper/GOODSONG%20EXPERIMENTS.txt), [ZOME PROMPTZ.txt](../../corpus/Prompt_Hopper/ZOME%20PROMPTZ.txt), and [SUNO SCRATCH.txt](../../corpus/Prompt_Hopper/SUNO%20SCRATCH.txt). These are discovery leads, not yet verified as complete, canonical, or exclusively Suno-related.
+
+### 14.5 What "pulling into one place" means
+
+The central tracker should provide a navigable register and concise synthesis, not indiscriminately copy every source document into itself.
+
+For each related item, use one of these relationships:
+- **Centralized summary:** its relevant idea or method has been summarized here, with a link to the source.
+- **Linked source:** the source remains authoritative for its own content; this tracker only points to it.
+- **Mining target:** not yet reviewed sufficiently; flagged for future inspection.
+- **Extracted example:** a specific example has been identified and indexed with provenance.
+- **Cross-reference:** the item already has a home in a specialized ledger, case study, design seed, or protocol.
+
+Avoid duplicate copies that will drift. Preserve the original source and exact wording wherever relevant. If a source is later reorganized or moved, update this index rather than allowing the link to go stale.
+
+## 15. Mining prior conversations and hopper material
+
+The workbench should deliberately recover its own creative history. New ideas do not have to be new in the chronological sense: a previously used prompt, an old brainstorming exchange, or an abandoned construction may be newly useful when seen in a different context.
+
+### 15.1 Two complementary discovery routes
+
+**A. Conversation mining — what we previously thought through**
+
+When reviewing prior conversations, look for:
+- User-originated aims, constraints, aesthetic preferences, and corrections.
+- Jointly developed concepts and explicit alternatives.
+- Assistant-proposed possibilities that the user accepted, modified, rejected, or left unresolved.
+- Brainstorming that was never converted into a durable document.
+- Methods, transformations, prompt-framing tactics, and unusual combinations.
+- User reports about actual generations and listening responses.
+- Productive failures, surprising outputs, and explanations later corrected.
+
+Do not mine only for conclusions. The path through rejected ideas, revisions, and unresolved disagreements may be the most reusable part.
+
+**B. Prompt-history mining — what we have already tried**
+
+For each candidate prompt or prompt fragment in the hoppers, determine as far as the archive allows:
+- Exact text and formatting, preserving variants.
+- Whether it was submitted to Suno, drafted but not submitted, used in another system (e.g. an image generator), or its use is unknown.
+- Which field or mode it was intended for (Style, Lyrics, Exclude, simple description, or other).
+- Approximate or recorded date and any available model/version/settings.
+- Whether a generation or audio reference is linked.
+- What the user reported about the result, if anything.
+- Which features or operations make it interesting: framing, juxtaposition, constraint, contradiction, structure, phonetics, rhyme, genre construction, production direction, or other.
+- Whether the prompt has variants, revisions, or a recoverable lineage.
+
+A prompt found in a hopper is not automatically evidence that it was submitted, generated, successful, or preferred. Keep unknown status unknown.
+
+### 15.2 Suggested lightweight record for a recovered item
+
+A recovered item can be indexed with only the fields that are available:
+
+- **Item ID:** stable local identifier or source filename plus message ordinal.
+- **Type:** brainstorming / method / prompt / prompt fragment / lyric source / external example / outcome report / other.
+- **Origin:** user / assistant / joint development / external author / uncertain.
+- **Source:** exact repository path, conversation, and message or line location where available.
+- **Use status:** submitted / drafted / reused / external example / unknown.
+- **Context:** what task or creative problem it addressed.
+- **Interesting features:** what is worth retaining or revisiting.
+- **Variants and lineage:** links to earlier/later forms.
+- **Outcome:** user-reported, observed, measured, or unknown.
+- **Relationship to current ideas:** new, duplicate, extension, contradiction, example, or unresolved connection.
+- **Review state:** unreviewed / skimmed / extracted / cross-linked / revisited.
+
+Do not require every field before saving a discovery. A filename and a short note may be enough initially; enrich it later.
+
+### 15.3 Preserve the difference between discovery and interpretation
+
+Keep the source artifact intact. Add an extracted note beside it or in the index; do not rewrite the source to fit a current theory. Label whether a feature is explicit in the source, inferred by the reviewer, or a later interpretation. If an old idea resembles a current idea, record the resemblance without assuming they are identical.
+
+A recovered prompt may serve several roles at once: an example of a framing tactic, a source of unusual language, a record of an actual generation, or evidence of an earlier aesthetic direction. Index those relationships rather than forcing it into only one category.
+
+### 15.4 Opportunistic capture during ordinary hopper use
+
+Conversation and archive mining need not be a separate, exhaustive project. Whenever a hopper sample, old prompt, or conversation excerpt becomes relevant to current work:
+1. Preserve the exact source and locate it.
+2. Note what caught our attention.
+3. Determine whether its status is known or uncertain.
+4. Add a concise entry or link here.
+5. Connect it to related ideas, prompt variants, experiments, or listening cases when useful.
+
+This lets the archive gradually become more legible without requiring complete cataloging before creative work can proceed.
+
+## 16. Initial inventory status — 2026-12-06
+
+This is a first-pass map of existing related material, not a completed audit of the repository.
+
+- **Already documented:** the future workbench design seed; the research workshop's map, protocol, theory, taste model, grammar, architecture, source pools, open questions, vocalics, ledgers, and archive imports; several external idea mines and source-derived conversation maps.
+- **Identified as substantial prior-history sources:** the `CONVERSATIONS/` archive; Prompt Hopper; Grab Bag prompt collections; Lyrics, Structure, and Genre hoppers; and the external Prompt Examples Hopper.
+- **Not yet completed:** systematic extraction of every relevant idea from the raw conversation exports; verification of which old prompt strings were actually submitted to Suno; linkage of prompt variants to generation/audio outcomes; and a full hopper-by-hopper review.
+- **Important caution:** the visible repository `corpus/` is a curated working archive. Do not assume it exhausts or is identical to the original master hopper archive.
+
+This inventory should be updated as documents are discovered, conversations are mined, and previously used prompts are identified. A newly found source should be added here even if its contents are not yet fully understood.
