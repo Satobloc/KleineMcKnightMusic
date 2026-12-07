@@ -37,18 +37,32 @@ def rhyme_key(word,cmu):
     start=stressed[-1] if stressed else nuclei[-1]
     return tuple(re.sub(r"[012]$","",p) for p in phones[start:])
 
+def format_line(line):
+    # Formatting is applied only after source excerpts have been compiled.
+    line=line.replace("_","-")
+    line=re.sub(r'["“”]',"",line)
+    # Strip quote delimiters while preserving apostrophes inside words.
+    line=re.sub(r"(?<![A-Za-z])['‘’]|['‘’](?![A-Za-z])","",line)
+    line=re.sub(r"\\s+([,;:!?\\.])",r"\\1",line)
+    line=re.sub(r"([\\[({])\\s+",r"\\1",line)
+    line=re.sub(r"\\s+([\\])}])",r"\\1",line)
+    return re.sub(r"\\s+"," ",line).strip()
+
 def collect(text,cmu):
-    tokens=list(TOKEN_RE.finditer(text))
+    # Underscores split lexical units for matching and context-window counting.
+    # Excerpts are sliced from original text; underscores become hyphens only
+    # in the post-compilation formatting pass.
+    units=list(UNIT_RE.finditer(text))
     result={}
-    for ti,m in enumerate(tokens):
+    for ti,m in enumerate(units):
         raw=m.group()
         wm=WORD_RE.search(raw)
         if not wm: continue
         word=wm.group()
         key=rhyme_key(word,cmu)
         if not key: continue
-        prefix=[x.group() for x in tokens[max(0,ti-6):ti]]
-        line=" ".join(prefix+[raw])
+        first=max(0,ti-6)
+        line=text[units[first].start():m.end()]
         result.setdefault(key,[]).append({
             "line":line,"word":word,"normalized_word":word.lower().replace("’","'"),
             "token_index":ti,"phonemes":list(key),"source_token":raw,
@@ -117,20 +131,33 @@ def main():
     for block in range(4):
         pair=selected[block*2:block*2+2]
         if len(pair)<2: break
+        picked_by_slot={}
         for slot,key in zip(("A","B"),pair):
             picked=distinct_pair(occ[0][key],occ[1][key],rng,used[0],used[1])
-            if picked is None: continue
-            a,b=picked
-            for label,item in ((f"doc1_{slot}",a),(f"doc2_{slot}",b)):
-                lines.append(item["line"])
-                trace.append({"line_number":len(lines),"slot":label,"rhyme_phonemes":list(key),**item})
+            if picked is not None: picked_by_slot[slot]=(key,picked)
+        # Restore interleaving: Doc 1 A/B, then Doc 2 A/B.
+        for label,slot,side in (("doc1_A","A",0),("doc1_B","B",0),
+                                ("doc2_A","A",1),("doc2_B","B",1)):
+            if slot not in picked_by_slot: continue
+            key,picked=picked_by_slot[slot]
+            item=picked[side]
+            lines.append(item["line"])
+            trace.append({"line_number":len(lines),"slot":label,"rhyme_phonemes":list(key),**item})
     fallback=[]
     while len(lines)<16:
         di=rng.randrange(2); line=random_seven_tokens(docs[di]["text"],rng)
         lines.append(line)
         fallback.append({"line_number":len(lines),"document_index":di+1,"line":line,"reason":"insufficient distinct shared word-rhyme classes"})
     args.out.mkdir(parents=True,exist_ok=True)
-    (args.out/"pulls.txt").write_text("\n.\n".join(lines)+"\n",encoding="utf-8")
+    compiled_lines=[format_line(line) for line in lines]
+    rendered=[]
+    for i in range(0,len(compiled_lines),4):
+        if rendered: rendered.append("===")
+        stanza=compiled_lines[i:i+4]
+        for j,line in enumerate(stanza):
+            if j: rendered.append(".")
+            rendered.append(line)
+    (args.out/"pulls.txt").write_text("\\n".join(rendered)+"\\n",encoding="utf-8")
     manifest={
       "experiment":"two_hopper_two_document_word_rhyme_pull","algorithm_version":"0.1.0","seed":args.seed,
       "selected_hoppers":selected_hoppers,
@@ -142,11 +169,11 @@ def main():
       "phonetic_source":"CMU Pronouncing Dictionary via cmudict; first pronunciation variant",
       "rhyme_definition":"whole-word rhyme: phoneme sequence from the last stressed vowel nucleus through the word ending; if no stressed vowel is marked, use the final vowel nucleus; lexical stress digits removed; onset excluded",
       "identity_rule":"words with identical normalized spellings are never accepted as a rhyme pair, even when their pronunciations match",
-      "token_definition":"whitespace-delimited strings; punctuation retained; word identified by embedded alphabetic token",
-      "extraction":"six preceding whitespace-delimited strings plus the complete source token containing the rhyming word",
-      "line_order":"Doc1_A, Doc2_A, Doc1_B, Doc2_B per block; period-only line separates every pull",
-      "line_trace":trace,"fallback_lines":fallback,"lines":lines,
-      "limitations":["English CMU dictionary coverage only; out-of-vocabulary words are not candidates.","Only the first CMU pronunciation variant is used.","Whole-word rhyme keys are based on CMU phonemes; non-identical spelling is required, but homophones with different spellings can rhyme.","If fewer than eight distinct shared rhyme classes are available, remaining lines are random seven-token excerpts."]
+      "token_definition":"non-underscore, non-whitespace units; underscore is a word boundary for rhyme matching and six-unit context extraction",
+      "extraction":"six preceding underscore/whitespace-delimited units plus the complete rhyme-bearing unit, sliced from original source text",
+      "line_order":"Doc1_A, Doc1_B, Doc2_A, Doc2_B per stanza; period-only lines separate adjacent pulls; === alone separates four-line stanzas",
+      "post_compile_formatting":"remove quotation marks; normalize spaces around punctuation and brackets; replace underscores with hyphens","line_trace":trace,"fallback_lines":fallback,"source_lines":lines,"lines":compiled_lines,
+      "limitations":["English CMU dictionary coverage only; out-of-vocabulary words are not candidates.","Only the first CMU pronunciation variant is used.","Whole-word rhyme keys are based on CMU phonemes; non-identical spelling is required, but homophones with different spellings can rhyme.","If fewer than eight distinct shared rhyme classes are available, remaining lines are random seven-token excerpts.","Underscores are treated as word boundaries for matching and context counting, then rendered as hyphens after compilation."]
     }
     (args.out/"pull_manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({"selected_hoppers":selected_hoppers,"documents":[d["path"] for d in docs],"shared_distinct_word_rhyme_classes":len(shared),"selected_classes":len(selected),"fallback_lines":len(fallback),"output":str(args.out)}))
