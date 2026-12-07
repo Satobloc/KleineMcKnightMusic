@@ -18,6 +18,7 @@ from pathlib import Path
 WORKSHOP_ROOT = Path(__file__).resolve().parents[1]
 REPO_ROOT = WORKSHOP_ROOT.parents[1]
 SAMPLER = WORKSHOP_ROOT / "tools" / "rhyme_association_pull.py"
+SYLLABLE_SAMPLER = WORKSHOP_ROOT / "tools" / "syllable_overlap_pull.py"
 ALLOWED_KEYS = {
     "schema_version", "operation", "per_hopper", "volume_mix",
     "seed", "rhyme_rate", "no_rhyme",
@@ -52,9 +53,10 @@ def main() -> None:
         fail(f"unsupported request keys: {', '.join(unknown)}")
     if request.get("schema_version") != 1:
         fail("schema_version must be 1")
-    if request.get("operation") != "sentence_pull":
-        fail("only operation 'sentence_pull' is supported")
+    if request.get("operation") not in {"sentence_pull", "document_pair_syllable_rhyme"}:
+        fail("unsupported operation")
 
+    operation = request.get("operation")
     per_hopper = request.get("per_hopper", 1)
     volume_mix = request.get("volume_mix", 0.5)
     seed = request.get("seed")
@@ -78,18 +80,16 @@ def main() -> None:
 
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
-    cmd = [
-        sys.executable, str(SAMPLER),
-        "--corpus", str(corpus),
-        "--out", str(out),
-        "--per-hopper", str(per_hopper),
-        "--volume-mix", str(volume_mix),
-        "--rhyme-rate", str(rhyme_rate),
-    ]
-    if seed is not None:
-        cmd.extend(["--seed", str(seed)])
-    if no_rhyme:
-        cmd.append("--no-rhyme")
+    if operation == "document_pair_syllable_rhyme":
+        if seed is None:
+            fail("document_pair_syllable_rhyme requires an explicit integer seed")
+        cmd = [sys.executable, str(SYLLABLE_SAMPLER), "--corpus", str(corpus), "--out", str(out), "--seed", str(seed)]
+    else:
+        cmd = [sys.executable, str(SAMPLER), "--corpus", str(corpus), "--out", str(out), "--per-hopper", str(per_hopper), "--volume-mix", str(volume_mix), "--rhyme-rate", str(rhyme_rate)]
+        if seed is not None:
+            cmd.extend(["--seed", str(seed)])
+        if no_rhyme:
+            cmd.append("--no-rhyme")
 
     subprocess.run(cmd, cwd=REPO_ROOT, check=True)
 
