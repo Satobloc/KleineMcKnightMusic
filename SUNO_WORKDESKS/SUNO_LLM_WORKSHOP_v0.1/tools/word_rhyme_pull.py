@@ -155,7 +155,7 @@ def main():
     for attempt in range(1,1001):
         selected_hoppers=rng.sample(hopper_names,2)
         docs=[rng.choice(hoppers[h]) for h in selected_hoppers]
-        occ=[collect(d["text"],cmu) for d in docs]
+        occ=[collect_document(d,cmu) for d in docs]
         shared=[key for key in set(occ[0]) & set(occ[1])
                 if any(a["normalized_word"]!=b["normalized_word"]
                        for a in occ[0][key] for b in occ[1][key])]
