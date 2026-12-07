@@ -123,3 +123,19 @@ semantic search. These are scaffolds to test and replace as actual pulls
 reveal what is useful. Output and a provenance manifest are written under
 `hopper_pulls/one_sentence_per_hopper/` by default; generated pulls should
 remain private working material and should not be committed automatically.
+
+### Rhyme and association behavior
+
+The sampler also attaches two exploratory candidate lists to each pull:
+
+- Semantic/topical association is always on. The current baseline is shared-content-word overlap, not a full semantic model; inspect it as a transparent first pass.
+- Rhyme options are enabled by default for 65% of pulls, with up to six candidates. The first rhyme key is spelling-based and is not a pronunciation-aware rhyme dictionary.
+
+Controls:
+
+```bash
+python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/rhyme_association_pull.py --rhyme-rate 0.35
+python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/rhyme_association_pull.py --no-rhyme
+```
+
+Turning rhyme off does not turn off semantic/topical association. The rate applies independently to each pull, not to the number of individual rhyme candidates.
