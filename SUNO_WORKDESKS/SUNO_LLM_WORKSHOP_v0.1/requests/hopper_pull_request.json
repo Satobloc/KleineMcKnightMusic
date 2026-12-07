@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "operation": "sentence_pull",
+  "per_hopper": 1,
+  "volume_mix": 0.5,
+  "seed": 20261207,
+  "rhyme_rate": 0.65,
+  "no_rhyme": false
+}
