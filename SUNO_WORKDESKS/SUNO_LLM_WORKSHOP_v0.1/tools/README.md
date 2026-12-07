@@ -150,6 +150,14 @@ The sentence sampler now has a bounded repository-native execution route.
 - Request validator/runner: `tools/run_hopper_pull_request.py`
 - Sampler: `tools/rhyme_association_pull.py`
 
+You can also execute the same request locally from the repository root:
+
+```bash
+python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/run_hopper_pull_request.py \
+  SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/requests/hopper_pull_request.json \
+  --out ./hopper_pulls/request_run
+```
+
 Edit and commit the request JSON to trigger a run. Supported fields:
 
 ```json
