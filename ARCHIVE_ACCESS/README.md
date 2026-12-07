@@ -43,6 +43,7 @@ A hopper, case index, summary, or model registry is a navigation aid. Inspect th
 |---|---|
 | Music workshop continuity | `CONVERSATIONS/README.md` |
 | Suno research | `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/14_ONBOARDING_AND_CONTINUITY.md` |
+| Repository/workshop index | `SUNO_WORKDESKS/WORKSHOP_INDEX.md` |
 | Project map | `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/00_PROJECT_MAP.md` |
 | Evidence / operating protocol | `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/13_OPERATING_PROTOCOL.md` |
 | Experiment history | `06_EXPERIMENT_LEDGER.csv` |
