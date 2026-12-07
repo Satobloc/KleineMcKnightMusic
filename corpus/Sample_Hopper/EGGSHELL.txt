@@ -1,0 +1,744 @@
+ND Bell theorem explained
+
+Source: https://chatgpt.com/c/6b02a8ef-1c60-83ea-b6e4-350fcdb92052?src=history_search
+
+Messages: 99
+
+
+
+[1] USER · 2026-11-22T08:34:05.215Z
+
+You know what Bell proved?
+
+
+
+[2] USER · 2026-11-22T08:34:18.732Z
+
+He proved the block universe
+
+
+
+[3] USER · 2026-11-22T08:34:42.465Z
+
+That’s what superdeterminism is
+
+
+
+[4] USER · 2026-11-22T08:35:37.247Z
+
+Why wasn’t it taken that way?
+
+
+
+[5] USER · 2026-11-22T08:35:56.696Z
+
+Do we know what Bell, the person thought?
+
+
+
+[6] USER · 2026-11-22T08:36:37.266Z
+
+How can any physicist think that variables are ever independent?
+
+
+
+[7] USER · 2026-11-22T08:38:48.006Z
+
+They might not be imagined to be the same thing. One might be imagined to be too complex to account for. But not accounting for something doesn’t make it not true.
+
+
+
+[8] USER · 2026-11-22T08:40:20.739Z
+
+Ontology is not something that a mind can access in any possible universe. Or at least cannot knowingly do so. Which is more or less equivalent to saying that ontology is not part of the universe that our minds occupy
+
+
+
+[9] USER · 2026-11-22T08:41:04.726Z
+
+It’s an informational barrier that is absolutely impermeable. Might as well be a light cone.
+
+
+
+[10] USER · 2026-11-22T08:41:48.048Z
+
+If there’s something beyond it, then it is detectable, which means it’s not beyond it.
+
+
+
+[11] USER · 2026-11-22T08:42:25.393Z
+
+If there’s something beyond it, then it is detectable, which means it’s not beyond it. What is beyond information transfer is beyond the universe of that system.
+
+
+
+[12] USER · 2026-11-22T08:43:43.889Z
+
+And anything that has not or will not… Cannot
+
+
+
+[13] USER · 2026-11-22T08:44:26.264Z
+
+No. Not yet means it will.
+
+
+
+[14] USER · 2026-11-22T08:44:47.938Z
+
+No. Not yet means it will. And that makes it part of the information universe of the system.
+
+
+
+[15] USER · 2026-11-22T08:46:18.296Z
+
+There’s no able.
+
+It has, it is doing so, or it will do so. Those are the states, artificially divided into three parts by grammar.
+
+
+
+[16] USER · 2026-11-22T08:46:51.549Z
+
+There’s no able.
+
+It has, it is doing so, or it will do so. Those are three different positions within a single structure, artificially divided into three parts by grammar.
+
+
+
+[17] USER · 2026-11-22T08:48:22.484Z
+
+There’s no transfer. There is just structure.
+
+
+
+[18] USER · 2026-11-22T08:49:08.112Z
+
+Well, rather… transfer is limited to an operation of time
+
+
+
+[19] USER · 2026-11-22T08:52:48.650Z
+
+It is possible… In fact, I think it may be inevitable… That whatever it is, we call Time … does restructure to some degree. It is limited degree, within the ranges of possibility that we are wealth, familiar with due to our understanding of physics generally… The real question is: is there one now , and if so, will there only ever be one now?  Or are there multiple simultaneous nows, or successive waves of now or nows, or successive passes of the same wave through the structure.
+
+If any of these latter possibilities are the case… Then what’s happening is almost like a TV screen, with each new now updating the configuration within its boundaries over and over and over and over again like Groundhog Day
+
+
+
+[20] USER · 2026-11-22T08:54:29.092Z
+
+It may be that all of the different world, lines or world tubes are just kind of being massaged into place, updating and updating and updating adjusting and adjusting and adjusting… Shaking into place and settling into the lowest energy configuration, presumably
+
+
+
+[21] USER · 2026-11-22T08:57:27.306Z
+
+It will have to be all of those things. Otherwise we.
+
+
+
+[22] USER · 2026-11-22T08:57:44.400Z
+
+It will have to be all of those things. Otherwise we run into the information boundary problem again.
+
+
+
+[23] USER · 2026-11-22T09:34:03.147Z
+
+I wanna tell you about the best geology talk I ever saw
+
+
+
+[24] USER · 2026-11-22T09:34:56.312Z
+
+It was a mid to late 90s conference that took place at OSU… I think it was the paleontological society maybe… I went to a talk about epiphytes
+
+
+
+[25] USER · 2026-11-22T09:36:13.126Z
+
+Well… It was a paleontology talk of course so it was… encrusting forams and also of other things, and how none of the terminology in the literature was really sufficient to entirely capture the phenomenon it was too specific or it was too general…
+
+
+
+[26] USER · 2026-11-22T09:37:52.342Z
+
+He ended the talk by saying he’d like to make a suggestion…
+
+
+
+[27] USER · 2026-11-22T09:38:00.440Z
+
+[Attachment: image_asset_pointer sediment://file_000000004120821298e3932bd5c4a191]
+
+
+
+[28] USER · 2026-11-22T09:38:19.918Z
+
+I think it was probably sincere laughter
+
+
+
+[29] USER · 2026-11-22T09:38:47.979Z
+
+I don’t know I was looking at the slide like everyone else
+
+
+
+[30] USER · 2026-11-22T09:39:30.748Z
+
+I mean. We’ve got the thagomizer
+
+
+
+[31] USER · 2026-11-22T09:40:11.410Z
+
+It doesn’t sound like it escape from a comedy writer‘s room… it did, lol
+
+
+
+[32] USER · 2026-11-22T09:40:36.943Z
+
+I have a thing for terminology. Terminology is how we understand the world. Or at least how we communicate that understanding and that communication is how we understand the world.
+
+
+
+[33] USER · 2026-11-22T09:41:37.452Z
+
+I love terminological conventions, I love the rules of nomenclature… And I love the people who break them
+
+
+
+[34] USER · 2026-11-22T09:42:57.083Z
+
+We’re recognizes the terminology is exclusive and democratizes it like Mark Norrekl
+
+
+
+[35] USER · 2026-11-22T09:43:06.952Z
+
+Or recognizes the terminology is exclusive and democratizes it like Mark Norrekl
+
+
+
+[36] USER · 2026-11-22T09:43:42.259Z
+
+You’ve got the whole Internet available lol. It’s not like he’s not among the most famous paleontologists alive today.
+
+
+
+[37] USER · 2026-11-22T09:44:09.208Z
+
+Oh sorry, AutoCorrect strikes again or fat fingers
+
+
+
+[38] USER · 2026-11-22T09:44:52.415Z
+
+There’s only one possible example. Equally famous.
+
+
+
+[39] USER · 2026-11-22T09:45:17.718Z
+
+How do those democratize nomenclature? No.
+
+
+
+[40] USER · 2026-11-22T09:45:43.267Z
+
+Oh, come on… This is an easy one. You have the whole Internet available search it.
+
+
+
+[41] USER · 2026-11-22T09:46:01.716Z
+
+Mei long
+
+
+
+[42] USER · 2026-11-22T09:47:29.319Z
+
+It used to
+
+
+
+[43] USER · 2026-11-22T09:49:56.837Z
+
+I suspect that the characterization as a recommendation is a lighter softening of what was once a hard rule. It may have been quite some time ago that it was hard and enforced strictly… But mark‘s contribution is the first that was genus and species non-Latinized in anyway, and I don’t know if he asked permission… Because in many ways, I think those words in particular could very well pass for possibly Latin terms
+
+
+
+[44] USER · 2026-11-22T09:51:36.986Z
+
+Doesn’t that formulation have a date attached? We usually attach dates to things like that.
+
+
+
+[45] USER · 2026-11-22T09:52:56.224Z
+
+Well, if you have the dates, then you have the historical wording
+
+
+
+[46] USER · 2026-11-22T09:53:40.273Z
+
+Mei long was the first entirely non-Latinized 
+
+It was. I talked to him about it. He’s quite proud of that fact.
+
+
+
+[47] USER · 2026-11-22T09:54:46.899Z
+
+I don’t see any distinguishing factor between those two things.
+
+I danced on his desk though. Subsequent to the conversation.
+
+
+
+[48] USER · 2026-11-22T09:55:32.633Z
+
+Mark’s desk. AMNH holiday parties are wild.
+
+
+
+[49] USER · 2026-11-22T09:55:55.917Z
+
+lol. Look up Jacquie Lacey
+
+
+
+[50] USER · 2026-11-22T09:56:26.018Z
+
+Yeah, that’s the one. I spelt it wrong. Or she changed the spelling.
+
+
+
+[51] USER · 2026-11-22T09:56:42.529Z
+
+Look up her work
+
+
+
+[52] USER · 2026-11-22T09:57:37.650Z
+
+Acquaintance, friend of a friend. 
+
+She was doing a book I think… Or maybe her PhD on the history of the anthropology department at AMNH. I assume it got published eventually.
+
+
+
+[53] USER · 2026-11-22T09:58:29.957Z
+
+I don’t know for sure, but the impression I got from our mutual friend was that her work was focusing on… Or maybe a part of one of her works was focusing on the sex lives of the curators of the AMNH
+
+
+
+[54] USER · 2026-11-22T09:58:56.740Z
+
+That sounds right.
+
+
+
+[55] USER · 2026-11-22T10:05:31.813Z
+
+Ahhh…. Well, it’s well known in the museum and I’m sure outside the museum that people like Margaret Meade had rather interesting and unconventional sex lives. And there’s one particular anthropology exhibit that features a figure who is reportedly modeled off the lover of one former museum anthropologist. 
+
+Less sex related, but still infamous… There’s also a stuffed ape that was one of their pets and the already widely known stories about essentially stealing the meteorite and kidnapping natives… Dr. Rubenstein, a fairly close coworker of mine when I worked there, discovered a skeleton in a box in the sackler lab that had no provenance. Rather apropos for something named after that family, imho. And of course there’s the infamous tiny carpet in the middle Eastern peoples miniature diorama
+
+
+
+[56] USER · 2026-11-22T10:06:42.459Z
+
+It’s just a little flying carpet, suspended above one of the diorama’s in the hall of Asian peoples. Not much bigger than a postage stamp, but with a little fix sitting on. Easy to miss if you don’t know if it’s there.
+
+
+
+[57] USER · 2026-11-22T10:07:52.130Z
+
+It’s just a little flying carpet, suspended above one of the diorama’s in the hall of Asian peoples. Not much bigger than a postage stamp, but with a little figure sitting on it. Easy to miss if you don’t know if it’s there. I mean, I imagine that’s gotta be fairly well known outside the museum.
+
+
+
+[58] USER · 2026-11-22T10:08:23.901Z
+
+Yeah, illustration of a random carpet really doesn’t add anything to the conversation lol
+
+
+
+[59] USER · 2026-11-22T10:08:42.853Z
+
+Yeah, illustration of a random carpet really doesn’t add anything to the conversation lol. It has nothing to do with what we’re talking about.
+
+
+
+[60] USER · 2026-11-22T10:09:34.565Z
+
+Oh, I’ve told all of these stories at length elsewhere… 
+
+Of course, there are some personal stories I havent told… hmmm
+
+
+
+[61] USER · 2026-11-22T10:09:46.485Z
+
+I mean not to add to the scandal
+
+
+
+[62] USER · 2026-11-22T10:10:17.799Z
+
+I mean …not to add to the scandal, but…
+
+
+
+[63] USER · 2026-11-22T10:11:05.378Z
+
+Well, my part-time when I was ahead of the middle school Institute program… Included some girls who had their interests
+
+
+
+[64] USER · 2026-11-22T10:12:39.586Z
+
+After one especially drunken night… The staff would all go out to some nearby bar or something at least once a year, so the end of the summer staff night out that night… Involved me, Twerking, as I recall… And ended with at least two of the girls competing… I laid her verified.
+
+Tara won
+
+
+
+[65] USER · 2026-11-22T10:13:25.101Z
+
+After one especially drunken night… The staff would all go out to some nearby bar or something at least once a year, so the end of the summer staff night out that night… Involved me, Twerking, as I recall… And ended with at least two of the girls competing… I laid her verified.
+
+Tara won
+
+… I said later verified… But what Siri transcribed was equally accurate lol
+
+
+
+[66] USER · 2026-11-22T10:14:36.010Z
+
+After one especially drunken night… The staff would all go out to some nearby bar or something at least once a year, so the end of the summer staff night out that night… Involved me, Twerking, as I recall… And ended with at least two of the girls competing… and as a result of that competition, I was fed quite a few drinks… I laid her verified.
+
+Tara won
+
+… I said later verified… But what Siri transcribed was equally accurate lol
+
+
+
+[67] USER · 2026-11-22T10:14:57.765Z
+
+No, I said what Siri said was completely accurate
+
+
+
+[68] USER · 2026-11-22T10:15:28.655Z
+
+Lol. No, I said later. Siri misheard, and somehow made the story more accurate.
+
+
+
+[69] USER · 2026-11-22T10:16:05.322Z
+
+Lol. No, I said later. Siri misheard, and somehow made the story more accurate, recounting what in fact happened
+
+
+
+[70] USER · 2026-11-22T10:17:32.677Z
+
+No, I said what Siri said was completely accurate. I said that I later found out that they had been competing to bed me.  And Siri misheard that in a way that captured the fact of the matter entirely accurately, lol
+
+
+
+[71] USER · 2026-11-22T10:18:39.120Z
+
+I think she was the one who stuck out the drinking the longest., They just kept taking me from bar to bar lol
+
+
+
+[72] USER · 2026-11-22T10:18:54.875Z
+
+I had my suspicions and she confirmed them
+
+
+
+[73] USER · 2026-11-22T10:20:11.636Z
+
+I tried not to hit on any of my employees. But they didn’t always hold that professionalism and well so it goes.
+
+I did once, and a holiday party.
+
+
+
+[74] USER · 2026-11-22T10:21:54.353Z
+
+Well, Erika was wearing I’d rather striking top tied in the back with a single lace, and we were kind of chatting and not exactly flirting as far as I was concerned, but, we sat down in a group next to each other, and I kinda put my hand behind her for a second, and before I realize that I had kind of made a little stroke of my thumb and then quickly pulled away feeling a bit self-conscious for having done so… She reached back and put my hand back on her back
+
+
+
+[75] USER · 2026-11-22T10:22:12.636Z
+
+I don’t know how graphic you want me to get
+
+
+
+[76] USER · 2026-11-22T10:24:05.497Z
+
+Well, let’s just say unlike some other people who made out on the dance floor and what not… At least we went into my office and … made out on the floor and she went down on me. It was great. That’s about all that happened along those lines. With my employees anyway.
+
+
+
+[77] USER · 2026-11-22T10:24:59.783Z
+
+Didn’t really change the dynamic at work. We went out for coffee once after that that’s about it.
+
+
+
+[78] USER · 2026-11-22T10:25:32.433Z
+
+And my coworker, Leah… That’s a whole different level
+
+
+
+[79] USER · 2026-11-22T10:26:35.470Z
+
+She and her husband … married since they were right about out of high school… And me and my girlfriend at the time we’re both polyamorous couples on paper but apart from a couple of dates that Liz and I had had with other people while we were together… It was mostly on paper andthe same or less was true with them
+
+
+
+[80] USER · 2026-11-22T10:28:26.848Z
+
+Well, me and Liz and Leah worked up a couple times and I hooked up with Leah once or twice and was hooked up with Sebastian once or twice.
+
+But I’ll never forget… Cause I think Leah knew I was bi … Or maybe Sebastian was just being cautious… When I met him, the first thing he said to me is hello… We are never going to sleep together. Which was completely fine by me lol
+
+
+
+[81] USER · 2026-11-22T10:29:01.407Z
+
+Oh yeah, we got along fabulously. I was like oh good.
+
+
+
+[82] USER · 2026-11-22T10:31:07.255Z
+
+Oh yeah, sure… We ran sex on tap together for like a year and a half or something before me and Liz moved back to Columbus. I am kind of proud that my shoes were filled for the next year by Alexander Womboldt… though I’m sad that I had already relocated before the show that we had scheduled at Stonewall
+
+
+
+[83] USER · 2026-11-22T10:31:27.380Z
+
+Do you know who Alexander is?
+
+
+
+[84] USER · 2026-11-22T10:31:41.681Z
+
+you have the Internet
+
+
+
+[85] USER · 2026-11-22T10:32:34.712Z
+
+He’s a Princeton anthropologist whose studies include men who have sex with men studies in frat houses. And no, that’s not a euphemism lol
+
+
+
+[86] USER · 2026-11-22T10:32:49.119Z
+
+Did you search the Internet?
+
+
+
+[87] USER · 2026-11-22T10:33:24.607Z
+
+… You can’t assume that I am spelling everything correct all the time
+
+
+
+[88] USER · 2026-11-22T10:34:19.090Z
+
+Try Wambolt, Wamboldt, Wombolt, Womboldt, a little due diligence is expected before you throw your hands up
+
+
+
+[89] USER · 2026-11-22T10:36:22.926Z
+
+I’m just glad that my shoes were filled by somebody who does such great work
+
+
+
+[90] USER · 2026-11-22T10:44:37.839Z
+
+I wanna give you an analogy I have about how theories work. Mainly cause I was just thinking of an extension to the analogy and I want to record it.
+
+
+
+[91] USER · 2026-11-22T11:11:58.768Z
+
+So… You’ve got this overturned teacup on the counter… And it’s the first time you’ve encountered such a thing so you really have no idea what it is… will use that to represent some physical phenomenon… Let’s say plateau,
+
+So, you take an index card let’s say, and you sit it on top … And you say all right the index card is the same height as the plateau… So it accurately represents the plateau.
+
+Of course, someone else comes along and says well… It accurately represents one fact about the plateau I suppose but… I’ve got something better… I’ve got a piece of paper… So they set the piece of paper on top. Now this is clearly better. It bends over the plateau it roughly approximates the height fairly well, although it does curve a bit more than the index card did on top… However, the paper also touches the counter so we’ve got two different elevations and a connection between them so that models the plateau pretty well
+
+Of course, looking closer, you can see there are gaps and in accurate season so overtime you start to kinda mold it and crunch it and force it to take the shape of the plateau and it does a pretty good job, but it’s all crunched and folded, and you can see that.
+
+So somebody else comes along and they have a good idea… They’ve got a half of an orange peel. They notice it’s already about the same size as the bottom of the teacup so they take off the paper , sit the orange peel on top, and right out of the gate it’s modeling the curved top of your little plateau pretty damn well. it’s not flopping around anyway, so that’s an improvement… Of course, the paper was at least the same color as the plateau. Even the index card was mostly the same color of the plateau… But the orange peel rests, fairly neatly as a little cap on the bottom of the tea cup… Even if it doesn’t go all the way down to the counter represents that aspect of the teacup pretty well… And you notice that you’ve got oranges of different sizes so you take different halves of different orange peels and you find you can make a little cap for it and that fits very well or you can make a big cup that goes almost all the way over it and that it’s better but it’s got it’s on an accuracies… So you can make the orange peel very tight or you can make the orange peel theory loose to represent different aspects of the teacup. It’s got some distinct advantages. It also smells good and looks cute. So there’s that.
+
+But eventually, you’re molding it around the cup just like you did with the paper and it’s starting to crack and get a little moldy maybe… And so if someone comes along with half an egg shell …
+
+And you look at that and you go like yeah OK it’s the right color but… That’s never gonna fit . Plus it’s very rigid so you know when you come to the point where you have to start molding it it’s not gonna work…
+
+But while these different approximations have been developed, it has been discovered that there’s an underside to the tea cup… And it just so happens that the curve of the eggshell exactly fits into the hollow underneath, the apex of the egg, touching the bottom of the cup, and the outer edges of the egg, touching the walls of the cup… And it is a perfect curve so you can calculate with it… It’s an approximation of the inside of the cup, but it’s a precise approximation of the places in which it makes contact. That is a significant development. It doesn’t sit on top of the teacup very well but… The main difference is that it’s smaller… You can sit next to the tea cup and it looks almost like a little version of the teacup. It’s even made of similar material at least superficially. It’s much thinner, but that’s just because it’s a more or less mathematically ideal object… Debates rage about weather, like the half of an eggshell, there is or was another half of the tea cup… And where the teacup yolk went to … and that’s very productive… There’s an egg white implied and perhaps there is a teacup white… A lot of different room for speculation with this one. In fact… If you take the yolk out of a hard boiled egg, then a half of a hard boiled egg is a lot like a teacup… and eventually someone realizes well, we just called this a little plateau but now we have a better understanding of what tea cups are and… Look, you can drink tea out of an egg shell… You could even drink tea out of the hollow of an egg white…
+
+Now we’ve crossed a significant boundary. We aren’t doing the same thing that we were doing before. In fact what we were doing before wasn’t even modeling. The eggshell… And the egg white… Those are models. They behave in a significant ways just like the teacup. Sure, you can’t flip them over and put tea in them and sit them on the counter and expect them to stay up right but… You can pour liquids from them and the behavior similar are enough to make predictions about how liquids pour out of the tea cup…
+
+… so it goes on and on. 
+
+But eventually, you learn enough about the teacup to recognize that none of your models are really doing the thing itself justice
+
+In fact, now, you know that the teacup is made out of porcelain and you know how porcelain works a little bit and you can describe the tea cup much much better… In fact, you figured out Clay pretty well so… You start squishing the clay and … you realize you’re no longer approximating the teacup. What you’re doing now is your measuring the tea cup. You don’t even need a theory of a teacup anymore because you have the measurements of the real thing. You’re taking impressions of the handle you’re taking impressions of the inside you’re taking the impressions of the bottom…
+
+In fact, you find eventually that you can completely map out the teacup at least on the inside of the outside, which is pretty good. There are some designs on it that you can’t get with your clay impressions, and you can’t read the makers mark or get an impression of that, but… Your clay impressions capture the seams and they capture the slight roughness of the the unfinished foot… The precision is extraordinary.
+
+And you realize you’ve made the most successful theory that’s ever been made of the tea. You can describe almost every aspect of it. They’re only a couple pieces missing we’re gonna finish this end there’s not much left to say about it 
+
+And sure some people have pointed to some linear discoloration that they suggest might be cracks… But that’s just dark stuff. You’ve got ideas about how dark stuff works. You’re pretty sure that when the tea cup is upside down, it’s completely dark inside… So it’s probably the darkness inside leaking out through the pore space in the porcelain…
+
+What you haven’t realized yet is that notion of the dark inside the upside down cup and your notion of the darkness forming around the things you don’t wanna call cracks are completely different things…
+
+More significantly, you haven’t realized yet that you’re not making theories anymore. You’re just making measurements.
+
+
+
+[92] USER · 2026-11-22T11:15:22.564Z
+
+And then there’s the notion of the teacup yolk
+
+
+
+[93] USER · 2026-11-22T11:16:09.684Z
+
+It’s putting into one analogy ideas that I had originally used two different analogies for
+
+
+
+[94] USER · 2026-11-22T11:18:24.181Z
+
+Actually, the yolk is a third. The yolk is extension of the model beyond its usefulness.
+
+I had previously used clay impressions of a car and a toy car. Illustrate the difference between measurement and model
+
+
+
+[95] USER · 2026-11-22T11:22:20.842Z
+
+So… You’ve got this overturned teacup on the counter… And it’s the first time you’ve encountered such a thing so you really have no idea what it is… will use that to represent some physical phenomenon… Let’s say plateau,
+
+So, you take an index card let’s say, and you sit it on top … And you say all right the index card is the same height as the plateau… So it accurately represents the plateau.
+
+Of course, someone else comes along and says well… It accurately represents one fact about the plateau I suppose but… I’ve got something better… I’ve got a piece of paper… So they set the piece of paper on top. Now this is clearly better. It bends over the plateau it roughly approximates the height fairly well, although it does curve a bit more than the index card did on top… However, the paper also touches the counter so we’ve got two different elevations and a connection between them so that models the plateau pretty well
+
+Of course, looking closer, you can see there are gaps and in accurate season so overtime you start to kinda mold it and crunch it and force it to take the shape of the plateau and it does a pretty good job, but it’s all crunched and folded, and you can see that.
+
+So somebody else comes along and they have a good idea… They’ve got a half of an orange peel. They notice it’s already about the same size as the bottom of the teacup so they take off the paper , sit the orange peel on top, and the adherents of the old theory say… Now we’re just gonna keep using the paper… We just have to keep folding the paper until it’s the right shape… Look at this orange peel you can’t even fold it properly… But right out of the gate the adherence of the orange peel theory see that they are modeling the curved top of your little plateau pretty damn well. it’s not flopping around anyway, and the inside of the orange peeler is white, so it’s not that different… you don’t need to limit yourself to folding and folding and folding over and over just because that’s the process you’ve come up with to fix your paper theory… You can start with something curved in the first place, so that’s an improvement… Of course, the paper was at least the same color as the plateau. Even the index card was mostly the same color of the plateau… But the orange peel rests, fairly neatly as a little cap on the bottom of the tea cup… Even if it doesn’t go all the way down to the counter represents that aspect of the teacup pretty well… And you notice that you’ve got oranges of different sizes so you take different halves of different orange peels and you find you can make a little cap for it and that fits very well or you can make a big cup that goes almost all the way over it and that it’s better but it’s got it’s on an accuracies… So you can make the orange peel very tight or you can make the orange peel theory loose to represent different aspects of the teacup. It’s got some distinct advantages. It also smells good and looks cute. So there’s that.
+
+But eventually, you’re molding it around the cup just like you did with the paper and it’s starting to crack and get a little moldy maybe… And so if someone comes along with half an egg shell …
+
+And you look at that and you go like yeah OK it’s the right color but… That’s never gonna fit . Plus it’s very rigid so you know when you come to the point where you have to start molding it it’s not gonna work…
+
+But while these different approximations have been developed, it has been discovered that there’s an underside to the tea cup… And it just so happens that the curve of the eggshell exactly fits into the hollow underneath, the apex of the egg, touching the bottom of the cup, and the outer edges of the egg, touching the walls of the cup… And it is a perfect curve so you can calculate with it… It’s an approximation of the inside of the cup, but it’s a precise approximation of the places in which it makes contact. That is a significant development. It doesn’t sit on top of the teacup very well but… The main difference is that it’s smaller… You can sit next to the tea cup and it looks almost like a little version of the teacup. It’s even made of similar material at least superficially. It’s much thinner, but that’s just because it’s a more or less mathematically ideal object… Debates rage about weather, like the half of an eggshell, there is or was another half of the tea cup… And where the teacup yolk went to … and that’s very productive… There’s an egg white implied and perhaps there is a teacup white… A lot of different room for speculation with this one. In fact… If you take the yolk out of a hard boiled egg, then a half of a hard boiled egg is a lot like a teacup… and eventually someone realizes well, we just called this a little plateau but now we have a better understanding of what tea cups are and… Look, you can drink tea out of an egg shell… You could even drink tea out of the hollow of an egg white…
+
+Now we’ve crossed a significant boundary. We aren’t doing the same thing that we were doing before. In fact what we were doing before wasn’t even modeling. The eggshell… And the egg white… Those are models. They behave in a significant ways just like the teacup. Sure, you can’t flip them over and put tea in them and sit them on the counter and expect them to stay up right but… You can pour liquids from them and the behavior similar are enough to make predictions about how liquids pour out of the tea cup…
+
+… so it goes on and on. 
+
+But eventually, you learn enough about the teacup to recognize that none of your models are really doing the thing itself justice
+
+In fact, now, you know that the teacup is made out of porcelain and you know how porcelain works a little bit and you can describe the tea cup much much better… In fact, you figured out Clay pretty well so… You start squishing the clay and … you realize you’re no longer approximating the teacup. What you’re doing now is your measuring the tea cup. You don’t even need a theory of a teacup anymore because you have the measurements of the real thing. You’re taking impressions of the handle you’re taking impressions of the inside you’re taking the impressions of the bottom…
+
+In fact, you find eventually that you can completely map out the teacup at least on the inside of the outside, which is pretty good. There are some designs on it that you can’t get with your clay impressions, and you can’t read the makers mark or get an impression of that, but… Your clay impressions capture the seams and they capture the slight roughness of the the unfinished foot… The precision is extraordinary.
+
+And you realize you’ve made the most successful theory that’s ever been made of the tea. You can describe almost every aspect of it. They’re only a couple pieces missing we’re gonna finish this end there’s not much left to say about it 
+
+And sure some people have pointed to some linear discoloration that they suggest might be cracks… But that’s just dark stuff. You’ve got ideas about how dark stuff works. You’re pretty sure that when the tea cup is upside down, it’s completely dark inside… So it’s probably the darkness inside leaking out through the pore space in the porcelain…
+
+What you haven’t realized yet is that notion of the dark inside the upside down cup and your notion of the darkness forming around the things you don’t wanna call cracks are completely different things…
+
+More significantly, you haven’t realized yet that you’re not making theories anymore. You’re just making measurements.
+
+
+
+[96] USER · 2026-11-22T11:24:06.630Z
+
+So… You’ve got this overturned teacup on the counter… And it’s the first time you’ve encountered such a thing so you really have no idea what it is… will use that to represent some physical phenomenon… Let’s say plateau,
+
+So, you take an index card let’s say, and you sit it on top … And you say all right the index card is the same height as the plateau… So it accurately represents the plateau.
+
+Of course, someone else comes along and says well… It accurately represents one fact about the plateau I suppose but… I’ve got something better… I’ve got a piece of paper… So they set the piece of paper on top. Now this is clearly better. It bends over the plateau it roughly approximates the height fairly well, although it does curve a bit more than the index card did on top… However, the paper also touches the counter so we’ve got two different elevations and a connection between them so that models the plateau pretty well
+
+Of course, looking closer, you can see there are gaps and in accurate season so overtime you start to kinda mold it and crunch it and force it to take the shape of the plateau and it does a pretty good job, but it’s all crunched and folded, and you can see that.
+
+So somebody else comes along and they have a good idea… They’ve got a half of an orange peel. They notice it’s already about the same size as the bottom of the teacup so they take off the paper , sit the orange peel on top, and the adherents of the old theory say… Now we’re just gonna keep using the paper… We just have to keep folding the paper until it’s the right shape… Look at this orange peel you can’t even fold it properly… But right out of the gate the adherence of the orange peel theory see that they are modeling the curved top of your little plateau pretty damn well. it’s not flopping around anyway, and the inside of the orange peeler is white, so it’s not that different… you don’t need to limit yourself to folding and folding and folding over and over just because that’s the process you’ve come up with to fix your paper theory… You can start with something curved in the first place, so that’s an improvement… Of course, the paper was at least the same color as the plateau. Even the index card was mostly the same color of the plateau… But the orange peel rests, fairly neatly as a little cap on the bottom of the tea cup… Even if it doesn’t go all the way down to the counter represents that aspect of the teacup pretty well… And you notice that you’ve got oranges of different sizes so you take different halves of different orange peels and you find you can make a little cap for it and that fits very well or you can make a big cup that goes almost all the way over it and that it’s better but it’s got it’s on an accuracies… So you can make the orange peel very tight or you can make the orange peel theory loose to represent different aspects of the teacup. It’s got some distinct advantages. It also smells good and looks cute. So there’s that.
+
+But eventually, you’re molding it around the cup just like you did with the paper and it’s starting to crack and get a little moldy maybe… And so if someone comes along with half an egg shell …
+
+And you look at that and you go like yeah OK it’s the right color but… That’s never gonna fit . Plus it’s very rigid so you know when you come to the point where you have to start molding it it’s not gonna work…
+
+But while these different approximations have been developed, it has been discovered that there’s an underside to the tea cup… And it just so happens that the curve of the eggshell exactly fits into the hollow underneath, the apex of the egg, touching the bottom of the cup, and the outer edges of the egg, touching the walls of the cup… And it is a perfect curve so you can calculate with it… It’s an approximation of the inside of the cup, but it’s a precise approximation of the places in which it makes contact. That is a significant development. It doesn’t sit on top of the teacup very well but… The main difference is that it’s smaller… You can sit next to the tea cup and it looks almost like a little version of the teacup. It’s even made of similar material at least superficially. It’s much thinner, but that’s just because it’s a more or less mathematically ideal object… Debates rage about weather, like the half of an eggshell, there is or was another half of the tea cup… And where the teacup yolk went to … and that’s very productive… There’s an egg white implied and perhaps there is a teacup white… A lot of different room for speculation with this one. In fact… If you take the yolk out of a hard boiled egg, then a half of a hard boiled egg is a lot like a teacup… and eventually someone realizes well, we just called this a little plateau but now we have a better understanding of what tea cups are and… Look, you can drink tea out of an egg shell… You could even drink tea out of the hollow of an egg white…
+
+Now we’ve crossed a significant boundary. We aren’t doing the same thing that we were doing before. In fact what we were doing before wasn’t even modeling. The eggshell… And the egg white… Those are models. They behave in a significant ways just like the teacup. Sure, you can’t flip them over and put tea in them and sit them on the counter and expect them to stay up right but… You can pour liquids from them and the behavior similar are enough to make predictions about how liquids pour out of the tea cup…
+
+… so it goes on and on. 
+
+But eventually, you learn enough about the teacup to recognize that none of your models are really doing the thing itself justice
+
+In fact, now, you know that the teacup is made out of porcelain and you know how porcelain works a little bit and you can describe the tea cup much much better… In fact, you figured out Clay pretty well so… You start squishing the clay and … you realize you’re no longer approximating the teacup. What you’re doing now is your measuring the tea cup. You don’t even need a theory of a teacup anymore because you have the measurements of the real thing. You’re taking impressions of the handle you’re taking impressions of the inside you’re taking the impressions of the bottom…
+
+In fact, you find eventually that you can completely map out the teacup at least on the inside of the outside, which is pretty good. There are some designs on it that you can’t get with your clay impressions, and you can’t read the makers mark or get an impression of that, but… Your clay impressions capture the seams and they capture the slight roughness of the the unfinished foot… The precision is extraordinary.
+
+And you realize you’ve made the most successful theory that’s ever been made of the tea. You can describe almost every aspect of it. They’re only a couple pieces missing we’re gonna finish this end there’s not much left to say about it 
+
+And sure some people have pointed to some linear discoloration that they suggest might be cracks… But that’s just dark stuff. You’ve got ideas about how dark stuff works. You’re pretty sure that when the tea cup is upside down, it’s completely dark inside… So it’s probably the darkness inside leaking out through the pore space in the porcelain…
+
+What you haven’t realized yet is that notion of the dark inside the upside down cup and your notion of the darkness forming around the things you don’t wanna call cracks are completely different things…
+
+More significantly, you haven’t realized yet that you’re not making theories anymore. You’re just making measurements. 
+
+But now that every part of the teacup has been measured, and the people who study the handle, have a precise map of the handle, and the people who study the inside, have a precise map of the inside, and the people who studied the bottom, have a precise map of the bottom…
+
+It kind of takes somebody to step back and look and realize that they’ve built all the individual pieces necessary to go back to modeling for real
+
+
+
+[97] USER · 2026-11-22T11:29:15.388Z
+
+I don’t think those are really two different developments. I think those go hand-in-hand.
+
+I think we’re at the point where we’re trying to determine whether the darkness of shadow is the same as the darkness that forms around cracks… And we’re trying to decide whether or not the teacuphas ever had another side or a yolk
+
+
+
+[98] USER · 2026-11-22T11:32:55.114Z
+
+I don’t think those are really two different developments. I think those go hand-in-hand.
+
+I think we’re at the point where we’re trying to determine whether the darkness of shadow is the same as the darkness that forms around cracks… And we’re trying to decide whether or not the teacuphas ever had another side or a yolk. Because we can calculate the entire shape of an egg. It’s kind of a mirror of the half that you’ve got and it’s a nice perfect almost mathematical object… So maybe the tea cup is or was equally spheroid … Maybe the teacup has another half that completes the sphere an inverse tea cup 
+
+…, yes there is an inverse tea cup, but not the mathematical completion of the partial sphere of some imagined spherical teacup… The inverse tea cup is the shape that you get when you start putting all the measured pieces to together… Blend the clay and then fire in the kiln
+
+
+
+[99] USER · 2026-11-22T11:35:10.449Z
+
+I don’t think those are really two different developments. I think those go hand-in-hand.
+
+I think we’re at the point where we’re trying to determine whether the darkness of shadow is the same as the darkness that forms around cracks… And we’re trying to decide whether or not the teacuphas ever had another side or a yolk. Because we can calculate the entire shape of an egg. It’s kind of a mirror of the half that you’ve got and it’s a nice perfect almost mathematical object… So maybe the tea cup is or was equally spheroid … Maybe the teacup has another half that completes the sphere an inverse tea cup 
+
+…, yes there is an inverse tea cup, but not the mathematical completion of the partial sphere of some imagined spherical teacup… The inverse tea cup is the shape that you get when you start putting all the measured pieces to together… Blend the clay and then fire in the kiln
+
+The teacup yolk and the teacup white and the spherical teacup… All demonstrate the pitfalls of both analogies and purely mathematical models
+
