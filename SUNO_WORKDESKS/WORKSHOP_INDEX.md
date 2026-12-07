@@ -187,3 +187,14 @@ The first practical set of artifacts for converting arbitrary prompt-box materia
 - [Workshop tools README](SUNO_LLM_WORKSHOP_v0.1/tools/README.md) — usage notes.
 
 **Working sequence:** establish this small coverage kit first; then begin pulling random strings from the different hoppers. Extend the correspondence inventory, interpretation menu, and scripts when actual hopper material presents an opportunity. This is an opportunistic build sequence, not a requirement to finish a comprehensive theory before sampling.
+
+## 11. Pulling systems and first hopper sample — 2026-12-07
+
+The first sentence-level sampler and pulling-lane design are now in the Suno workshop:
+
+- [Pulling System Design](SUNO_LLM_WORKSHOP_v0.1/17_PULLING_SYSTEM_DESIGN.md) — total-random baseline, optional rhyme augmentation, always-available semantic/topical association, and a document-balanced random selection rule.
+- [Sentence-level hopper sampler](SUNO_LLM_WORKSHOP_v0.1/tools/rhyme_association_pull.py) — one sentence per hopper by default; supports repeated pulls, weighted document selection, reproducible seeds, source provenance, and a preference for distinct documents within a hopper.
+- [Tools README](SUNO_LLM_WORKSHOP_v0.1/tools/README.md) — run instructions and controls.
+- [Workshop Scratchpad, Entry 003](WORKSHOP_SCRATCHPAD.md) — preliminary pilot observations, source-family watchlist, and known extraction issues.
+
+The first pilot is exploratory only. It is not a statistical sample, and the committed sampler still needs a full local execution test. The source families noted so far are leads for closer inspection, not a finalized index.
