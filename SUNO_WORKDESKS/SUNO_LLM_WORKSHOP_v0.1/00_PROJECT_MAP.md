@@ -45,3 +45,11 @@ Never overwrite a productive failure. Snapshot branches; record what changed. Pr
 - `tools/README.md` — run instructions for the hopper compiler and the new interpretation/statistics utilities.
 
 This is the first practical toolset, not a completed correspondence system. The next stage is to pull material from the different hoppers, inspect what actually appears, and extend the repertoire in response to real examples.
+
+## Pulling-system work
+
+- `17_PULLING_SYSTEM_DESIGN.md` — total-random, optional rhyme, and always-available semantic/topical association lanes; document-balanced sampling rule and preliminary source-family watchlist.
+- `tools/rhyme_association_pull.py` — sentence-level hopper sampler with a 50/50 uniform-document / sentence-volume default, provenance manifest, and distinct-document preference for repeated pulls.
+- `tools/README.md` — sampler usage and controls.
+
+Generated pulls remain private working material by default. See Workshop Scratchpad Entry 003 for the first pilot observations and limitations.
