@@ -47,3 +47,13 @@ During sampling, note source types that may deserve closer inspection and later 
 - tool repositories and prompt-analysis utilities.
 
 These are provisional source families observed in the current corpus layout, not a final taxonomy. Sampling should be allowed to reveal additional categories and crossovers.
+## Current prototype status
+
+The current script implements all three lanes at a deliberately simple level:
+- random sentence sampling with the document-weighting blend above;
+- optional spelling-tail rhyme candidates, enabled for 65% of pulls by default and disabled with `--no-rhyme`;
+- always-on lexical-overlap associations as a transparent first baseline.
+
+The association prototype is not yet semantic understanding: shared words are a crude observable signal. A later pass can add synonym/related-concept resources or embedding-based retrieval while preserving the raw source and exposing why an association was suggested. Likewise, spelling-tail rhyme is only a rough candidate generator; pronunciation-aware rhyme needs a phonetic resource or a better pronunciation model.
+
+The 65% default is a starting experimental setting, not a measured optimum. Adjust it after listening to actual prompt compilations.
