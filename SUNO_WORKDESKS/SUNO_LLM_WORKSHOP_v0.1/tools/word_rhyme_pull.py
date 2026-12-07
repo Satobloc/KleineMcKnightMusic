@@ -87,16 +87,29 @@ def main():
     rng=random.Random(args.seed)
     hoppers=load_docs(args.corpus.resolve())
     if len(hoppers)<2: raise SystemExit("Need at least two eligible hoppers.")
-    selected_hoppers=rng.sample(sorted(hoppers),2)
-    docs=[rng.choice(hoppers[h]) for h in selected_hoppers]
     cmu=cmudict.dict()
-    occ=[collect(d["text"],cmu) for d in docs]
-    # Keep only rhyme classes with at least one non-identical word pair across documents.
-    shared=[]
-    for key in set(occ[0]) & set(occ[1]):
-        if any(a["normalized_word"]!=b["normalized_word"] for a in occ[0][key] for b in occ[1][key]):
-            shared.append(key)
-    shared.sort()
+    hopper_names=sorted(hoppers)
+    best=None
+    # Randomly probe document pairs; prefer a pair with eight usable rhyme classes.
+    # If none is found within the bounded search, retain a randomly encountered
+    # pair having the largest usable class count (ties are randomized).
+    for attempt in range(1,1001):
+        selected_hoppers=rng.sample(hopper_names,2)
+        docs=[rng.choice(hoppers[h]) for h in selected_hoppers]
+        occ=[collect(d["text"],cmu) for d in docs]
+        shared=[key for key in set(occ[0]) & set(occ[1])
+                if any(a["normalized_word"]!=b["normalized_word"]
+                       for a in occ[0][key] for b in occ[1][key])]
+        shared.sort()
+        if best is None or len(shared)>len(best["shared"]):
+            best={"hoppers":selected_hoppers,"docs":docs,"occ":occ,"shared":shared,"attempt":attempt}
+        elif len(shared)==len(best["shared"]) and rng.random()<0.25:
+            best={"hoppers":selected_hoppers,"docs":docs,"occ":occ,"shared":shared,"attempt":attempt}
+        if len(shared)>=8:
+            best={"hoppers":selected_hoppers,"docs":docs,"occ":occ,"shared":shared,"attempt":attempt}
+            break
+    selected_hoppers,docs,occ,shared=best["hoppers"],best["docs"],best["occ"],best["shared"]
+    selection_attempts=best["attempt"]
     rng.shuffle(shared)
     selected=shared[:8]
     used=[set(),set()]
@@ -122,7 +135,7 @@ def main():
       "experiment":"two_hopper_two_document_word_rhyme_pull","algorithm_version":"0.1.0","seed":args.seed,
       "selected_hoppers":selected_hoppers,
       "selected_documents":[{"hopper":h,"path":d["path"]} for h,d in zip(selected_hoppers,docs)],
-      "shared_distinct_word_rhyme_class_count":len(shared),
+      "shared_distinct_word_rhyme_class_count":len(shared),\n      "random_pair_search_attempts":selection_attempts,\n      "pair_search_policy":"up to 1000 random cross-hopper document pairs; stop at first pair with at least eight usable distinct-word rhyme classes, otherwise retain a pair with the largest count observed (ties randomized)",
       "selected_rhyme_classes":[list(k) for k in selected],
       "phonetic_source":"CMU Pronouncing Dictionary via cmudict; first pronunciation variant",
       "rhyme_definition":"whole-word rhyme: phoneme sequence from the last stressed vowel nucleus through the word ending; if no stressed vowel is marked, use the final vowel nucleus; lexical stress digits removed; onset excluded",
