@@ -174,3 +174,16 @@ When adding or changing repository structure:
 
 - **2026-12-06:** Created this repository/workshop-level index after inspecting the root, workdesk, workshop, docs, archive-access, conversation, and external-mining directory listings and reading the principal existing navigation/index documents. Identified substantial pre-existing index-like material; this document centralizes the routes and explains their separate roles. Full recursive inventory and link validation remain open.
 - **2026-12-07:** Added the central [Workshop Scratchpad](WORKSHOP_SCRATCHPAD.md) as a provisional holding area for source material, rough captures, malformed examples, and experimental transformations.
+
+
+## 10. Initial musical coverage kit — 2026-12-07
+
+The first practical set of artifacts for converting arbitrary prompt-box material into musically interpretable material is now present in the Suno workshop:
+
+- [Musical Correspondence Inventory](SUNO_LLM_WORKSHOP_v0.1/15_MUSICAL_CORRESPONDENCE_INVENTORY.md) — basic musical objects, established musical relationships, and source structures available for correlation.
+- [Input-to-Music Interpretation Menu](SUNO_LLM_WORKSHOP_v0.1/16_INPUT_TO_MUSIC_INTERPRETATION_MENU.md) — optional decoding conventions, including the `--ar 3:2` family.
+- [Prompt-residue interpreter](SUNO_LLM_WORKSHOP_v0.1/tools/interpret_prompt_residue.py) — prototype that preserves input and prints multiple candidate musical readings.
+- [Prompt-fodder statistics](SUNO_LLM_WORKSHOP_v0.1/tools/prompt_fodder_stats.py) — basic descriptive breakdown of text files, directories, or standard input.
+- [Workshop tools README](SUNO_LLM_WORKSHOP_v0.1/tools/README.md) — usage notes.
+
+**Working sequence:** establish this small coverage kit first; then begin pulling random strings from the different hoppers. Extend the correspondence inventory, interpretation menu, and scripts when actual hopper material presents an opportunity. This is an opportunistic build sequence, not a requirement to finish a comprehensive theory before sampling.
