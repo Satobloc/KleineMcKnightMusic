@@ -15,6 +15,7 @@ This is a navigation and cross-reference document, not a replacement for special
 | Inspect the machine-readable repository map | [Repository Map](../ARCHIVE_ACCESS/REPOSITORY_MAP.yaml) | Compact route map and evidence/boundary metadata |
 | Resume the Suno LLM workshop | [Workshop Onboarding and Continuity](SUNO_LLM_WORKSHOP_v0.1/14_ONBOARDING_AND_CONTINUITY.md) | Cold-start route and continuity |
 | Navigate the Suno workshop's working documents | [Workshop Project Map](SUNO_LLM_WORKSHOP_v0.1/00_PROJECT_MAP.md) | Domain-specific live-document map |
+| Capture rough material, examples, oddities, and experimental transformations | [Workshop Scratchpad](WORKSHOP_SCRATCHPAD.md) | Central provisional holding area; preserve source material before deciding whether or how to formalize it |
 | Understand how workshop work is conducted | [Operating Protocol](SUNO_LLM_WORKSHOP_v0.1/13_OPERATING_PROTOCOL.md) | Evidence standards, workflow, creative-material fidelity |
 | Explore prompt-workbench ideas and prior creative concepts | [Creative Prompt Workbench Concepts Tracker](CREATIVE_PROMPT_WORKBENCH_CONCEPTS_TRACKER.md) | Living idea register and cross-reference to related creative work |
 | Find source conversations | [Conversation Archive README](../CONVERSATIONS/README.md) | Conversation archive contents and handling |
@@ -32,6 +33,7 @@ The repository already contains multiple documents that perform indexing, mappin
 | [ARCHIVE_ACCESS/REPOSITORY_MAP.yaml](../ARCHIVE_ACCESS/REPOSITORY_MAP.yaml) | Machine-readable primary routes, evidence types, boundaries, and initial scan metadata | Structured route map; preserve as machine-readable companion |
 | [ARCHIVE_ACCESS/SEARCH_CONTRACT.yaml](../ARCHIVE_ACCESS/SEARCH_CONTRACT.yaml) | Search/report expectations and scope/coverage requirements | Governs search reporting; not a content catalog |
 | [SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/00_PROJECT_MAP.md](SUNO_LLM_WORKSHOP_v0.1/00_PROJECT_MAP.md) | Suno workshop's internal documents, tools, ledgers, and source references | Domain-specific project map nested beneath this broader index |
+| [SUNO_WORKDESKS/WORKSHOP_SCRATCHPAD.md](WORKSHOP_SCRATCHPAD.md) | Provisional capture of material encountered or transformed during workshop work, including malformed examples, creative accidents, and repair experiments | Working holding area; not a canonical specification or curated idea register |
 | [SUNO_WORKDESKS/CREATIVE_PROMPT_WORKBENCH_CONCEPTS_TRACKER.md](CREATIVE_PROMPT_WORKBENCH_CONCEPTS_TRACKER.md) | Creative aims, ideas, methods, open questions, observations, prior brainstorming and prompt-history mining leads | Idea and creative-history register; not a repository directory |
 | [SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/08_CASE_STUDY_INDEX.csv](SUNO_LLM_WORKSHOP_v0.1/08_CASE_STUDY_INDEX.csv) | Prompt evolution and listening-history cases | Case-level index; consult for specific prompt/result lineages |
 | [SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/06_EXPERIMENT_LEDGER.csv](SUNO_LLM_WORKSHOP_v0.1/06_EXPERIMENT_LEDGER.csv) | Experiments, comparisons, and generation runs | Experiment record, not a general source index |
@@ -55,6 +57,7 @@ The repository already contains multiple documents that perform indexing, mappin
 - [SUNO_WORKDESKS/](.) — Suno and creative prompt workdesks.
 - [Suno LLM Workshop v0.1](SUNO_LLM_WORKSHOP_v0.1/README.md) — build, break, test, hear, and revise conceptual song systems.
 - [Workshop Project Map](SUNO_LLM_WORKSHOP_v0.1/00_PROJECT_MAP.md) — detailed internal route map.
+- [Workshop Scratchpad](WORKSHOP_SCRATCHPAD.md) — rough captures and experimental working material.
 - [Creative Prompt Workbench Concepts Tracker](CREATIVE_PROMPT_WORKBENCH_CONCEPTS_TRACKER.md) — creative concept register and related-source map.
 
 ### 3.2 Other workdesks and project areas
@@ -128,7 +131,8 @@ The repository benefits from several layers rather than one giant undifferentiat
 4. **Hopper indexes and READMEs:** local organization of source collections.
 5. **Case and experiment indexes:** identifiable prompt/result histories and experiments.
 6. **Idea/concept trackers:** creative possibilities, methods, open questions, and conceptual relationships.
-7. **Raw source artifacts:** authoritative originals; indexes do not replace them.
+7. **Scratchpad:** provisional captures of source material, oddities, examples, and transformations that should remain available for exploration before formal classification or adoption.
+8. **Raw source artifacts:** authoritative originals; indexes do not replace them.
 
 A result in an index is a discovery lead, not proof that the underlying source was fully reviewed or that its contents support a particular claim.
 
@@ -140,6 +144,7 @@ This is an initial centralization pass, not a complete recursive audit.
 - The [Repository Map](../ARCHIVE_ACCESS/REPOSITORY_MAP.yaml) and [Search Contract](../ARCHIVE_ACCESS/SEARCH_CONTRACT.yaml) already provide machine-readable navigation/search expectations.
 - The workshop project map, conversation README, external mining README, corpus documentation, and specialist CSV indexes provide substantial local indexing.
 - The [Creative Prompt Workbench Concepts Tracker](CREATIVE_PROMPT_WORKBENCH_CONCEPTS_TRACKER.md) has its own more detailed cross-reference for prompt-workbench ideas, prior brainstorming, and historical prompt collections.
+- The [Workshop Scratchpad](WORKSHOP_SCRATCHPAD.md) is now the central provisional capture point for material encountered or transformed during ongoing work.
 
 Not yet completed here:
 
@@ -163,7 +168,9 @@ When adding or changing repository structure:
 - Record whether an item is verified, a discovery lead, or an unreviewed source.
 - Preserve duplicates and historical versions unless a separate, explicit reconciliation establishes what they are; do not silently delete or collapse them.
 - Keep privacy, licensing, and rights boundaries visible when linking or describing source collections.
+- Put material encountered, extracted, compiled, structured, or transformed during work into the [Workshop Scratchpad](WORKSHOP_SCRATCHPAD.md) when it may have value as an example, test case, repair opportunity, or creative seed—even if it is broken or apparently irrelevant.
 
 ## 9. Initial index review log
 
 - **2026-12-06:** Created this repository/workshop-level index after inspecting the root, workdesk, workshop, docs, archive-access, conversation, and external-mining directory listings and reading the principal existing navigation/index documents. Identified substantial pre-existing index-like material; this document centralizes the routes and explains their separate roles. Full recursive inventory and link validation remain open.
+- **2026-12-07:** Added the central [Workshop Scratchpad](WORKSHOP_SCRATCHPAD.md) as a provisional holding area for source material, rough captures, malformed examples, and experimental transformations.
