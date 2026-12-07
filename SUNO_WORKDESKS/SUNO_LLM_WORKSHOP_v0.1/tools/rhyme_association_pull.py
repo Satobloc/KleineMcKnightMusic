@@ -48,13 +48,15 @@ def json_leaves(value):
 
 def sentence_like(text: str) -> bool:
     s = text.strip().lstrip("-*• ").strip()
-    if len(s) < 12 or len(s.split()) > 60:
+    if len(s) < 12 or len(s.split()) < 2 or len(s.split()) > 60:
         return False
     if re.match(r"^(https?://|www\.)", s, re.I):
         return False
     if re.fullmatch(r"[A-Z0-9_. -]+", s) and len(s.split()) < 4:
         return False
     if s.count("{") or s.count("}") or s.count("_") > 1:
+        return False
+    if re.match(r"""^["']?[A-Za-z_][\\w.-]*["']?\\s*:""", s) and len(s.split()) <= 8:
         return False
     return True
 
