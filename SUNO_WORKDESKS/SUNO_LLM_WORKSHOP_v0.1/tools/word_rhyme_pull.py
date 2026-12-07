@@ -8,7 +8,7 @@ TEXT_EXTENSIONS={".txt",".md",".markdown",".csv",".tsv",".json",".jsonl",".yaml"
 EXCLUDED={"NO-PULL_REF_HOPPER"}
 SKIP={".ds_store","thumbs.db","desktop.ini","gitignore.txt"}
 MAX_BYTES=25*1024*1024
-TOKEN_RE=re.compile(r"\\S+")
+TOKEN_RE=re.compile(r"\S+")
 WORD_RE=re.compile(r"[A-Za-z]+(?:['’-][A-Za-z]+)*")
 VOWELS={"AA","AE","AH","AO","AW","AY","EH","ER","EY","IH","IY","OW","OY","UH","UW"}
 
