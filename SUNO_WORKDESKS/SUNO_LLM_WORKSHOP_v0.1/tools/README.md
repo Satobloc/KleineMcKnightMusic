@@ -139,3 +139,33 @@ python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/rhyme_association_pull.py --n
 ```
 
 Turning rhyme off does not turn off semantic/topical association. The rate applies independently to each pull, not to the number of individual rhyme candidates.
+
+
+## Request-driven GitHub Actions execution
+
+The sentence sampler now has a bounded repository-native execution route.
+
+- Workflow: `.github/workflows/hopper-pull.yml`
+- Request/config: `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/requests/hopper_pull_request.json`
+- Request validator/runner: `tools/run_hopper_pull_request.py`
+- Sampler: `tools/rhyme_association_pull.py`
+
+Edit and commit the request JSON to trigger a run. Supported fields:
+
+```json
+{
+  "schema_version": 1,
+  "operation": "sentence_pull",
+  "per_hopper": 1,
+  "volume_mix": 0.5,
+  "seed": 20261207,
+  "rhyme_rate": 0.65,
+  "no_rhyme": false
+}
+```
+
+The runner rejects unknown keys and invalid/out-of-range values. `per_hopper` is limited to 1–500. The workflow checks out the exact triggering commit, runs Python 3.12, and uploads `pulls.txt` plus `pull_manifest.json` as a 30-day Actions artifact. Download the artifact from the corresponding workflow run. The workflow has read-only repository permissions and does not commit generated pulls or alter corpus sources.
+
+To run another sample, change the request (a new seed is useful) and commit it again. Changes to scripts or corpus files alone do not launch a pull; an explicit request-file change is required.
+
+This execution layer borrows only generic archive-operational practices: request-file triggering, bounded validated inputs, exact source revision capture, isolated generated outputs, artifact delivery, and provenance manifests. It does not import SAT/H(s)H scientific premises, theory-development methods, symbols, or theory authority.
