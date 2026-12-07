@@ -42,3 +42,25 @@ This is a mashup generator, not a semantic editor. It does not try to repair gra
 Outputs are written locally and should be treated as private working material. Do not commit generated pulls or redistribute excerpts without checking source rights and privacy. Use the manifest to trace surprising or useful fragments back to their source files.
 
 The random seed makes a run reproducible against an unchanged corpus and script version.
+
+
+## Prompt-residue interpretation prototype
+
+Run from the repository root:
+
+```bash
+python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/interpret_prompt_residue.py 'cinematic battle-scene diorama --ar 3:2'
+```
+
+The script preserves the supplied string and emits candidate readings for common image-prompt parameters, ratios, digit sequences, Unicode codepoints, phonetic material, and structural features. It deliberately offers alternatives rather than choosing a canonical interpretation. The current `--ar 3:2` examples include 3/2 meter, a just-intonation fifth ratio, chromatic movement up three and down two semitones, 3-against-2 grouping, structural cross-reference, and echo conventions.
+
+## Prompt-fodder statistics
+
+Run against one or more text files or directories:
+
+```bash
+python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/prompt_fodder_stats.py path/to/compiled_fodder.txt
+python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/prompt_fodder_stats.py corpus/Prompt_Hopper corpus/Grab_Bag
+```
+
+With no paths, the script reads standard input. It reports basic character, word, line, paragraph, and word-frequency counts. The tokenizer is intentionally simple; counts are descriptive, not linguistically definitive.
