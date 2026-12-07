@@ -1,0 +1,49 @@
+# Pulling System Design — First Pass
+
+## Three complementary lanes
+
+1. **Total-random pull** — the baseline. Select source material without trying to make it relevant, harmonious, coherent, or aesthetically useful.
+2. **Rhyme puller** — an optional augmentation lane. When enabled, a configurable proportion of prompts should receive several rhyme candidates. The default should be nonzero; it must also be possible to switch it off. The first implementation can offer exact rhyme, slant rhyme, multisyllabic rhyme, assonance, consonance, and phrase-level sound echoes as distinguishable candidate types. Do not silently rewrite the source line.
+3. **Semantic/topical association puller** — an always-available association lane. It finds related ideas, topics, objects, actions, settings, terminology, and conceptual neighbors before or alongside material selection. It is not designed as a user-facing on/off or intensity control at this stage. Association is an aid to discovery, not a relevance gate: unexpected and weak associations remain eligible.
+
+The lanes can contribute independently to the same prompt. A rhyme candidate or semantic association must not replace the random source pull.
+
+## Document-balanced random selection
+
+The first sampling engine draws from each immediate hopper directory. For a selected hopper:
+
+- Choose a document using a mixture of two distributions:
+  - uniform over eligible documents;
+  - proportional to each document's number of extractable sentence candidates.
+- Default mixture is 50/50:
+  `P(document) = 0.5 / N_documents + 0.5 * (document_sentence_count / total_sentence_count)`.
+- Then choose one sentence uniformly from that document.
+- When drawing multiple items from one hopper, prefer distinct documents without replacement until all eligible documents have been used; only then may a document recur.
+
+This is an explicit compromise between equal treatment of documents and probability proportional to corpus volume. A one-sentence document is not guaranteed a place in every pull, and a very large document does not monopolize the hopper. The `--volume-mix` setting exposes the blend for experiments; 0 means uniform documents, 1 means uniform sentences across the hopper.
+
+For the first exercise, default to one sentence per hopper. Later runs can request many pulls per hopper and compare the observed distributions.
+
+## Sentence and source handling
+
+- Preserve source wording; do not normalize spelling, punctuation, grammar, or odd formatting in the stored pull.
+- Keep source path and extraction metadata beside every pull.
+- Sentence splitting is heuristic. Raw conversation exports, code, tables, metadata records, and unusual punctuation will expose edge cases; mark these rather than pretending sentence boundaries are certain.
+- Binary assets contribute a filename stem as a text seed, not invented descriptive content.
+- The corpus directory is a curated working subset and must not be assumed to represent every private source archive.
+- Do not commit generated raw pulls by default. Keep them as private working material unless the user explicitly asks to preserve a reviewed sample.
+
+## Preliminary indexing watchlist (not an index)
+
+During sampling, note source types that may deserve closer inspection and later extraction into the creative idea scratch:
+
+- high-level ideation and prompt-construction conversations;
+- musical reference books, music theory, instrumentation, orchestration, and historical practice;
+- prompt examples, genre terminology, and style descriptions;
+- original lyrics, fiction, and other writing;
+- musical code, arrangement experiments, and executable composition sketches;
+- audio examples and their associated metadata;
+- research papers, official product documentation, and community observations;
+- tool repositories and prompt-analysis utilities.
+
+These are provisional source families observed in the current corpus layout, not a final taxonomy. Sampling should be allowed to reveal additional categories and crossovers.
