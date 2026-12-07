@@ -254,3 +254,63 @@ The project map, tools README, and workshop index were updated to point to these
 The criterion is coverage: provide at least one defensible musical interpretation for practically any string that reaches a prompt box. The repertoire remains optional and plural. Interpretations can be conventional, mathematical, phonetic, structural, contextual, arbitrary-but-declared, or deliberately swerved. No single decoder is mandatory, and the current scripts are exploratory prototypes rather than a finished compiler.
 
 The next move is to sample actual material from multiple hoppers. Do not prebuild every possible decoder. Let real strings expose gaps, useful correspondences, and opportunities for new machinery.
+
+## Entry 003 — Pulling lanes and first hopper sample
+
+**Date recorded:** 2026-12-07  
+**Status:** First sampler prototype committed; initial cross-hopper pilot inspected; statistical behavior not yet validated by a full local corpus run.
+
+### Pulling-system design
+
+The user identified three complementary pulling lanes:
+
+1. **Total random** remains the baseline.
+2. **Rhyme puller** is optional but enabled by default at a nonzero proportion. When active, it should provide several rhyme options for at least some prompts; it must be possible to switch it off.
+3. **Semantic/topical association puller** should be an always-available discovery process, not exposed as an on/off or intensity control at this stage. It should find associated concepts and topics without becoming a relevance gate.
+
+Rhyme and association are additions to source material, not replacements for the random pull.
+
+### Document selection rule
+
+The proposed compromise is a mixture of:
+- uniform selection across eligible documents; and
+- selection proportional to the number of extractable sentence candidates in each document.
+
+The prototype default is 50/50:
+`P(document) = 0.5/N_documents + 0.5*(document_sentence_count/total_sentence_count)`.
+
+After choosing a document, select a sentence uniformly within it. For multiple pulls from one hopper, prefer distinct documents without replacement until every eligible document has been used. This avoids both giant-document dominance and a guarantee that every tiny document appears in every pull.
+
+### Artifacts added
+
+- `SUNO_LLM_WORKSHOP_v0.1/17_PULLING_SYSTEM_DESIGN.md`
+- `SUNO_LLM_WORKSHOP_v0.1/tools/rhyme_association_pull.py`
+- Updated `SUNO_LLM_WORKSHOP_v0.1/tools/README.md`
+
+The script defaults to one sentence per immediate hopper directory. It supports `--per-hopper`, `--volume-mix`, and `--seed`, writes source paths and counts to a manifest, and keeps generated pulls out of the repository by default. Sentence splitting is heuristic and needs testing against the actual mixed corpus.
+
+### First pilot: preliminary observations, not statistical findings
+
+A random document was selected from each of the 16 immediate hopper directories currently present under `corpus/`. For this API-assisted pilot, document-size weighting was approximated from file byte size, then one candidate sentence or filename seed was selected from each chosen document. This is not yet an execution of the committed sampler, whose weighting uses extractable sentence counts. Some outputs exposed obvious extraction noise (machine IDs, raw JSON fields, code comments, and filenames); the sentence filter was tightened afterward, but still requires execution testing.
+
+The selected documents immediately suggest several source families worth closer inspection:
+- orchestration and music-reference books (including a Project Gutenberg edition of *The Orchestra and Its Instruments*);
+- large prompt-construction and ideation records;
+- original fiction and lyric/writing material;
+- prompt-pattern research and community observations;
+- official Suno product documentation;
+- research-paper summaries;
+- Sonic Pi code and composition experiments;
+- audio assets with filename/metadata seeds;
+- source maps and user-reference conversations;
+- prompt-analysis tools.
+
+This is a **pre-index watchlist**, not a final taxonomy and not a claim that the sampled documents are representative. The current `corpus/` directory is a curated working subset, not necessarily the complete private hopper archive.
+
+### Next work
+
+1. Run the sampler against a local checkout and inspect the actual manifest and pulls.
+2. Fix sentence extraction based on real false positives/false negatives, especially raw conversation exports, structured JSON stored under non-JSON extensions, code, tables, and short fragments.
+3. Run multiple pulls per hopper, preferring distinct documents, then build descriptive statistics for each hopper.
+4. Begin a rhyme candidate prototype and an always-on semantic/topical association prototype as separate lanes.
+5. Add high-value source families and individual discovery leads to the creative idea scratch as they emerge; do not formalize the final index prematurely.
