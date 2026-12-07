@@ -1,0 +1,48 @@
+name: Hopper Pull
+
+on:
+  push:
+    paths:
+      - "SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/requests/hopper_pull_request.json"
+      - "SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/run_hopper_pull_request.py"
+      - "SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/rhyme_association_pull.py"
+      - "corpus/**"
+      - ".github/workflows/hopper-pull.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hopper-pull-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the triggering repository revision
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Execute bounded hopper-pull request
+        run: |
+          python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/run_hopper_pull_request.py \
+            SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/requests/hopper_pull_request.json \
+            --out "$RUNNER_TEMP/hopper-pull-output"
+
+      - name: Upload pull and provenance manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: hopper-pull-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hopper-pull-output/pulls.txt
+            ${{ runner.temp }}/hopper-pull-output/pull_manifest.json
+          if-no-files-found: error
+          retention-days: 30
