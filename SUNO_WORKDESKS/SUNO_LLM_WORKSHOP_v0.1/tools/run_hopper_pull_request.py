@@ -62,7 +62,8 @@ def main() -> None:
     volume_mix = request.get("volume_mix", 0.5)
     seed = request.get("seed")
     rhyme_rate = request.get("rhyme_rate", 0.65)
-    no_rhyme = request.get("no_rhyme", False)\n    json_mode = request.get("json_mode", "structured")
+    no_rhyme = request.get("no_rhyme", False)
+    json_mode = request.get("json_mode", "structured")
 
     if isinstance(per_hopper, bool) or not isinstance(per_hopper, int) or not 1 <= per_hopper <= 500:
         fail("per_hopper must be an integer from 1 to 500")
@@ -74,6 +75,8 @@ def main() -> None:
         fail("seed must be an integer or null")
     if not isinstance(no_rhyme, bool):
         fail("no_rhyme must be true or false")
+    if json_mode not in {"structured", "raw"}:
+        fail("json_mode must be structured or raw")
 
     corpus = REPO_ROOT / "corpus"
     if not corpus.is_dir():
