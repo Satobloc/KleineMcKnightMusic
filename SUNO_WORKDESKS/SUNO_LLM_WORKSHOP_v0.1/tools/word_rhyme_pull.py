@@ -138,7 +138,8 @@ def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--corpus",type=Path,required=True)
     ap.add_argument("--out",type=Path,required=True)
-    ap.add_argument("--seed",type=int,required=True)\n    ap.add_argument("--json-mode",choices=("structured","raw"),default="structured")
+    ap.add_argument("--seed",type=int,required=True)
+    ap.add_argument("--json-mode",choices=("structured","raw"),default="structured")
     args=ap.parse_args()
     try: import cmudict
     except ImportError as e: raise SystemExit("DEPENDENCY_MISSING: install cmudict") from e
@@ -205,7 +206,8 @@ def main():
     manifest={
       "experiment":"two_hopper_two_document_word_rhyme_pull","algorithm_version":"0.1.0","seed":args.seed,
       "selected_hoppers":selected_hoppers,
-      "selected_documents":[{"hopper":h,"path":d["path"],"json_segments":[{"field_path":seg["field_path"],"character_count":len(seg["text"])} for seg in d["segments"]]} for h,d in zip(selected_hoppers,docs)],\n      "json_handling":{"mode":args.json_mode,"structured_mode":"recursively extract string-valued JSON leaves; property names, numbers, booleans, and punctuation are not rhyme text; each string value is tokenized independently and context never crosses JSON fields","raw_mode":"treat JSON/JSONL source as ordinary text"},
+      "selected_documents":[{"hopper":h,"path":d["path"],"json_segments":[{"field_path":seg["field_path"],"character_count":len(seg["text"])} for seg in d["segments"]]} for h,d in zip(selected_hoppers,docs)],
+      "json_handling":{"mode":args.json_mode,"structured_mode":"recursively extract string-valued JSON leaves; property names, numbers, booleans, and punctuation are not rhyme text; each string value is tokenized independently and context never crosses JSON fields","raw_mode":"treat JSON/JSONL source as ordinary text"},
       "shared_distinct_word_rhyme_class_count":len(shared),
       "random_pair_search_attempts":selection_attempts,
       "pair_search_policy":"up to 1000 random cross-hopper document pairs; stop at first pair with at least eight usable distinct-word rhyme classes, otherwise retain a pair with the largest count observed (ties randomized)",
@@ -213,7 +215,8 @@ def main():
       "phonetic_source":"CMU Pronouncing Dictionary via cmudict; first pronunciation variant",
       "rhyme_definition":"whole-word rhyme: phoneme sequence from the last stressed vowel nucleus through the word ending; if no stressed vowel is marked, use the final vowel nucleus; lexical stress digits removed; onset excluded",
       "identity_rule":"words with identical normalized spellings are never accepted as a rhyme pair, even when their pronunciations match",
-      "token_definition":"non-underscore, non-whitespace units; underscore is a word boundary for rhyme matching and six-unit context extraction",\n      "provenance":"each structured JSON occurrence records its JSON Pointer-like source_field; excerpts are confined to a single string-valued leaf",
+      "token_definition":"non-underscore, non-whitespace units; underscore is a word boundary for rhyme matching and six-unit context extraction",
+      "provenance":"each structured JSON occurrence records its JSON Pointer-like source_field; excerpts are confined to a single string-valued leaf",
       "extraction":"six preceding underscore/whitespace-delimited units plus the complete rhyme-bearing unit, sliced from original source text",
       "line_order":"Doc1_A, Doc1_B, Doc2_A, Doc2_B per stanza; period-only lines separate adjacent pulls; === alone separates four-line stanzas",
       "post_compile_formatting":"remove quotation marks; normalize spaces around punctuation and brackets; replace underscores with hyphens","line_trace":trace,"fallback_lines":fallback,"source_lines":lines,"lines":compiled_lines,
