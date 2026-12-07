@@ -1,5 +1,5 @@
 {
   "schema_version": 1,
-  "operation": "document_pair_syllable_rhyme",
-  "seed": 202612071915
+  "operation": "document_pair_word_rhyme",
+  "seed": 202612072015
 }
