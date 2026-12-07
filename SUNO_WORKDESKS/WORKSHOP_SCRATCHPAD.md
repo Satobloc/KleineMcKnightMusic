@@ -223,3 +223,34 @@ These are provisional groupings for later test design, not a finalized taxonomy:
 - Track transformation history and selection state if a least-recently-used or weighted rotation mechanism is tested.
 - Test prompt-length growth and recursive echo behavior before allowing unbounded cascades.
 - Keep any resulting rules provisional until tested against actual prompt compilation and generation outcomes.
+
+
+## Entry 002 — Initial musical coverage kit and hopper sampling sequence
+
+**Date recorded:** 2026-12-07  
+**Source:** User's workshop discussion in ChatGPT, 2026-12-07  
+**Status:** Initial working sequence; artifacts created, hopper sampling is the next stage.
+
+### User's intended sequence
+
+1. Make a rough-and-ready list of the main things that will be correlated.
+2. List basic musical structures and relationships that already exist.
+3. Establish an initial menu of possible interpretations, including the `--ar 3:2` family.
+4. Write a code snippet that turns such residue into several musical interpretations.
+5. Write a snippet that counts words and characters and gives a basic statistical breakdown of compiled prompt fodder.
+6. Once these are ready, pull random strings from different hoppers and build additional machinery when the material creates an opportunity.
+
+### Repository artifacts created
+
+- `SUNO_LLM_WORKSHOP_v0.1/15_MUSICAL_CORRESPONDENCE_INVENTORY.md`
+- `SUNO_LLM_WORKSHOP_v0.1/16_INPUT_TO_MUSIC_INTERPRETATION_MENU.md`
+- `SUNO_LLM_WORKSHOP_v0.1/tools/interpret_prompt_residue.py`
+- `SUNO_LLM_WORKSHOP_v0.1/tools/prompt_fodder_stats.py`
+
+The project map, tools README, and workshop index were updated to point to these artifacts.
+
+### Design intent
+
+The criterion is coverage: provide at least one defensible musical interpretation for practically any string that reaches a prompt box. The repertoire remains optional and plural. Interpretations can be conventional, mathematical, phonetic, structural, contextual, arbitrary-but-declared, or deliberately swerved. No single decoder is mandatory, and the current scripts are exploratory prototypes rather than a finished compiler.
+
+The next move is to sample actual material from multiple hoppers. Do not prebuild every possible decoder. Let real strings expose gaps, useful correspondences, and opportunities for new machinery.
