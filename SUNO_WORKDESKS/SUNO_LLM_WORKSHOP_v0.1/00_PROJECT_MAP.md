@@ -2,6 +2,7 @@
 
 ## Start here
 
+- `../CREATIVE_PROMPT_WORKBENCH_CONCEPTS_TRACKER.md` — overarching, living register of creative aims, ideas, possible methods, open questions, observations, and methodological findings. It is a revisitable idea store, not a specification or mandatory roadmap.
 - `14_ONBOARDING_AND_CONTINUITY.md` — cold-start reading route, evidence standards, execution habits, and handoff rules.
 - `13_OPERATING_PROTOCOL.md` — governing principles and working loop.
 - `01_ACTION_PLAN.md` — current work queue; verify actual status before treating plans as completed work.
