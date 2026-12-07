@@ -13,7 +13,22 @@ UNIT_RE=re.compile(r"[^_\s]+")
 WORD_RE=re.compile(r"[A-Za-z]+(?:['’-][A-Za-z]+)*")
 VOWELS={"AA","AE","AH","AO","AW","AY","EH","ER","EY","IH","IY","OW","OY","UH","UW"}
 
-def load_docs(corpus):
+def json_string_segments(value, path="$"):
+    """Return JSON string leaves with their exact structural paths."""
+    segments=[]
+    if isinstance(value,str):
+        if value.strip(): segments.append({"field_path":path,"text":value})
+    elif isinstance(value,list):
+        for i,item in enumerate(value):
+            segments.extend(json_string_segments(item,f"{path}[{i}]"))
+    elif isinstance(value,dict):
+        for key,item in value.items():
+            escaped=str(key).replace("~","~0").replace("/","~1")
+            segments.extend(json_string_segments(item,f"{path}/{escaped}"))
+    return segments
+
+
+def load_docs(corpus,json_mode="structured"):
     result={}
     for hd in sorted(p for p in corpus.iterdir() if p.is_dir() and p.name not in EXCLUDED):
         docs=[]
@@ -21,9 +36,24 @@ def load_docs(corpus):
             if not p.is_file() or p.name.lower() in SKIP: continue
             try:
                 if p.stat().st_size>MAX_BYTES: continue
-                raw=p.read_text(encoding="utf-8-sig") if p.suffix.lower() in TEXT_EXTENSIONS else p.stem.replace("_"," ").replace("-"," ")
+                suffix=p.suffix.lower()
+                if suffix in {".json",".jsonl"} and json_mode=="structured":
+                    raw=p.read_text(encoding="utf-8-sig")
+                    if suffix==".json":
+                        segments=json_string_segments(json.loads(raw))
+                    else:
+                        segments=[]
+                        for line_no,line in enumerate(raw.splitlines(),1):
+                            if not line.strip(): continue
+                            segments.extend(json_string_segments(json.loads(line),f"$[line:{line_no}]"))
+                else:
+                    raw=p.read_text(encoding="utf-8-sig") if suffix in TEXT_EXTENSIONS else p.stem.replace("_"," ").replace("-"," ")
+                    segments=[{"field_path":None,"text":raw}] if raw.strip() else []
             except (OSError,UnicodeError): continue
-            if raw.strip(): docs.append({"path":p.relative_to(corpus).as_posix(),"text":raw})
+            except json.JSONDecodeError as exc:
+                raise ValueError(f"Invalid JSON in {p.relative_to(corpus).as_posix()}: {exc}") from exc
+            if segments:
+                docs.append({"path":p.relative_to(corpus).as_posix(),"segments":segments})
         if docs: result[hd.name]=docs
     return result
 
@@ -49,7 +79,7 @@ def format_line(line):
     line=re.sub(r'\s+(\]|\)|})',r'\1',line)
     return re.sub(r'\s+'," ",line).strip()
 
-def collect(text,cmu):
+def collect(text,cmu,field_path=None):
     # Underscores split lexical units for matching and context-window counting.
     # Excerpts are sliced from original text; underscores become hyphens only
     # in the post-compilation formatting pass.
@@ -66,22 +96,35 @@ def collect(text,cmu):
         line=text[units[first].start():m.end()]
         result.setdefault(key,[]).append({
             "line":line,"word":word,"normalized_word":word.lower().replace("’","'"),
-            "token_index":ti,"phonemes":list(key),"source_token":raw,
+            "token_index":ti,"phonemes":list(key),"source_token":raw,"source_field":field_path,
             "char_span":[m.start(),m.end()]
         })
     return result
 
+def collect_document(doc,cmu):
+    result={}
+    for segment in doc["segments"]:
+        found=collect(segment["text"],cmu,segment["field_path"])
+        for key,items in found.items():
+            result.setdefault(key,[]).extend(items)
+    return result
+
+
+def occurrence_id(item):
+    return (item.get("source_field") or "$",item["token_index"],item["normalized_word"])
+
+
 def distinct_pair(left,right,rng,used_left,used_right):
     candidates=[(a,b) for a in left for b in right
                 if a["normalized_word"]!=b["normalized_word"]
-                and (a["token_index"],a["normalized_word"]) not in used_left
-                and (b["token_index"],b["normalized_word"]) not in used_right]
+                and occurrence_id(a) not in used_left
+                and occurrence_id(b) not in used_right]
     if not candidates:
         candidates=[(a,b) for a in left for b in right if a["normalized_word"]!=b["normalized_word"]]
     if not candidates: return None
     a,b=rng.choice(candidates)
-    used_left.add((a["token_index"],a["normalized_word"]))
-    used_right.add((b["token_index"],b["normalized_word"]))
+    used_left.add(occurrence_id(a))
+    used_right.add(occurrence_id(b))
     return a,b
 
 def random_seven_tokens(text,rng):
@@ -95,12 +138,12 @@ def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--corpus",type=Path,required=True)
     ap.add_argument("--out",type=Path,required=True)
-    ap.add_argument("--seed",type=int,required=True)
+    ap.add_argument("--seed",type=int,required=True)\n    ap.add_argument("--json-mode",choices=("structured","raw"),default="structured")
     args=ap.parse_args()
     try: import cmudict
     except ImportError as e: raise SystemExit("DEPENDENCY_MISSING: install cmudict") from e
     rng=random.Random(args.seed)
-    hoppers=load_docs(args.corpus.resolve())
+    hoppers=load_docs(args.corpus.resolve(),args.json_mode)
     if len(hoppers)<2: raise SystemExit("Need at least two eligible hoppers.")
     cmu=cmudict.dict()
     hopper_names=sorted(hoppers)
@@ -146,7 +189,7 @@ def main():
             trace.append({"line_number":len(lines),"slot":label,"rhyme_phonemes":list(key),**item})
     fallback=[]
     while len(lines)<16:
-        di=rng.randrange(2); line=random_seven_tokens(docs[di]["text"],rng)
+        di=rng.randrange(2); segment=rng.choice(docs[di]["segments"]); line=random_seven_tokens(segment["text"],rng)
         lines.append(line)
         fallback.append({"line_number":len(lines),"document_index":di+1,"line":line,"reason":"insufficient distinct shared word-rhyme classes"})
     args.out.mkdir(parents=True,exist_ok=True)
@@ -162,7 +205,7 @@ def main():
     manifest={
       "experiment":"two_hopper_two_document_word_rhyme_pull","algorithm_version":"0.1.0","seed":args.seed,
       "selected_hoppers":selected_hoppers,
-      "selected_documents":[{"hopper":h,"path":d["path"]} for h,d in zip(selected_hoppers,docs)],
+      "selected_documents":[{"hopper":h,"path":d["path"],"json_segments":[{"field_path":seg["field_path"],"character_count":len(seg["text"])} for seg in d["segments"]]} for h,d in zip(selected_hoppers,docs)],\n      "json_handling":{"mode":args.json_mode,"structured_mode":"recursively extract string-valued JSON leaves; property names, numbers, booleans, and punctuation are not rhyme text; each string value is tokenized independently and context never crosses JSON fields","raw_mode":"treat JSON/JSONL source as ordinary text"},
       "shared_distinct_word_rhyme_class_count":len(shared),
       "random_pair_search_attempts":selection_attempts,
       "pair_search_policy":"up to 1000 random cross-hopper document pairs; stop at first pair with at least eight usable distinct-word rhyme classes, otherwise retain a pair with the largest count observed (ties randomized)",
@@ -170,7 +213,7 @@ def main():
       "phonetic_source":"CMU Pronouncing Dictionary via cmudict; first pronunciation variant",
       "rhyme_definition":"whole-word rhyme: phoneme sequence from the last stressed vowel nucleus through the word ending; if no stressed vowel is marked, use the final vowel nucleus; lexical stress digits removed; onset excluded",
       "identity_rule":"words with identical normalized spellings are never accepted as a rhyme pair, even when their pronunciations match",
-      "token_definition":"non-underscore, non-whitespace units; underscore is a word boundary for rhyme matching and six-unit context extraction",
+      "token_definition":"non-underscore, non-whitespace units; underscore is a word boundary for rhyme matching and six-unit context extraction",\n      "provenance":"each structured JSON occurrence records its JSON Pointer-like source_field; excerpts are confined to a single string-valued leaf",
       "extraction":"six preceding underscore/whitespace-delimited units plus the complete rhyme-bearing unit, sliced from original source text",
       "line_order":"Doc1_A, Doc1_B, Doc2_A, Doc2_B per stanza; period-only lines separate adjacent pulls; === alone separates four-line stanzas",
       "post_compile_formatting":"remove quotation marks; normalize spaces around punctuation and brackets; replace underscores with hyphens","line_trace":trace,"fallback_lines":fallback,"source_lines":lines,"lines":compiled_lines,
