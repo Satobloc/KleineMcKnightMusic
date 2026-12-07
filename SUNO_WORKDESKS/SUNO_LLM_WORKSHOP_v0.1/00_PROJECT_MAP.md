@@ -1,7 +1,8 @@
 # 00 — Project Map
 
-- `../WORKSHOP_INDEX.md` — repository/workshop-level index linking the major work areas and centralizing references to existing repository maps, source indexes, case/experiment indexes, and related navigation documents.
 ## Start here
+
+- `../WORKSHOP_INDEX.md` — repository/workshop-level index linking the major work areas and centralizing references to existing repository maps, source indexes, case/experiment indexes, and related navigation documents.
 
 - `../CREATIVE_PROMPT_WORKBENCH_CONCEPTS_TRACKER.md` — central, living index for creative aims, ideas, methods, open questions, observations, existing related documents, prior-conversation mining, and previously used prompt examples. It links to source artifacts rather than duplicating them, and is not a specification or mandatory roadmap.
 - `14_ONBOARDING_AND_CONTINUITY.md` — cold-start reading route, evidence standards, execution habits, and handoff rules.
