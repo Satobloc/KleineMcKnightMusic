@@ -212,7 +212,7 @@ def main():
     results = {name: draw(docs, args.per_hopper, rng, args.volume_mix)
                for name, docs in hoppers.items()}
     if not args.no_enrichment:
-        all_sentences = [p["sentence"] for pulls in results.values() for p in pulls]
+        all_sentences = [sentence for docs in hoppers.values() for doc in docs for sentence in doc["sentences"]]
         for pulls in results.values():
             enrich(pulls, all_sentences)
     args.out.mkdir(parents=True, exist_ok=True)
