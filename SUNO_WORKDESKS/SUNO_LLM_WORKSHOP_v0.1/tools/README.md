@@ -86,3 +86,40 @@ python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/rhyme_association_pull.py --p
 - Binary assets contribute filename stems only. Generated pulls are private working material and are not committed by default.
 
 Sentence splitting is heuristic. The manifest records document and sentence counts and source paths so the first multi-pull runs can reveal where extraction needs improvement.
+
+
+## Sentence-level hopper pull engine
+
+`rhyme_association_pull.py` samples one sentence from one randomly selected
+document in every immediate hopper directory by default:
+
+```bash
+python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/rhyme_association_pull.py
+```
+
+The default document weighting is a 50/50 blend:
+
+`P(document) = 0.5 / number_of_documents + 0.5 * document_sentence_count / total_sentences`
+
+This gives every document a baseline chance while allowing longer documents
+to contribute proportionally more often. It avoids both extremes: uniform
+sampling across all sentences (which lets very large documents dominate) and
+uniform sampling across documents (which can overrepresent tiny documents).
+Additional pulls within a hopper prefer documents not yet used in that run.
+
+Useful controls:
+
+```bash
+python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/rhyme_association_pull.py --per-hopper 5
+python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/rhyme_association_pull.py --volume-mix 0.25
+python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/rhyme_association_pull.py --seed 20261207
+python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/rhyme_association_pull.py --no-enrichment
+```
+
+The first enrichment pass prints rough rhyme candidates and lexical-overlap
+associations alongside each sampled sentence. Rhyme matching is currently
+orthographic, not phonetic; association matching is shared-word overlap, not
+semantic search. These are scaffolds to test and replace as actual pulls
+reveal what is useful. Output and a provenance manifest are written under
+`hopper_pulls/one_sentence_per_hopper/` by default; generated pulls should
+remain private working material and should not be committed automatically.
