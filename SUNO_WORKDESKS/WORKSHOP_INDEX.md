@@ -40,7 +40,7 @@ The repository already contains multiple documents that perform indexing, mappin
 | [EXTERNAL_MINING/README.md](../EXTERNAL_MINING/README.md) | External mining records, subfolders, evidence labels, and intake/rights guidance | Index to external research and idea mines |
 | [docs/SOURCE_MINING_ARCHITECTURE.md](../docs/SOURCE_MINING_ARCHITECTURE.md) | Source-mining data flow, hopper roles, evidence classification, and scraper constraints | Architecture/method description; use with source indexes and manifests |
 | [corpus/README.md](../corpus/README.md) and [corpus/SUNO_CORPUS_METHOD.md](../corpus/SUNO_CORPUS_METHOD.md) | Corpus organization, hopper/source conventions, curation and method | Corpus-specific navigation and method |
-| [corpus/Prompt_Hopper/README.md](../corpus/Prompt_Hopper/README.md) and other hopper READMEs where present | Local descriptions and instructions for individual source collections | Local indexes remain authoritative for their own hopper |
+| Hopper-level READMEs and local indexes, where present, under [corpus/](../corpus/) | Local descriptions and instructions for individual source collections | Local indexes remain authoritative for their own hopper |
 | [toolbox/registry.yaml](../toolbox/registry.yaml) | Tool inventory/registry | Machine-readable tool catalog |
 | [toolbox/source_manifest.yaml](../toolbox/source_manifest.yaml) | Registered sources and metadata | Machine-readable source manifest; not a complete repository file listing |
 | [docs/TOOLBOX.md](../docs/TOOLBOX.md) | Human-readable tool inventory | Tool navigation |
