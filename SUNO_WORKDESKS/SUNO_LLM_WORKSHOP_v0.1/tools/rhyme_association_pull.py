@@ -26,6 +26,7 @@ TEXT_EXTENSIONS = {
     ".rst", ".log",
 }
 SKIP_NAMES = {".ds_store", "thumbs.db", "desktop.ini", "gitignore.txt"}
+EXCLUDED_HOPPERS = {"NO-PULL_REF_HOPPER"}
 MAX_FILE_BYTES = 25 * 1024 * 1024
 SENTENCE_SPLIT = re.compile(r'(?<=[.!?])(?:["”’)]*)\s+(?=[A-Z0-9“‘"\'])')
 WORD = re.compile(r"[A-Za-z][A-Za-z'’-]*")
@@ -91,7 +92,8 @@ def load_hoppers(corpus: Path):
     if not corpus.is_dir():
         raise SystemExit(f"Corpus directory not found: {corpus}")
     hoppers = {}
-    for hopper_dir in sorted(p for p in corpus.iterdir() if p.is_dir()):
+    for hopper_dir in sorted(p for p in corpus.iterdir()
+                             if p.is_dir() and p.name not in EXCLUDED_HOPPERS):
         docs = []
         for path in sorted(hopper_dir.rglob("*")):
             if not path.is_file() or path.name.lower() in SKIP_NAMES:
