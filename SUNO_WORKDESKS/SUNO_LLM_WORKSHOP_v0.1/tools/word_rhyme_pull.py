@@ -158,7 +158,7 @@ def main():
         for j,line in enumerate(stanza):
             if j: rendered.append(".")
             rendered.append(line)
-    (args.out/"pulls.txt").write_text("\\n".join(rendered)+"\\n",encoding="utf-8")
+    (args.out/"pulls.txt").write_text(chr(10).join(rendered)+chr(10),encoding="utf-8")
     manifest={
       "experiment":"two_hopper_two_document_word_rhyme_pull","algorithm_version":"0.1.0","seed":args.seed,
       "selected_hoppers":selected_hoppers,
