@@ -64,3 +64,25 @@ python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/prompt_fodder_stats.py corpus
 ```
 
 With no paths, the script reads standard input. It reports basic character, word, line, paragraph, and word-frequency counts. The tokenizer is intentionally simple; counts are descriptive, not linguistically definitive.
+
+## Balanced sentence-level hopper sampler
+
+Run from the repository root:
+
+```bash
+python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/rhyme_association_pull.py
+```
+
+The default trial draws one sentence from every immediate hopper directory and writes a pull plus a provenance manifest under `hopper_pulls/one_sentence_per_hopper/`. It selects a document with a 50/50 blend of uniform-document probability and probability proportional to the number of extractable sentences in that document, then selects one sentence from that document.
+
+```bash
+python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/rhyme_association_pull.py --per-hopper 20 --volume-mix 0.5 --seed 20261207
+```
+
+- `--volume-mix 0`: uniform over documents.
+- `--volume-mix 1`: proportional to extractable sentence count (equivalent to uniform sampling over sentence candidates).
+- Intermediate values blend the two. The default is 0.5.
+- Multiple pulls within a hopper prefer distinct documents until each eligible document has been used.
+- Binary assets contribute filename stems only. Generated pulls are private working material and are not committed by default.
+
+Sentence splitting is heuristic. The manifest records document and sentence counts and source paths so the first multi-pull runs can reveal where extraction needs improvement.
