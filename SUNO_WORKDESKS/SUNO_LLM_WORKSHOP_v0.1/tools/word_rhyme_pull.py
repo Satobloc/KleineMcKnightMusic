@@ -85,11 +85,11 @@ def distinct_pair(left,right,rng,used_left,used_right):
     return a,b
 
 def random_seven_tokens(text,rng):
-    toks=[m.group() for m in TOKEN_RE.finditer(text)]
-    if not toks:return ""
-    if len(toks)<=7:return " ".join(toks)
-    i=rng.randrange(len(toks)-6)
-    return " ".join(toks[i:i+7])
+    units=list(UNIT_RE.finditer(text))
+    if not units:return ""
+    if len(units)<=7:return text[units[0].start():units[-1].end()]
+    i=rng.randrange(len(units)-6)
+    return text[units[i].start():units[i+6].end()]
 
 def main():
     ap=argparse.ArgumentParser()
