@@ -34,3 +34,14 @@
 ## Archive policy
 
 Never overwrite a productive failure. Snapshot branches; record what changed. Preserve malformed, boundaryless, nonsensical, phonetic, and contradictory material in original form. Search maps and summaries are navigation, not substitutes for source inspection.
+
+
+## Initial musical correspondence work
+
+- `15_MUSICAL_CORRESPONDENCE_INVENTORY.md` — first-pass inventory of musical objects, established musical relationships, and non-musical source structures that can be correlated to them.
+- `16_INPUT_TO_MUSIC_INTERPRETATION_MENU.md` — optional interpretation repertoire, including the `--ar 3:2` family and selection approaches.
+- `tools/interpret_prompt_residue.py` — small executable prototype that preserves prompt residue and emits multiple candidate musical readings.
+- `tools/prompt_fodder_stats.py` — basic character, word, line, paragraph, and frequency breakdown for compiled prompt fodder.
+- `tools/README.md` — run instructions for the hopper compiler and the new interpretation/statistics utilities.
+
+This is the first practical toolset, not a completed correspondence system. The next stage is to pull material from the different hoppers, inspect what actually appears, and extend the repertoire in response to real examples.
