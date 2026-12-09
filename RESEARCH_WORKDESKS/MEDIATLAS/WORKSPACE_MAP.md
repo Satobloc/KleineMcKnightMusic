@@ -38,6 +38,12 @@ Keep original source artifacts separate from our summaries and interpretations. 
 
 The initial workspace uses Markdown and CSV for human-readable records. Structured formats or databases can be introduced later if actual scale or analysis needs justify them.
 
+## Tools and implementation
+
+There is no requirement to keep all tooling inside this directory or to use only newly written code. When useful, inspect scripts and patterns in other repositories, reproduce or adapt selected parts, and build MediAtlas-specific utilities. Before reusing code, understand its dependencies, license, inputs, outputs, and embedded assumptions. Reuse the useful mechanism without automatically importing the source project's boundaries or governance. Keep project-specific tooling here when that makes it easier to understand and maintain; shared tools may be used when they genuinely serve multiple projects and do not impose MediAtlas rules on them.
+
+Do not create a tools directory, framework, or automation simply to make the scaffold look complete. Add infrastructure in response to concrete research or operational needs.
+
 ## Scope boundary
 
 All conventions in this directory apply to MediAtlas only. Nothing here changes the meaning, permissions, creative latitude, or operating practices of other KMcKM projects.
