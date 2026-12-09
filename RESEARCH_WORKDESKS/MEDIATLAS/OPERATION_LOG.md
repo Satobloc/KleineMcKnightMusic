@@ -20,3 +20,12 @@
 - **Approach:** Reuse selectively; inspect behavior, dependencies, provenance, licenses/terms, and embedded assumptions. Adapt or omit source-project constraints that do not fit MediAtlas. Add infrastructure in response to actual needs.
 - **Verification:** Read back all three updated files from `research/mediatlas-initial-workspace`; content matches the intended updates.
 - **Repository scope:** Changes remain inside `RESEARCH_WORKDESKS/MEDIATLAS/`. No scripts from other repositories have yet been copied or modified.
+
+## 2026-12-09 — Record design plan and begin question-led inquiry
+
+- **Operation:** Record the settled project plan and continuity architecture, promote the existing foundational questions into a dedicated question register, and move the active tray from workspace setup to substantive inquiry.
+- **Files updated:** `README.md`, `WORKSPACE_MAP.md`, `ACTIVE_TRAY.md`, `WORK_QUEUE.md`, and `DECISION_LOG.md`.
+- **File created:** `RESEARCH_QUESTIONS.md`.
+- **Research transition:** The first active question concerns useful scales and boundaries for describing media environments. It is to be investigated through comparative examples and local-language sources, not answered by abstract definition alone.
+- **Scope:** MediAtlas workspace only. No changes to other KMcKM projects, shared workflows, or music work.
+- **Verification:** Read back the updated files and newly created question register; confirm links, branch state, and PR contents.
