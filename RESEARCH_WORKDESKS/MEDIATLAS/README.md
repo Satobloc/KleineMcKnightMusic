@@ -43,6 +43,14 @@ These are lenses, not mandatory mutually exclusive categories. A finding may bel
 - Make uncertainty and gaps visible rather than filling them with plausible guesses.
 - Prefer broad inclusion and fine-grained mapping over premature simplification. Poorly understood regions remain visible as poorly understood.
 
+## Implementation, reuse, and adaptation
+
+The workspace is not limited to the initial scaffold or its current file formats. I may design new project-specific structures, scripts, utilities, data formats, visualizations, and workflows when they solve an actual MediAtlas problem. I may also inspect, reproduce, adapt, or selectively reuse useful scripts and patterns from other repositories, including the user's other repositories, with modifications appropriate to this project's needs.
+
+Reuse should be deliberate rather than wholesale: understand what a script does, identify assumptions and dependencies it carries, retain useful provenance and attribution, and remove or replace constraints that do not fit MediAtlas. Check applicable licenses and terms before copying or redistributing code. A useful pattern may be borrowed without importing its original project's governance, ontology, validation regime, naming conventions, or workflow. Conversely, MediAtlas may develop its own conventions where they help.
+
+Architecture is provisional. Prefer the simplest workable arrangement for the current task, and expand or revise it as the research reveals real needs. Do not create infrastructure merely because another repository has it.
+
 ## Relationship to the host repository and music work
 
 MediAtlas is a self-contained research workspace housed in KMcKM. Its records and methods are project-scoped; they do not establish rules for the repository as a whole or for other projects.
