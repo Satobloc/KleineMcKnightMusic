@@ -1,7 +1,7 @@
 # MediAtlas
 ## A Global Atlas of Media Environments and Information Circulation
 
-**Status:** Initial workspace established; exploratory research  
+**Status:** Exploratory research; initial design settled, inquiry beginning  
 **Workspace:** `RESEARCH_WORKDESKS/MEDIATLAS/`  
 **Host repository:** KleineMcKnightMusic (KMcKM)
 
@@ -18,16 +18,44 @@ The project is intentionally exploratory. It may develop testable models, struct
 
 These are lenses, not mandatory mutually exclusive categories. A finding may belong in several layers, cut across them, or require a different description.
 
+## Project plan
+
+The broad plan is to build an increasingly detailed, interconnected account of information transport around the world:
+
+1. **Map the terrain:** identify media environments and communities at useful, sometimes very fine-grained scales. Do not assume that countries, languages, markets, or industries define the same boundaries.
+2. **Map the infrastructure:** identify the media vectors, institutions, platforms, and networks through which material can be produced, published, distributed, encountered, and discussed.
+3. **Map passages and barriers:** describe how environments connect, where movement is easy or difficult, and which intermediaries, conditions, and asymmetries matter.
+4. **Follow actual traffic:** trace concrete examples across environments. Record not only successful circulation but also transformation, partial uptake, reverse movement, bottlenecks, and things that remain local.
+5. **Connect the findings:** link sources, environments, pathways, cases, questions, and decisions so that the atlas becomes a navigable model rather than a collection of isolated profiles.
+6. **Develop working models:** use the accumulating evidence to explore different assumptions and possible global patterns. Keep gaps and uncertainty visible; do not mistake a provisional map for a complete account.
+
+This is an iterative plan, not a rigid sequence. A circulation case may reveal a missing environment; a local source may expose an overlooked pathway; a music experiment may suggest a research question. Follow useful discoveries across the layers.
+
+## Four operating layers are not the whole architecture
+
+The repository is also an external continuity and working environment. It should compensate for limited conversational context and avoid requiring the user or assistant to remember every open task.
+
+- **Folders organize; indexes orient; links connect.**
+- **Current activity should lead to the relevant prior context, sources, decisions, unresolved questions, dependencies, and procedures.**
+- **Use progressive disclosure:** project entry → current activity → relevant context → specific task → supporting material.
+- **Make relationships discoverable from both ends where useful.** Questions should link to the work that raised them; findings to the questions and decisions they affect; deferred work to the context needed to resume it.
+- **Keep work states visible:** active, waiting, deferred, dormant, superseded, abandoned, or unresolved. Dormant work is acceptable; invisible dormant work is not.
+- **Let the structure unfold from actual work.** Add the smallest useful structure when a recurring need appears, connect it to existing material, and avoid infrastructure that creates more maintenance than it saves.
+- **Surface stale open loops and reactivatable work without requiring everything to remain active or generating needless activity.**
+
+Continuity, retrieval, interconnection, and recoverability are design requirements—not merely documentation preferences.
+
 ## Start here
 
 1. [Workspace map](WORKSPACE_MAP.md)
 2. [Research method](RESEARCH_METHOD.md)
 3. [Multilingual research protocol](MULTILINGUAL_RESEARCH.md)
 4. [Record model](RECORD_MODEL.md)
-5. [Active tray](ACTIVE_TRAY.md)
-6. [Work queue](WORK_QUEUE.md)
-7. [Decision log](DECISION_LOG.md)
-8. [Operation log](OPERATION_LOG.md)
+5. [Research questions](RESEARCH_QUESTIONS.md)
+6. [Active tray](ACTIVE_TRAY.md)
+7. [Work queue](WORK_QUEUE.md)
+8. [Decision log](DECISION_LOG.md)
+9. [Operation log](OPERATION_LOG.md)
 
 ## Operating principles
 
@@ -65,4 +93,4 @@ This repository is public. Do not commit credentials, private personal data, pri
 
 ## Current state
 
-This is a workspace scaffold, not a claim that a global atlas or validated circulation dataset already exists. India and China have preliminary exploratory groundwork in conversation, but no country profile or source corpus has yet been imported into this repository.
+The workspace scaffold and broad design philosophy are established. The next phase is question-led research, not another round of abstract workspace design. India and China have preliminary exploratory groundwork in conversation, but no country profile or source corpus has yet been imported into this repository.
