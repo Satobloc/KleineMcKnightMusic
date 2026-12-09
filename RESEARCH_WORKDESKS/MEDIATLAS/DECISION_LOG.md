@@ -16,3 +16,13 @@
 - **Conditions:** Inspect behavior, dependencies, provenance, applicable licenses/terms, and embedded assumptions before reuse. Preserve useful attribution. Do not import another project's governance, ontology, validation regime, or workflow by default.
 - **Architecture:** Keep the initial structure light. Add or revise components in response to actual research and operational needs rather than anticipated complexity.
 - **Boundary:** These permissions apply to MediAtlas. They do not impose MediAtlas conventions or limitations on other projects. Cross-pollination is welcome where useful.
+
+## 2026-12-09 — Continuity architecture and transition to inquiry
+
+- **Decision:** Treat the repository as an external continuity and working environment, not merely a document archive or project-management list.
+- **Requirements:** Point-of-use retrieval; progressive disclosure; discoverable links among questions, sources, environments, pathways, cases, decisions, and tasks; recoverable operation history; visible states for active, waiting, deferred, dormant, superseded, abandoned, and unresolved work; lightweight surfacing of stale or reactivatable work.
+- **Design constraint:** Add the smallest useful structure when real work exposes a need. Avoid architecture whose maintenance costs exceed the work it supports.
+- **Research plan:** Map environments, infrastructures, passages, and actual traffic; connect the findings; develop provisional global models under explicit assumptions while retaining uncertainty and gaps.
+- **Transition:** The initial design phase is sufficiently established. Work now proceeds through the existing research questions rather than continuing to defer inquiry for more abstract design.
+- **First active inquiry:** Investigate useful scales and boundaries for describing media environments through concrete comparative cases.
+- **Flexibility:** The first question is an entry point, not a permanent sequence or a requirement to choose one country before beginning.
