@@ -52,7 +52,7 @@ These are provisional source families observed in the current corpus layout, not
 The shared random lyrics/styles compiler supports an opt-in pre-pull document filter:
 `python tools/random_hopper_compiler.py --style-triage`
 
-When enabled, a readable text document is eligible to contribute to Styles only if its body contains the case-insensitive whole word `genre`? No: the exact accepted terms are `genres` or `styles`. JSON documents are inspected through string-valued leaves; JSON property names alone do not qualify. Binary assets are not scanned and their filename seeds remain Lyrics-only in triage mode. Nonmatching text documents remain eligible for Lyrics. The filter is off by default, preserving the original all-corpus behavior.
+When enabled, a readable text document is eligible to contribute to Styles only if its body contains either `genres` or `styles` as a case-insensitive whole word. JSON documents are inspected through string-valued leaves; JSON property names alone do not qualify. Binary assets are not scanned and their filename seeds remain Lyrics-only in triage mode. Nonmatching text documents remain eligible for Lyrics. The filter is off by default, preserving the original all-corpus behavior.
 
 The output manifest records matched, unmatched, and unscanned binary paths. This is a lexical first-pass gate, not a semantic classifier: a passing document may mention genres/styles without containing a useful style description, and relevant documents using other terminology may be excluded. Review the manifest and use the default unfiltered mode when broad discovery is preferred.
 
