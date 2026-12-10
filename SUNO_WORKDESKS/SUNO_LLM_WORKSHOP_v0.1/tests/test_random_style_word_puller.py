@@ -1,7 +1,11 @@
 import random
+import sys
 import tempfile
 import unittest
 from pathlib import Path
+
+TOOLS_DIR = Path(__file__).resolve().parents[1] / "tools"
+sys.path.insert(0, str(TOOLS_DIR))
 
 from random_style_word_puller import (
     allocate_samples, build_report, load_documents, sample_document,
