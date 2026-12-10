@@ -61,7 +61,7 @@ class Fragment:
     style_eligible: bool = True
 
 
-STYLE_TRIAGE_RE = re.compile(r"\\b(?:genres|styles)\\b", re.IGNORECASE)
+STYLE_TRIAGE_RE = re.compile(r"\b(?:genres|styles)\b", re.IGNORECASE)
 
 
 def contains_style_terms(raw: str, suffix: str) -> bool:
