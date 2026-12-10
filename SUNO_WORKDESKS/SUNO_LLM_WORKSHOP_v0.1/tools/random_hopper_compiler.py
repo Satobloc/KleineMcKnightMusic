@@ -58,6 +58,27 @@ class Fragment:
     text: str
     hopper: str
     source: str
+    style_eligible: bool = True
+
+
+STYLE_TRIAGE_RE = re.compile(r"\\b(?:genres|styles)\\b", re.IGNORECASE)
+
+
+def contains_style_terms(raw: str, suffix: str) -> bool:
+    """Match whole-word 'genres' or 'styles' in document text, not filenames.
+
+    For JSON, inspect string values only; structural property names are not
+    treated as document prose. Other supported text formats are scanned as
+    their readable body text.
+    """
+    if suffix == ".json":
+        try:
+            parsed = json.loads(raw)
+        except (json.JSONDecodeError, RecursionError):
+            pass
+        else:
+            return any(STYLE_TRIAGE_RE.search(value) for value in json_strings(parsed))
+    return bool(STYLE_TRIAGE_RE.search(raw))
 
 
 def clean_fragment(value: str) -> str:
@@ -134,11 +155,15 @@ def split_text(text: str, suffix: str) -> list[str]:
     return pieces
 
 
-def load_hoppers(corpus: Path) -> dict[str, list[Fragment]]:
+def load_hoppers(
+    corpus: Path, style_triage: bool = False
+) -> tuple[dict[str, list[Fragment]], dict[str, object]]:
     if not corpus.is_dir():
         raise SystemExit(f"Corpus directory not found: {corpus}")
 
     hoppers: dict[str, list[Fragment]] = {}
+    triage = {"enabled": style_triage, "matched_files": [], "unmatched_files": [],
+              "binary_files_not_scanned": []}
     hopper_dirs = sorted(p for p in corpus.iterdir() if p.is_dir())
     if not hopper_dirs:
         raise SystemExit(f"No hopper directories found under: {corpus}")
@@ -150,11 +175,14 @@ def load_hoppers(corpus: Path) -> dict[str, list[Fragment]]:
             if not path.is_file() or path.name.lower() in SKIP_NAMES:
                 continue
             if path.suffix.lower() not in TEXT_EXTENSIONS:
-                # Binary assets cannot be inserted as text, but their filenames
-                # are useful descriptive seeds (especially in Sample_Hopper).
+                # Binary assets contribute filename seeds to Lyrics only when
+                # strict style triage is enabled; filenames are not document text.
+                rel = path.relative_to(corpus).as_posix()
+                if style_triage:
+                    triage["binary_files_not_scanned"].append(rel)
                 label = re.sub(r"[_-]+", " ", path.stem).strip()
                 if label:
-                    found.append(Fragment(label, name, path.relative_to(corpus).as_posix()))
+                    found.append(Fragment(label, name, rel, not style_triage))
                 continue
             try:
                 if path.stat().st_size > MAX_FILE_BYTES:
@@ -165,13 +193,17 @@ def load_hoppers(corpus: Path) -> dict[str, list[Fragment]]:
                 print(f"SKIP unreadable {path}: {exc}", file=sys.stderr)
                 continue
 
+            rel = path.relative_to(corpus).as_posix()
+            style_eligible = not style_triage or contains_style_terms(raw, path.suffix.lower())
+            if style_triage:
+                triage["matched_files" if style_eligible else "unmatched_files"].append(rel)
             for piece in split_text(raw, path.suffix.lower()):
                 piece = clean_fragment(piece)
                 if piece:
-                    found.append(Fragment(piece, name, path.relative_to(corpus).as_posix()))
+                    found.append(Fragment(piece, name, rel, style_eligible))
         if found:
             hoppers[name] = found
-    return hoppers
+    return hoppers, triage
 
 
 def style_probability(hopper: str) -> float:
@@ -183,6 +215,7 @@ def compile_both(
     lyrics_chars: int,
     styles_chars: int,
     rng: random.Random,
+    style_triage: bool = False,
 ) -> tuple[str, list[dict[str, str]], str, list[dict[str, str]]]:
     """One shared draw stream, so each source fragment can enter only once."""
     pools = {name: list(items) for name, items in hoppers.items()}
@@ -209,6 +242,8 @@ def compile_both(
 
         p_styles = style_probability(hopper)
         destination = "styles" if rng.random() < p_styles else "lyrics"
+        if style_triage and not fragment.style_eligible:
+            destination = "lyrics"
         other = "lyrics" if destination == "styles" else "styles"
         if len(outputs[destination]) >= limits[destination]:
             destination = other
@@ -249,18 +284,25 @@ def main() -> None:
     parser.add_argument("--styles-chars", type=int, default=1000)
     parser.add_argument("--seed", type=int, default=None,
                         help="Optional integer seed for reproducible pulls")
+    parser.add_argument(
+        "--style-triage", action="store_true",
+        help="Before fragment selection, allow Styles pulls only from text documents "
+             "containing the whole word 'genres' or 'styles' (case-insensitive). "
+             "Lyrics remain eligible from all sources."
+    )
     args = parser.parse_args()
 
     if args.lyrics_chars < 1 or args.styles_chars < 1:
         raise SystemExit("Character limits must be positive integers.")
 
     rng = random.Random(args.seed)
-    hoppers = load_hoppers(args.corpus)
+    hoppers, triage = load_hoppers(args.corpus, style_triage=args.style_triage)
     if not hoppers:
         raise SystemExit("No eligible text fragments found in any hopper.")
 
     lyrics, lyrics_manifest, styles, styles_manifest = compile_both(
-        hoppers, args.lyrics_chars, args.styles_chars, rng
+        hoppers, args.lyrics_chars, args.styles_chars, rng,
+        style_triage=args.style_triage
     )
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "lyrics_pull.txt").write_text(lyrics, encoding="utf-8")
@@ -273,6 +315,13 @@ def main() -> None:
         "hopper_count": len(hoppers),
         "fragment_count": sum(len(items) for items in hoppers.values()),
         "hoppers_loaded": {name: len(items) for name, items in sorted(hoppers.items())},
+        "style_triage": {
+            **triage,
+            "matching_rule": "case-insensitive whole-word match for 'genres' or 'styles' "
+                             "in readable document text; JSON string values only",
+            "effect": "when enabled, nonmatching text files and binary filename seeds "
+                      "remain eligible for Lyrics but cannot enter Styles",
+        },
         "lyrics": {
             "target_characters": args.lyrics_chars,
             "actual_characters": len(lyrics),
