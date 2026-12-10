@@ -243,13 +243,18 @@ def compile_both(
         p_styles = style_probability(hopper)
         destination = "styles" if rng.random() < p_styles else "lyrics"
         if style_triage and not fragment.style_eligible:
+            # Strict triage: an unmatched file can never spill into Styles,
+            # even when the Lyrics character budget is already full.
             destination = "lyrics"
-        other = "lyrics" if destination == "styles" else "styles"
-        if len(outputs[destination]) >= limits[destination]:
-            destination = other
-        if len(outputs[destination]) >= limits[destination]:
-            # The selected route is full. Leave this fragment unused.
-            continue
+            if len(outputs["lyrics"]) >= limits["lyrics"]:
+                continue
+        else:
+            other = "lyrics" if destination == "styles" else "styles"
+            if len(outputs[destination]) >= limits[destination]:
+                destination = other
+            if len(outputs[destination]) >= limits[destination]:
+                # Both output routes are full. Leave this fragment unused.
+                continue
 
         current = outputs[destination]
         divider = ".\n" if current else ""
