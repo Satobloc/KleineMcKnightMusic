@@ -47,6 +47,7 @@ During sampling, note source types that may deserve closer inspection and later 
 - tool repositories and prompt-analysis utilities.
 
 These are provisional source families observed in the current corpus layout, not a final taxonomy. Sampling should be allowed to reveal additional categories and crossovers.
+
 ## Optional style-document triage
 
 The shared random lyrics/styles compiler supports an opt-in pre-pull document filter:
@@ -55,6 +56,27 @@ The shared random lyrics/styles compiler supports an opt-in pre-pull document fi
 When enabled, a readable text document is eligible to contribute to Styles only if its body contains either `genres` or `styles` as a case-insensitive whole word. JSON documents are inspected through string-valued leaves; JSON property names alone do not qualify. Binary assets are not scanned and their filename seeds remain Lyrics-only in triage mode. Nonmatching text documents remain eligible for Lyrics. The filter is off by default, preserving the original all-corpus behavior.
 
 The output manifest records matched, unmatched, and unscanned binary paths. This is a lexical first-pass gate, not a semantic classifier: a passing document may mention genres/styles without containing a useful style description, and relevant documents using other terminology may be excluded. Review the manifest and use the default unfiltered mode when broad discovery is preferred.
+
+## Exploratory random style-word sampler
+
+The separate `tools/random_style_word_puller.py` is designed to inspect what the heterogeneous corpus actually contains, not to extract a curated list of genre names.
+
+Run from the workshop directory:
+
+```bash
+python tools/random_style_word_puller.py --count 200
+python tools/random_style_word_puller.py --count 500 --seed 1234
+```
+
+- A readable document qualifies when its body contains the case-insensitive whole word `genres` or `styles`. For JSON, string values qualify; property names do not.
+- The matching terms are only a document gate. Samples are drawn from anywhere in each qualifying document, including unrelated passages.
+- Each sample is a random contiguous one- or two-word span. Sampling is with replacement.
+- The requested total is distributed as evenly as possible across qualifying documents; remainder samples are assigned to randomly selected documents. If there are more qualifying documents than requested samples, a random subset receives one sample each.
+- `style_word_pulls/random_style_word_samples.txt` contains comma-separated samples grouped under source-document headings.
+- `style_word_pulls/genre_style_density.json` records per-document word counts, counts of `genre`, `genres`, `style`, and `styles`, occurrences per 1,000 words, and corpus totals.
+- Outputs are local working artifacts and should not be committed by default.
+
+The random sample is intentionally not a genre-name extractor. The density report is a separate measurement: random word sampling alone would not provide a reliable estimate of how much genre/style terminology occurs in the qualifying documents.
 
 ## Current prototype status
 
