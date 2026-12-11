@@ -43,6 +43,27 @@ Outputs are written locally and should be treated as private working material. D
 
 The random seed makes a run reproducible against an unchanged corpus and script version.
 
+## Repository Workbench execution
+
+The chat-driven repository route is `.github/workflows/workbench-command.yml`. It accepts a GitHub Issue opened by `Satobloc` whose title begins `[workbench]` and whose body is a validated JSON command.
+
+Example issue body:
+
+```json
+{
+  "command": "hopper-trial",
+  "lyrics_chars": 5000,
+  "styles_chars": 1000
+}
+```
+
+Add an integer `seed` to reproduce a run against the same source revision; omit it for fresh randomness. The workflow checks out the exact repository revision associated with the issue event and runs the compiler from that revision. The current command path uses the compiler's default corpus discovery: every immediate subdirectory of `corpus/` is eligible. It does not impose an extra hopper allowlist or enable `--style-triage`.
+
+Before compilation, the workflow checks Python syntax and the command-line interface. It writes to a run-specific temporary directory, prints the complete Lyrics and Styles outputs in separate GitHub Actions log groups, and uploads those two files plus `pull_manifest.json` as a seven-day artifact. The manifest records the seed, hopper/fragment counts, per-field character totals, and source paths. Retrieve the job logs to display the fields directly; retrieve the artifact to inspect or preserve the complete files and manifest.
+
+This is the default run/collect/display path for chat-assisted compiler work. The issue records the command, the workflow run records execution, and the artifact contains generated output. The compiler does not commit generated pulls or alter corpus sources. Do not treat a successful run as creative evaluation; inspect the output and provenance separately.
+
+
 
 ## Prompt-residue interpretation prototype
 
