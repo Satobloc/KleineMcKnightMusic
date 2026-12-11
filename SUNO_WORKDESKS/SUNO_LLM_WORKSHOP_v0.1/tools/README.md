@@ -1,3 +1,5 @@
+# DON'T RUN CODE IN THE CONVERSATION UNLESS IT'S NECESSARY FOR BUILDING NEW ARCHIVE INFRASTRUCTURE. LET THE CODE RUN IN THE ARCHIVE; IF YOU DON'T KNOW HOW TO DO THAT, READ THE READMES.
+
 # Song-Shaped Lyrics and Random Styles Pullers
 
 The Workbench's `hopper-trial` command runs two independent repository-side pullers. Their generated text files are the two requested fields; manifests are retained only as provenance artifacts.
