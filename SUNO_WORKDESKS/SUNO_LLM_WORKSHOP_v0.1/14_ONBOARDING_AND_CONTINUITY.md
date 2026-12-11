@@ -134,6 +134,15 @@ Treat toolbox listings as candidates, not installed or tested capabilities. Use 
 
 Inspect existing tools, scripts, manifests, and ledgers before inventing replacements. Prefer small, replaceable tools with explicit inputs and outputs. Use code for repeatable calculation, parsing, compilation, comparison, corpus hygiene, and validation; test it against known cases.
 
+For a repository-backed generation or analysis task, use this execution loop:
+
+1. **Run:** choose the existing repository workflow or command interface and submit bounded, validated inputs.
+2. **Collect:** retrieve the completed run's artifact and provenance manifest; do not assume a green workflow badge means the output has been inspected.
+3. **Display:** present the complete requested text/code output in the conversation's code window. Job logs may provide a direct text route; artifacts remain the authoritative downloadable output.
+4. **Comment:** add only concise interpretation, caveats, or next-step notes, clearly separated from generated material.
+
+For the Lyrics/Styles compiler, the issue-driven Workbench route is documented in the root README and `tools/README.md`. The command issue is opened with title prefix `[workbench]` and a JSON body containing `command: hopper-trial`, optional bounded character limits, and optional seed. The workflow is owner-authorized, checks out the exact issue-event repository revision, runs the current compiler against all immediate corpus hopper directories by default, prints both fields to logs, and uploads the two pulls plus manifest. Do not substitute a manual instruction to the user when the command can be issued through the connected GitHub interface.
+
 Before repository writes:
 - inspect the current file and its SHA;
 - preserve unrelated content and source originals;
