@@ -1,3 +1,5 @@
+# DON'T RUN CODE IN THE CONVERSATION UNLESS IT'S NECESSARY FOR BUILDING NEW ARCHIVE INFRASTRUCTURE. LET THE CODE RUN IN THE ARCHIVE; IF YOU DON'T KNOW HOW TO DO THAT, READ THE READMES.
+
 This is a space to dump reference materials that do not ordinarily get pulled for prompt construction. 
 
 The initial content consists of materials for writing and character and human relationship reference, and includes NSFW content along with more all-audience content. Most of the original uploads are drawn from Saucepan companion creation documentation, and this will be the tangential project workshop folder for character building, both for Saucepan and other character development projects.
