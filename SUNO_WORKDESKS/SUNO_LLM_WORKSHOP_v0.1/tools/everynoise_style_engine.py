@@ -43,7 +43,7 @@ class PoleWeights:
 
 
 def _number(value: str) -> float:
-    match = re.search(r"-?\\d+(?:\\.\\d+)?", value or "")
+    match = re.search(r"-?\d+(?:\.\d+)?", value or "")
     if not match:
         raise ValueError(f"Expected a numeric map coordinate, got {value!r}")
     return float(match.group())
@@ -145,7 +145,7 @@ def pull_words(
     for _ in range(count):
         genre = _choose_pairing(genres, base_weights, previous, proximity, rng)
         # ENAO is a word-level source: multiword names become separate tokens.
-        tokens = re.findall(r"[\\w]+(?:['’\\-][\\w]+)*", genre.name, flags=re.UNICODE)
+        tokens = re.findall(r"[\w]+(?:['’\-][\w]+)*", genre.name, flags=re.UNICODE)
         if tokens:
             word = rng.choice(tokens)
             words.append(word)
@@ -187,7 +187,7 @@ def main() -> None:
         "pulls": trace,
     }
     (args.out / "styles_everynoise_manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     print(f"Every Noise words: {len(words)}")
 
