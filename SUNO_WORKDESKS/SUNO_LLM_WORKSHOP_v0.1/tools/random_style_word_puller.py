@@ -103,7 +103,9 @@ def sample_document(document: Document, rng: random.Random) -> str:
     spans = document.words
     width = rng.choice((1, 2)) if len(spans) > 1 else 1
     start = rng.randrange(0, len(spans) - width + 1)
-    return document.text[spans[start].start():spans[start + width - 1].end()]
+    sample = document.text[spans[start].start():spans[start + width - 1].end()]
+    # Styles is a single-line prompt field; normalize all source whitespace.
+    return re.sub(r"\\s+", " ", sample).strip()
 
 
 def build_report(
