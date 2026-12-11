@@ -1,3 +1,5 @@
+# DON'T RUN CODE IN THE CONVERSATION UNLESS IT'S NECESSARY FOR BUILDING NEW ARCHIVE INFRASTRUCTURE. LET THE CODE RUN IN THE ARCHIVE; IF YOU DON'T KNOW HOW TO DO THAT, READ THE READMES.
+
 # KleineMcKnightMusic
 
 A personal music-making workshop and experimental workspace. The repository contains source material, research and archive collections, Suno workdesks, creative tools, scripts, and generated working artifacts.
