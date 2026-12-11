@@ -20,7 +20,7 @@ Read in this order when new to the music workdesk, returning after significant d
 8. `06_EXPERIMENT_LEDGER.csv`, `07_MODEL_BEHAVIOR_REGISTRY.csv`, and `08_CASE_STUDY_INDEX.csv` — existing tests, behavior claims, and source cases; inspect linked underlying artifacts before relying on summaries.
 9. `09_SOURCE_POOLS.md`, `10_OPEN_QUESTIONS.md`, and `11_VOCALICS.md` — source families, unresolved questions, and voice-access program.
 10. `12_HSH_ARCHIVE_IMPORTS.md` plus the source maps it names — HsH-derived material, transfer decisions, and unresolved source-recovery work.
-11. `tools/README.md` and the relevant tool source before running or extending a utility.
+11. `tools/README.md`, `.github/workflows/workbench-command.yml`, and the relevant tool source before running or extending a utility.
 12. `corpus/README.md`, `docs/TOOLBOX_METHOD.md`, and `toolbox/registry.yaml` before adding source material or adopting a dependency.
 
 For a narrow task, follow the shortest relevant route rather than rereading everything. Return to this guide after a major change in project structure, model family, evidence policy, or working protocol.
@@ -141,7 +141,7 @@ For a repository-backed generation or analysis task, use this execution loop:
 3. **Display:** present the complete requested text/code output in the conversation's code window. Job logs may provide a direct text route; artifacts remain the authoritative downloadable output.
 4. **Comment:** add only concise interpretation, caveats, or next-step notes, clearly separated from generated material.
 
-For the Lyrics/Styles compiler, the issue-driven Workbench route is documented in the root README and `tools/README.md`. The command issue is opened with title prefix `[workbench]` and a JSON body containing `command: hopper-trial`, optional bounded character limits, and optional seed. The workflow is owner-authorized, checks out the exact issue-event repository revision, runs the current compiler against all immediate corpus hopper directories by default, prints both fields to logs, and uploads the two pulls plus manifest. Do not substitute a manual instruction to the user when the command can be issued through the connected GitHub interface.
+For the Lyrics/Styles compiler, the issue-driven Workbench route is documented in the root README and `tools/README.md`. The command issue is opened with title prefix `[workbench]` and a JSON body containing `command: hopper-trial`, optional bounded character limits, optional seed, and optional `include_no_pull: true`. The workflow is owner-authorized, checks out the exact issue-event repository revision, runs compiler tests, and uses all immediate corpus hopper directories except `NO-PULL_REF_HOPPER` by default (that directory's own README says it is not ordinarily pulled). The opt-in is explicit. The workflow prints both fields to logs and uploads the two pulls plus manifest. Do not substitute a manual instruction to the user when the command can be issued through the connected GitHub interface.
 
 Before repository writes:
 - inspect the current file and its SHA;
