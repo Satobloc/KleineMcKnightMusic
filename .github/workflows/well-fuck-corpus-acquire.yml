@@ -14,28 +14,21 @@ concurrency:
 
 jobs:
   validate-issue-command:
-    if: github.event_name == 'issues'
+    if: github.event_name == 'issues' && startsWith(github.event.issue.title, '[workbench]') && github.event.issue.user.login == 'Satobloc'
     runs-on: ubuntu-latest
     outputs:
       valid: ${{ steps.check.outputs.valid }}
     steps:
       - id: check
         env:
-          ISSUE_TITLE: ${{ github.event.issue.title }}
           ISSUE_BODY: ${{ github.event.issue.body }}
-          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
         run: |
           python - <<'PY'
           import json, os
-          if os.environ["ISSUE_AUTHOR"] != "Satobloc":
-              raise SystemExit("Issue command not authorized.")
-          if not os.environ["ISSUE_TITLE"].startswith("[workbench]"):
-              raise SystemExit("Issue title must begin with [workbench].")
-          payload = json.loads(os.environ["ISSUE_BODY"])
-          if payload.get("command") != "well-fuck-corpus-acquire":
-              raise SystemExit("Unsupported command.")
-          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-              f.write("valid=true\n")
+          payload = json.loads(os.environ.get("ISSUE_BODY", ""))
+          valid = payload.get("command") == "well-fuck-corpus-acquire"
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write(f"valid={str(valid).lower()}\n")
           PY
 
   acquire:
@@ -44,8 +37,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - name: Check out repository
+      - name: Check out the exact repository revision
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -56,12 +51,12 @@ jobs:
         run: |
           python SIMULATION_WORKDESKS/WELL_FUCK/tools/acquire_language_corpora.py \
             --manifest SIMULATION_WORKDESKS/WELL_FUCK/data/corpora/source_manifest.json \
-            --out SIMULATION_WORKDESKS/WELL_FUCK/data/corpora/incoming
+            --out "$RUNNER_TEMP/well-fuck-corpus-incoming"
 
       - name: Upload original archives and acquisition report
         uses: actions/upload-artifact@v4
         with:
           name: well-fuck-language-corpus-intake-${{ github.run_number }}
-          path: SIMULATION_WORKDESKS/WELL_FUCK/data/corpora/incoming/
+          path: ${{ runner.temp }}/well-fuck-corpus-incoming/
           if-no-files-found: error
           retention-days: 30
