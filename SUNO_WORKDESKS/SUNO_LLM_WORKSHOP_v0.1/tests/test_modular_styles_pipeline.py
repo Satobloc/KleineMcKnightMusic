@@ -9,12 +9,15 @@ TOOLS = Path(__file__).resolve().parents[1] / "tools"
 sys.path.insert(0, str(TOOLS))
 from everynoise_style_engine import Genre, PoleWeights
 from modular_styles_pipeline import (
-    HARD_MAX_CHARS, MODULES, _trim_passage, compound_black_hole, everynoise_substitution,
+    DEFAULT_CSV_PATH, HARD_MAX_CHARS, MODULES, _trim_passage, compound_black_hole, everynoise_substitution,
     run_pipeline,
 )
 
 
 class ModularStylesPipelineTests(unittest.TestCase):
+    def test_modular_pipeline_default_csv_is_bundled(self):
+        self.assertTrue(DEFAULT_CSV_PATH.is_file())
+
     def test_trim_passage_respects_normal_target(self):
         text = ("A sentence with several words. " * 80)
         trimmed, actions = _trim_passage(text, random.Random(9))
