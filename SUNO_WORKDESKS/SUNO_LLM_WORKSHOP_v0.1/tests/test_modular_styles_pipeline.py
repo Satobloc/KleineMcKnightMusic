@@ -122,6 +122,10 @@ class ModularStylesPipelineTests(unittest.TestCase):
             )
             self.assertEqual(manifest["eligible_modules"], [])
             self.assertEqual(manifest["execution_trace"], [])
+            chances = {name: 0.0 for name in MODULES}
+            chances["passage_replacement"] = 1.0
+            _, one_module = run_pipeline(corpus, csv_path, seed=3, module_chances=chances)
+            self.assertEqual(one_module["eligible_modules"], ["passage_replacement"])
 
 
 if __name__ == "__main__":
