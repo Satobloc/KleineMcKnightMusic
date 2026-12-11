@@ -53,6 +53,14 @@ class SongShapedLyricsTests(unittest.TestCase):
             self.assertLessEqual(len(song), 5000)
             self.assertEqual(manifest["requested_stanza_count"], 6)
             self.assertEqual(len(manifest["stanzas"]), 6)
+            self.assertTrue(all(
+                len(stanza["lines"]) == 4 and stanza["rhyme_scheme"] == "ABAB"
+                for stanza in manifest["stanzas"]
+            ))
+            self.assertNotEqual(
+                manifest["section_roles"]["chorus_stanza_number"],
+                manifest["section_roles"]["bridge_stanza_number"],
+            )
             self.assertEqual(manifest["actual_characters"], len(song))
             self.assertEqual(manifest["section_roles"]["chorus_stanza_number"], min(
                 range(1, 7), key=lambda n: manifest["stanzas"][n - 1]["total_characters"]
