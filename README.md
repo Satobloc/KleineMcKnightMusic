@@ -42,11 +42,11 @@ For chat-driven execution, use the issue command interface rather than asking th
    }
    ```
 3. The issue must be opened by the repository owner account `Satobloc`; other authors are rejected by the workflow guard.
-4. The workflow checks out the exact repository revision associated with the issue event, validates the request, runs the current `random_hopper_compiler.py`, and uses every immediate subdirectory of `corpus/` by default. No hopper allowlist or style triage is applied.
+4. The workflow checks out the exact repository revision associated with the issue event, validates the request, runs the current `random_hopper_compiler.py`, and uses every immediate subdirectory of `corpus/` except `NO-PULL_REF_HOPPER` by default. That directory's own README says it is not ordinarily pulled for prompt construction. No other hopper allowlist or style triage is applied. Add `"include_no_pull": true` to the issue JSON only when you explicitly want that reference hopper included.
 5. The workflow prints the complete Lyrics and Styles fields in separate log groups and uploads `lyrics_pull.txt`, `styles_pull.txt`, and `pull_manifest.json` as a seven-day artifact.
 6. Retrieve the artifact and/or job logs. Display the actual generated fields in the conversation; use the manifest for source provenance and run configuration.
 
-Optional reproducibility field: add `"seed": 20261211` to the JSON body. Omit it for a fresh random run. Character limits are bounded to 1–5,000 for Lyrics and 1–1,000 for Styles.
+Optional fields: add `"seed": 20261211` for a reproducible run, or `"include_no_pull": true` to opt in to `NO-PULL_REF_HOPPER`. Omit the seed for fresh randomness and omit `include_no_pull` for the normal source-defined default. Character limits are bounded to 1–5,000 for Lyrics and 1–1,000 for Styles.
 
 The command workflow is `.github/workflows/workbench-command.yml`. Its issue is the durable command/receipt; its artifact is generated output. It does not commit generated pulls or modify corpus sources. The separate `.github/workflows/hopper-compiler-trial.yml` remains a manual prototype-trial route, not the default chat command path.
 
