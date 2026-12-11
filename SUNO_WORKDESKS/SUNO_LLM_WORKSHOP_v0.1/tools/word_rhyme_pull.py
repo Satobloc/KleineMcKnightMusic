@@ -176,8 +176,11 @@ def main():
     parser.add_argument("--corpus", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--seed", type=int, required=True)
+    parser.add_argument("--stanza-count", type=int, default=6)
     parser.add_argument("--json-mode", choices=("structured", "raw"), default="structured")
     args = parser.parse_args()
+    if not 3 <= args.stanza_count <= 50:
+        parser.error("--stanza-count must be between 3 and 50")
 
     try:
         import cmudict
@@ -219,76 +222,123 @@ def main():
     shared = best["shared"]
     rng.shuffle(shared)
     selected_classes = shared[:2]
-    used = [set(), set()]
     stanza_records = []
     fallback = []
 
-    if len(selected_classes) == 2:
-        picked = []
-        for key in selected_classes:
-            pair = choose_pair(occurrences[0][key], occurrences[1][key],
-                               rng, used[0], used[1])
-            if pair:
-                picked.append((key, pair))
-        if len(picked) == 2:
-            pattern_name, lengths = stanza_lengths(rng)
-            # ABAB: A and B are distinct rhyme classes, each repeated across docs.
-            line_specs = [
-                (picked[0][0], picked[0][1][0], lengths[0], "A"),
-                (picked[1][0], picked[1][1][0], lengths[1], "B"),
-                (picked[0][0], picked[0][1][1], lengths[2], "A"),
-                (picked[1][0], picked[1][1][1], lengths[3], "B"),
-            ]
-            lines = []
-            trace = []
-            for index, (key, item, target, slot) in enumerate(line_specs, 1):
-                start, end = item["char_span"]
-                line = character_excerpt(item["text"], start, end, target)
-                lines.append(line)
-                trace.append({
-                    "line_number": index, "rhyme_slot": slot,
-                    "rhyme_word": item["word"], "rhyme_phonemes": list(key),
-                    "target_characters": target, "actual_characters": len(line),
-                    "source_field": item["source_field"],
-                    "source_char_span": item["char_span"],
+    for stanza_number in range(args.stanza_count):
+        stanza_used = [set(), set()]
+        if len(selected_classes) == 2:
+            picked = []
+            for key in selected_classes:
+                pair = choose_pair(occurrences[0][key], occurrences[1][key],
+                                   rng, stanza_used[0], stanza_used[1])
+                if pair:
+                    picked.append((key, pair))
+            if len(picked) == 2:
+                pattern_name, lengths = stanza_lengths(rng)
+                # ABAB: A and B are distinct rhyme classes, each paired across docs.
+                line_specs = [
+                    (picked[0][0], picked[0][1][0], lengths[0], "A"),
+                    (picked[1][0], picked[1][1][0], lengths[1], "B"),
+                    (picked[0][0], picked[0][1][1], lengths[2], "A"),
+                    (picked[1][0], picked[1][1][1], lengths[3], "B"),
+                ]
+                lines = []
+                trace = []
+                for index, (key, item, target, slot) in enumerate(line_specs, 1):
+                    start, end = item["char_span"]
+                    line = character_excerpt(item["text"], start, end, target)
+                    lines.append(line)
+                    trace.append({
+                        "line_number": index, "rhyme_slot": slot,
+                        "rhyme_word": item["word"], "rhyme_phonemes": list(key),
+                        "target_characters": target, "actual_characters": len(line),
+                        "source_field": item["source_field"],
+                        "source_char_span": item["char_span"],
+                    })
+                stanza_records.append({
+                    "stanza_number": stanza_number + 1,
+                    "pattern": pattern_name, "target_line_characters": lengths,
+                    "rhyme_scheme": "ABAB", "lines": lines, "line_trace": trace,
+                    "total_characters": sum(map(len, lines)),
                 })
-            stanza_records.append({
-                "pattern": pattern_name, "target_line_characters": lengths,
-                "rhyme_scheme": "ABAB", "lines": lines, "line_trace": trace,
-            })
-    else:
+                continue
+
+        fallback.append(
+            f"Stanza {stanza_number + 1}: fewer than two usable shared rhyme classes/pairs; "
+            "no unrelated prose was substituted."
+        )
+        # Keep the requested stanza count visible even when the corpus cannot
+        # supply a complete ABAB stanza.
         lines = []
-        if len(selected_classes) < 2:
-            fallback.append("Fewer than two shared cross-document rhyme classes were found.")
-        else:
-            fallback.append("Could not construct two distinct rhyme pairs.")
-        # No unrelated random prose fallback: return a clear partial/empty draft instead.
         for key in selected_classes:
             pair = choose_pair(occurrences[0][key], occurrences[1][key],
-                               rng, used[0], used[1])
+                               rng, stanza_used[0], stanza_used[1])
             if pair:
                 for item in pair:
                     start, end = item["char_span"]
                     lines.append(character_excerpt(item["text"], start, end,
                                                     rng.randint(32, 48)))
-        if lines:
-            stanza_records.append({
-                "pattern": "partial_rhyme_pairs", "rhyme_scheme": "paired",
-                "lines": lines, "line_trace": [],
-            })
+        stanza_records.append({
+            "stanza_number": stanza_number + 1,
+            "pattern": "partial_rhyme_pairs" if lines else "empty",
+            "rhyme_scheme": "paired" if lines else None,
+            "lines": lines, "line_trace": [],
+            "total_characters": sum(map(len, lines)),
+        })
+
+    # Derive section roles from the actual pulls, not their requested patterns.
+    nonempty = [i for i, stanza in enumerate(stanza_records) if stanza["lines"]]
+    if len(nonempty) < 3:
+        raise SystemExit(
+            "Need at least three non-empty stanzas to assign distinct chorus, "
+            "bridge, and verse roles; try another seed or increase the corpus."
+        )
+    chorus_index = min(nonempty, key=lambda i: (stanza_records[i]["total_characters"], i))
+    bridge_index = max(nonempty, key=lambda i: (stanza_records[i]["total_characters"], -i))
+    verse_indices = [i for i in nonempty if i not in {chorus_index, bridge_index}]
+
+    # Each arrangement uses every pulled stanza once, with the chorus repeated.
+    arrangements = [
+        ["V0", "C", "V1", "C", "V2", "V3", "B", "C"],
+        ["C", "V0", "C", "V1", "V2", "B", "C", "V3"],
+        ["V0", "V1", "C", "V2", "B", "C", "V3", "C"],
+        ["C", "V0", "V1", "C", "B", "V2", "V3", "C"],
+        ["V0", "C", "B", "C", "V1", "V2", "V3", "C"],
+        ["V0", "V1", "V2", "C", "V3", "B", "C"],
+    ]
+    # Trim templates to the number of verse stanzas while retaining section order.
+    arrangement = rng.choice(arrangements)
+    verse_count = len(verse_indices)
+    section_order = [token for token in arrangement
+                     if token in {"C", "B"} or int(token[1:]) < verse_count]
+    verse_cursor = 0
+    arranged_sections = []
+    for token in section_order:
+        if token == "C":
+            stanza_index, role = chorus_index, "Chorus"
+        elif token == "B":
+            stanza_index, role = bridge_index, "Bridge"
+        else:
+            stanza_index, role = verse_indices[int(token[1:])], "Verse"
+        arranged_sections.append({"role": role, "stanza_index": stanza_index})
+    section_order_names = [item["role"] for item in arranged_sections]
 
     args.out.mkdir(parents=True, exist_ok=True)
     rendered = []
-    for stanza_index, stanza in enumerate(stanza_records):
-        if stanza_index:
+    for section_number, section in enumerate(arranged_sections, 1):
+        if section_number > 1:
             rendered.append("")
+        stanza = stanza_records[section["stanza_index"]]
+        rendered.append(f"[{section['role'].upper()}]")
         rendered.extend(stanza["lines"])
-    (args.out / "pulls.txt").write_text("\n".join(rendered) + ("\n" if rendered else ""),
+    (args.out / "pulls.txt").write_text("\n".join(rendered) + "\n",
                                         encoding="utf-8")
 
     manifest = {
         "experiment": "cross_hopper_character_window_rhyme_stanza",
-        "algorithm_version": "0.2.0",
+        "algorithm_version": "0.3.0",
+        "requested_stanza_count": args.stanza_count,
         "seed": args.seed,
         "selected_hoppers": selected_hoppers,
         "selected_documents": [
@@ -323,6 +373,20 @@ def main():
         "selected_rhyme_classes": [list(key) for key in selected_classes],
         "random_document_pair_search_attempts": best["attempt"],
         "stanzas": stanza_records,
+        "section_roles": {
+            "chorus_stanza_number": chorus_index + 1,
+            "bridge_stanza_number": bridge_index + 1,
+            "verse_stanza_numbers": [i + 1 for i in verse_indices],
+            "selection_metric": "total characters across all lines in each stanza",
+        },
+        "arrangement": {
+            "section_order": section_order_names,
+            "sections": [
+                {"role": section["role"], "stanza_number": section["stanza_index"] + 1}
+                for section in arranged_sections
+            ],
+            "available_templates": arrangements,
+        },
         "fallback_notes": fallback,
         "limitations": [
             "Rhyme detection still requires recognizable words in cmudict; character-based extraction applies to the source window.",
@@ -337,6 +401,7 @@ def main():
         "documents": [doc["path"] for doc in docs],
         "shared_rhyme_classes": len(shared),
         "stanzas": len(stanza_records),
+        "arranged_sections": section_order_names,
         "output": str(args.out),
     }))
 
