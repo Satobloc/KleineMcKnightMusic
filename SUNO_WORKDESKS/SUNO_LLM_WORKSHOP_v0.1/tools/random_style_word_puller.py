@@ -157,7 +157,7 @@ def wrap_field(text: str, width: int = 105) -> str:
     """Insert hard line breaks at the visible-width limit without changing field content."""
     if width < 1:
         raise ValueError("width must be positive")
-    return "\\n".join(text[i:i + width] for i in range(0, len(text), width))
+    return "\n".join(text[i:i + width] for i in range(0, len(text), width))
 
 
 def main() -> None:
