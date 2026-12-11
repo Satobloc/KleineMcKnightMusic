@@ -1,54 +1,48 @@
-# Random Hopper Compiler
+# Song-Shaped Lyrics and Random Styles Pullers
 
-A deliberately rough first-pass prompt-mashup tool for the Suno workdesk.
+The Workbench's `hopper-trial` command runs two independent repository-side pullers. Their generated text files are the two requested fields; manifests are retained only as provenance artifacts.
 
-## Run
+## Lyrics
 
-From the repository root:
+`word_rhyme_pull.py` produces six raw four-line ABAB stanzas from randomly selected cross-hopper documents.
 
-```bash
-python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/random_hopper_compiler.py
-```
+- Rhyme classes are identified with the CMU Pronouncing Dictionary.
+- Each line is a randomized raw character window ending at a rhyme-bearing word. Source sentence, punctuation, and line boundaries do not stop the window.
+- All whitespace inside a line is collapsed to single spaces. No other wording cleanup is performed.
+- The four line lengths use a randomly selected roughly equal or patterned short/long distribution.
+- The shortest of the six stanzas is assigned Chorus; the longest is assigned Bridge.
+- A randomly selected song arrangement places the four remaining stanzas as verses and repeats the Chorus in the arrangement.
+- The single concatenated song-shaped field is limited to 5,000 characters.
 
-By default it reads every immediate subdirectory under `corpus/` as a hopper and writes:
-
-- `hopper_pulls/lyrics_pull.txt` (up to 5,000 characters)
-- `hopper_pulls/styles_pull.txt` (up to 1,000 characters)
-- `hopper_pulls/pull_manifest.json` (source paths, hopper counts, lengths, and truncation)
-
-Optional controls:
+Run from the repository root:
 
 ```bash
-python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/random_hopper_compiler.py --seed 20261114
-python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/random_hopper_compiler.py --include-no-pull
-python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/random_hopper_compiler.py --corpus ./corpus --out ./my_pull --lyrics-chars 5000 --styles-chars 1000
+python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/word_rhyme_pull.py \
+  --corpus corpus --out ./hopper_pulls --stanza-count 6 --max-chars 5000
 ```
 
-## Routing behavior
+Optional `--seed INTEGER` makes a run reproducible. Omit it for fresh randomness. The output is `pulls.txt`; the manifest records the six source stanzas, line lengths, section roles, arrangement, and exact character count.
 
-- Every immediate hopper directory is discovered automatically except `NO-PULL_REF_HOPPER`, whose own README says its contents are not ordinarily pulled for prompt construction. Use `--include-no-pull` to opt in explicitly. No other hopper allowlist is applied.
-- Genre and Structure pulls are strongly biased toward Styles (84%), but can land in Lyrics.
-- Lyrics and writing/content-oriented hoppers are strongly biased toward Lyrics. Other hoppers use mixed routing.
-- No hopper is exclusive to either field. If a preferred destination is already full, a pull can fill the other field.
-- Fragments are selected randomly without replacement within a run. A shared fragment is not inserted twice.
-- Fragments are concatenated with the literal divider `.` followed by a newline.
-- The character limits are ceilings. If the available material is insufficient, the script reports the shortfall rather than inventing text.
+## Styles
 
-Text-bearing files are split into paragraphs/rows/string values. Binary assets are not embedded; their filenames become short text fragments, while text sidecars and metadata remain eligible. Unsupported file types are ignored.
+`random_style_word_puller.py` selects documents whose filename or readable body contains whole-word `style`, `styles`, `genre`, or `genres`. It also explicitly includes the repository's Every Noise at Once / Everynoise documents. The no-pull reference hopper remains excluded.
 
-## Trial-run cautions
+- Samples are random contiguous spans of one or two words drawn from anywhere in each qualifying document.
+- Samples are concatenated into one field until it reaches 1,000 characters.
+- No genre classification, semantic interpretation, or prose cleanup is applied.
 
-This is a mashup generator, not a semantic editor. It does not try to repair grammar, preserve narrative continuity, remove contradictions, or make the result conventionally coherent. That is intentional for the first trial.
+Run:
 
-Outputs are written locally and should be treated as private working material. Do not commit generated pulls or redistribute excerpts without checking source rights and privacy. Use the manifest to trace surprising or useful fragments back to their source files.
+```bash
+python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/random_style_word_puller.py \
+  --corpus corpus --out ./hopper_pulls --max-chars 1000
+```
 
-The random seed makes a run reproducible against an unchanged corpus and script version.
+Optional `--seed INTEGER` makes the selection reproducible. The output is `styles.txt`; `styles_manifest.json` records source paths and the exact character count. PDF text extraction uses `pypdf`.
 
 ## Repository Workbench execution
 
-The chat-driven repository route is `.github/workflows/workbench-command.yml`. It accepts a GitHub Issue opened by `Satobloc` whose title begins `[workbench]` and whose body is a validated JSON command.
-
-Example issue body:
+The chat-driven route is `.github/workflows/workbench-command.yml`. Open a GitHub Issue titled with the `[workbench]` prefix and use this body:
 
 ```json
 {
@@ -58,13 +52,7 @@ Example issue body:
 }
 ```
 
-Add an integer `seed` to reproduce a run against the same source revision; omit it for fresh randomness. The workflow checks out the exact repository revision associated with the issue event and runs the compiler from that revision. The current command path uses the compiler's default corpus discovery: every immediate subdirectory of `corpus/` is eligible except `NO-PULL_REF_HOPPER`, whose own README says it is not ordinarily pulled for prompt construction. It does not impose another hopper allowlist or enable `--style-triage`. Add `"include_no_pull": true` to the issue JSON to opt into that hopper.
-
-Before compilation, the workflow checks Python syntax and the command-line interface, then runs the compiler's unit tests. It writes to a run-specific temporary directory, prints the complete Lyrics and Styles outputs in separate GitHub Actions log groups, and uploads those two files plus `pull_manifest.json` as a seven-day artifact. The manifest records the seed, hopper/fragment counts, per-field character totals, and source paths. Retrieve the job logs to display the fields directly; retrieve the artifact to inspect or preserve the complete files and manifest.
-
-This is the default run/collect/display path for chat-assisted compiler work. The issue records the command, the workflow run records execution, and the artifact contains generated output. The compiler does not commit generated pulls or alter corpus sources. Do not treat a successful run as creative evaluation; inspect the output and provenance separately.
-
-
+The workflow checks out the exact issue-event revision, installs `cmudict` and `pypdf`, checks both pullers, runs the Styles tests, generates both fields on the GitHub runner, prints only Styles, Lyrics, and the Lyrics character count in job logs, and uploads the text files plus manifests as a seven-day artifact. Generated pulls are not committed to the corpus.
 
 ## Prompt-residue interpretation prototype
 
