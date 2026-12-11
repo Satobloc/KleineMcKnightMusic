@@ -80,8 +80,11 @@ jobs:
           python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/word_rhyme_pull.py --help
           python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/random_style_word_puller.py --help
 
-      - name: Run Styles puller tests
+      - name: Run Lyrics and Styles puller tests
         run: |
+          python -m unittest discover \
+            -s SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tests \
+            -p "test_word_rhyme_pull.py" -v
           python -m unittest discover \
             -s SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tests \
             -p "test_random_style_word_puller.py" -v
