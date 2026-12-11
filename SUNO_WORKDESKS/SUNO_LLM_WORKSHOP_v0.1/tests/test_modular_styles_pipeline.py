@@ -9,7 +9,7 @@ TOOLS = Path(__file__).resolve().parents[1] / "tools"
 sys.path.insert(0, str(TOOLS))
 from everynoise_style_engine import Genre, PoleWeights
 from modular_styles_pipeline import (
-    HARD_MAX_CHARS, MODULES, _trim_passage, everynoise_substitution,
+    HARD_MAX_CHARS, MODULES, _trim_passage, compound_black_hole, everynoise_substitution,
     run_pipeline,
 )
 
@@ -33,6 +33,16 @@ class ModularStylesPipelineTests(unittest.TestCase):
         event = context["events"][-1]
         self.assertEqual(event["replaced_words"], 4)
         self.assertTrue(all(" " not in item["word"] for item in event["pulls"]))
+
+    def test_compound_black_hole_hollows_and_absorbs_boundary_characters(self):
+        context = {"events": []}
+        source = "left alpha beta gamma right"
+        result = compound_black_hole(source, context, random.Random(5))
+        self.assertNotEqual(result, source)
+        event = context["events"][-1]
+        self.assertEqual(event["module"], "compound_black_hole")
+        self.assertTrue(event["transformations"])
+        self.assertIn("absorbed_characters", event["transformations"][0])
 
     def test_explicit_module_runs_in_requested_order_on_main_pipeline(self):
         with tempfile.TemporaryDirectory() as tmp:
