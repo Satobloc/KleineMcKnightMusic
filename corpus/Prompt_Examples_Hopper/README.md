@@ -1,3 +1,5 @@
+# DON'T RUN CODE IN THE CONVERSATION UNLESS IT'S NECESSARY FOR BUILDING NEW ARCHIVE INFRASTRUCTURE. LET THE CODE RUN IN THE ARCHIVE; IF YOU DON'T KNOW HOW TO DO THAT, READ THE READMES.
+
 # Prompt Examples Hopper
 
 Intake for externally authored prompt examples, style strings, lyric markup, section tags, unusual syntax, negative/exclusion prompts, and prompt-revision histories.
