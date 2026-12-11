@@ -47,13 +47,15 @@ class EveryNoiseStyleEngineTests(unittest.TestCase):
     def test_opposing_poles_remain_independent(self):
         left = Genre("left", 0.0, 0.5)
         right = Genre("right", 1.0, 0.5)
-        balanced = _weights([left, right], PoleWeights())
+        neutral = _weights([left, right], PoleWeights(
+            atmospheric=0.0, bouncy=0.0, organic=0.0, mechanical=0.0
+        ))
         both_x_poles = _weights(
             [left, right],
             PoleWeights(atmospheric=1.0, bouncy=1.0, organic=0.0, mechanical=0.0),
         )
-        self.assertGreater(both_x_poles[0], balanced[0])
-        self.assertGreater(both_x_poles[1], balanced[1])
+        self.assertGreater(both_x_poles[0], neutral[0])
+        self.assertGreater(both_x_poles[1], neutral[1])
 
     def test_seed_reproduces_output_and_trace(self):
         genres = [Genre("alpha", 0.1, 0.1), Genre("beta", 0.9, 0.9)]
