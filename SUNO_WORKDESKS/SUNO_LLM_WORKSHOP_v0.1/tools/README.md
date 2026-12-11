@@ -20,12 +20,13 @@ Optional controls:
 
 ```bash
 python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/random_hopper_compiler.py --seed 20261114
+python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/random_hopper_compiler.py --include-no-pull
 python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/random_hopper_compiler.py --corpus ./corpus --out ./my_pull --lyrics-chars 5000 --styles-chars 1000
 ```
 
 ## Routing behavior
 
-- Every hopper directory is eligible. New hopper directories are discovered automatically.
+- Every immediate hopper directory is discovered automatically except `NO-PULL_REF_HOPPER`, whose own README says its contents are not ordinarily pulled for prompt construction. Use `--include-no-pull` to opt in explicitly. No other hopper allowlist is applied.
 - Genre and Structure pulls are strongly biased toward Styles (84%), but can land in Lyrics.
 - Lyrics and writing/content-oriented hoppers are strongly biased toward Lyrics. Other hoppers use mixed routing.
 - No hopper is exclusive to either field. If a preferred destination is already full, a pull can fill the other field.
@@ -57,9 +58,9 @@ Example issue body:
 }
 ```
 
-Add an integer `seed` to reproduce a run against the same source revision; omit it for fresh randomness. The workflow checks out the exact repository revision associated with the issue event and runs the compiler from that revision. The current command path uses the compiler's default corpus discovery: every immediate subdirectory of `corpus/` is eligible. It does not impose an extra hopper allowlist or enable `--style-triage`.
+Add an integer `seed` to reproduce a run against the same source revision; omit it for fresh randomness. The workflow checks out the exact repository revision associated with the issue event and runs the compiler from that revision. The current command path uses the compiler's default corpus discovery: every immediate subdirectory of `corpus/` is eligible except `NO-PULL_REF_HOPPER`, whose own README says it is not ordinarily pulled for prompt construction. It does not impose another hopper allowlist or enable `--style-triage`. Add `"include_no_pull": true` to the issue JSON to opt into that hopper.
 
-Before compilation, the workflow checks Python syntax and the command-line interface. It writes to a run-specific temporary directory, prints the complete Lyrics and Styles outputs in separate GitHub Actions log groups, and uploads those two files plus `pull_manifest.json` as a seven-day artifact. The manifest records the seed, hopper/fragment counts, per-field character totals, and source paths. Retrieve the job logs to display the fields directly; retrieve the artifact to inspect or preserve the complete files and manifest.
+Before compilation, the workflow checks Python syntax and the command-line interface, then runs the compiler's unit tests. It writes to a run-specific temporary directory, prints the complete Lyrics and Styles outputs in separate GitHub Actions log groups, and uploads those two files plus `pull_manifest.json` as a seven-day artifact. The manifest records the seed, hopper/fragment counts, per-field character totals, and source paths. Retrieve the job logs to display the fields directly; retrieve the artifact to inspect or preserve the complete files and manifest.
 
 This is the default run/collect/display path for chat-assisted compiler work. The issue records the command, the workflow run records execution, and the artifact contains generated output. The compiler does not commit generated pulls or alter corpus sources. Do not treat a successful run as creative evaluation; inspect the output and provenance separately.
 
