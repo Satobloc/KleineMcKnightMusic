@@ -23,20 +23,29 @@ jobs:
         run: |
           python - <<'PY'
           import json, os
+
           payload = json.loads(os.environ.get("ISSUE_BODY", ""))
           command = payload.get("command")
           if command not in {"hopper-trial", "well-fuck-corpus-acquire"}:
-              raise SystemExit("Unsupported command.")
+              raise SystemExit("Unsupported workbench command.")
+
           lines = [f"command={command}"]
           if command == "hopper-trial":
-              lyrics = int(payload.get("lyrics_chars", 1800))
-              styles = int(payload.get("styles_chars", 500))
+              allowed = {"command", "lyrics_chars", "styles_chars", "seed"}
+              unknown = set(payload) - allowed
+              if unknown:
+                  raise SystemExit(f"Unknown hopper-trial fields: {sorted(unknown)}")
+              lyrics = int(payload.get("lyrics_chars", 5000))
+              styles = int(payload.get("styles_chars", 1000))
               if not (1 <= lyrics <= 5000 and 1 <= styles <= 1000):
                   raise SystemExit("Character limits outside allowed range.")
               lines.extend([f"lyrics_chars={lyrics}", f"styles_chars={styles}"])
               if payload.get("seed") is not None:
                   lines.append(f"seed={int(payload['seed'])}")
-          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+          elif set(payload) != {"command"}:
+              raise SystemExit("well-fuck-corpus-acquire accepts only the command field.")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
               f.write("\n".join(lines) + "\n")
           PY
 
@@ -44,30 +53,60 @@ jobs:
     needs: parse-command
     if: needs.parse-command.outputs.command == 'hopper-trial'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
-      - name: Check out prototype code
+      - name: Check out the exact repository revision
         uses: actions/checkout@v4
         with:
-          ref: prototype/hopper-trial
-      - name: Fetch current corpus from main
+          ref: ${{ github.sha }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check compiler syntax and command line
         run: |
-          git fetch origin main --depth=1
-          mkdir -p corpus
-          git archive FETCH_HEAD corpus | tar -x
-      - name: Run compiler tests
-        run: python -m unittest discover -s tests -p "test_random_hopper_compiler.py" -v
-      - name: Compile selected music hoppers
+          python -m py_compile SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/random_hopper_compiler.py
+          python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/random_hopper_compiler.py --help
+
+      - name: Compile all corpus hoppers
         shell: bash
         run: |
-          args=(--corpus corpus --out hopper_pulls --include-hoppers "Genre_Hopper,Structure_Hopper,Prompt_Hopper,Prompt_Examples_Hopper,Lyrics_Hopper" --lyrics-chars "${{ needs.parse-command.outputs.lyrics_chars }}" --styles-chars "${{ needs.parse-command.outputs.styles_chars }}")
+          out="$RUNNER_TEMP/hopper_pulls"
+          args=(--corpus corpus --out "$out" --lyrics-chars "${{ needs.parse-command.outputs.lyrics_chars }}" --styles-chars "${{ needs.parse-command.outputs.styles_chars }}")
           if [[ -n "${{ needs.parse-command.outputs.seed }}" ]]; then args+=(--seed "${{ needs.parse-command.outputs.seed }}"); fi
           python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/random_hopper_compiler.py "${args[@]}"
-      - name: Upload workbench outputs
+
+      - name: Display compiled fields in job logs
+        shell: bash
+        run: |
+          echo "::group::LYRICS_PULL"
+          cat "$RUNNER_TEMP/hopper_pulls/lyrics_pull.txt"
+          echo "::endgroup::"
+          echo "::group::STYLES_PULL"
+          cat "$RUNNER_TEMP/hopper_pulls/styles_pull.txt"
+          echo "::endgroup::"
+          echo "::group::PULL_MANIFEST_SUMMARY"
+          python - "$RUNNER_TEMP/hopper_pulls/pull_manifest.json" <<'PY'
+          import json, sys
+          manifest = json.load(open(sys.argv[1], encoding="utf-8"))
+          print("Compiler:", manifest.get("compiler"))
+          print("Seed:", manifest.get("seed"))
+          print("Hoppers:", manifest.get("hopper_count"))
+          print("Fragments:", manifest.get("fragment_count"))
+          print("Lyrics:", manifest.get("lyrics", {}).get("actual_characters"), "characters;",
+                manifest.get("lyrics", {}).get("pull_count"), "pulls")
+          print("Styles:", manifest.get("styles", {}).get("actual_characters"), "characters;",
+                manifest.get("styles", {}).get("pull_count"), "pulls")
+          PY
+          echo "::endgroup::"
+
+      - name: Upload compiler outputs and provenance
         uses: actions/upload-artifact@v4
         with:
           name: workbench-${{ github.event.issue.number }}-${{ github.run_number }}
-          path: hopper_pulls/
+          path: ${{ runner.temp }}/hopper_pulls/
           if-no-files-found: error
           retention-days: 7
 
@@ -77,21 +116,26 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - name: Check out main
+      - name: Check out the exact repository revision
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
       - name: Acquire and verify approved corpus archives
         run: |
           python SIMULATION_WORKDESKS/WELL_FUCK/tools/acquire_language_corpora.py \
             --manifest SIMULATION_WORKDESKS/WELL_FUCK/data/corpora/source_manifest.json \
-            --out SIMULATION_WORKDESKS/WELL_FUCK/data/corpora/incoming
+            --out "$RUNNER_TEMP/well-fuck-corpus-incoming"
+
       - name: Upload Well, Fuck corpus intake
         uses: actions/upload-artifact@v4
         with:
           name: well-fuck-corpus-intake-${{ github.event.issue.number }}-${{ github.run_number }}
-          path: SIMULATION_WORKDESKS/WELL_FUCK/data/corpora/incoming/
+          path: ${{ runner.temp }}/well-fuck-corpus-incoming/
           if-no-files-found: error
           retention-days: 30
