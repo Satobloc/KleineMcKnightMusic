@@ -121,14 +121,7 @@ def everynoise_substitution(current: str, context: dict, rng: random.Random) -> 
     count = min(len(matches), max(1, round(len(matches) * percent)))
     chosen = set(rng.sample(range(len(matches)), count))
     words, trace = _noise_words(count, context, rng)
-    replacements = iter(words)
-    output = current
-    for i in reversed(range(len(matches))):
-        if i in chosen:
-            match = matches[i]
-            output = output[:match.start()] + next(reversed(list(replacements))) + output[match.end():]
-            # Build the actual mapping below in forward order for stable provenance.
-    # Reconstruct with ordered replacements; each chosen position gets one ENAO word.
+    # Reconstruct in source order; replacement words map to selected token positions.
     replacements_by_index = dict(zip(sorted(chosen), words))
     chunks, cursor = [], 0
     for i, match in enumerate(matches):
@@ -170,9 +163,11 @@ def affix_mutation(current: str, context: dict, rng: random.Random) -> str:
         output.append(current[cursor:match.start()])
         word = match.group()
         if i in chosen:
-            affix = rng.choice(prefixes if rng.random() < 0.5 else suffixes)
-            word = affix + word if affix in prefixes else word + affix
-            changed.append({"from": match.group(), "to": word})
+            use_prefix = rng.random() < 0.5
+            affix = rng.choice(prefixes if use_prefix else suffixes)
+            word = affix + word if use_prefix else word + affix
+            changed.append({"from": match.group(), "to": word, "affix": affix,
+                            "position": "prefix" if use_prefix else "suffix"})
         output.append(word)
         cursor = match.end()
     output.append(current[cursor:])
