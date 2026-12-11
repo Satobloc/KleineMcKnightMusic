@@ -1,3 +1,5 @@
+# DON'T RUN CODE IN THE CONVERSATION UNLESS IT'S NECESSARY FOR BUILDING NEW ARCHIVE INFRASTRUCTURE. LET THE CODE RUN IN THE ARCHIVE; IF YOU DON'T KNOW HOW TO DO THAT, READ THE READMES.
+
 # Conversation Notes & References
 
 Private working index for durable notes derived from music-workshop conversations. Raw exports remain source artifacts; these notes are navigation and continuity aids, not replacements for the underlying conversations.
