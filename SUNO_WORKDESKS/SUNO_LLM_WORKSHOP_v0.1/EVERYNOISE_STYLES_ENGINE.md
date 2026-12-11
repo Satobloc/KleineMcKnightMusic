@@ -1,70 +1,115 @@
-# Every Noise coordinate-aware Styles sampler
+# Every Noise coordinate-aware Styles engine
 
-The first Every Noise integration is implemented in
-`SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/everynoise_style_engine.py`.
-It consumes the source CSV as structured data rather than treating the genre names
-as an undifferentiated text document.
+The coordinate sampler is in
+\`tools/everynoise_style_engine.py\`. The composable prompt pipeline is in
+\`tools/modular_styles_pipeline.py\`.
 
-## Source data
+## Bundled source
 
-The source CSV is bundled at
-`corpus/Genre_Hopper/EveryNoise/enao-genres-latest.csv`. The `--csv` option
-can override this path. It retains these original columns:
+The original source CSV is bundled at
+\`corpus/Genre_Hopper/EveryNoise/enao-genres-latest.csv\`; the adjacent README
+records provenance. Its original columns are retained:
 
-`genre, preview_url, preview_track, color, top, left, font_size, run_date`
+\`genre, preview_url, preview_track, color, top, left, font_size, run_date\`
 
-The loader preserves those fields in the pull manifest and normalizes the map
-coordinates to 0–1. The current coordinate interpretation is left-to-right
-atmospheric-to-bouncy and top-to-bottom organic-to-mechanical, following the
-fork's map description. These are layout relationships, not formal taxonomy
-or scientific measurements.
+Coordinates are normalized to 0–1. The map is treated as a two-axis layout:
+left-to-right atmospheric-to-bouncy and top-to-bottom organic-to-mechanical.
+These are map relationships, not a formal taxonomy or scientific measurement.
 
-## Five independent controls
+## Five coordinate controls
 
-Each pole is an independent 0–1 weight. Raising a pole increases the selection
-weight of genres toward that pole; lowering it decreases that influence. Opposing
-poles do not automatically compensate for one another.
+The four pole weights are independent values from 0 to 1:
 
-- `--atmospheric`
-- `--bouncy`
-- `--organic`
-- `--mechanical`
+- \`--atmospheric\`
+- \`--bouncy\`
+- \`--organic\`
+- \`--mechanical\`
 
-`--proximity` is a separate 0–1 control for sequential pairing and placement:
+Raising either or both opposing poles increases the corresponding pole influence;
+there is no automatic compensation between them.
 
-- 0: random pairing, with no coordinate relationship preference.
-- 0.5: strongest preference for nearby genres.
-- 1: strongest preference for distant/opposed genres adjacent in the output.
-- Values between those points smoothly vary the preference.
+\`--proximity\` independently controls sequential pairing:
 
-The selection remains probabilistic at every setting. The engine uses both axes
-when calculating opposition, so a pair can contrast on one or both axes.
+- 0: random, no coordinate preference
+- 0.5: strongest nearby clustering
+- 1: strongest distant/oppositional pairing
+- intermediate values blend the preferences probabilistically
 
-## Run
+Every Noise source words are selected one word at a time. Multiword genre names
+are split into individual word candidates. The manifest traces each word to its
+genre and original source metadata.
 
-From the repository root, after placing the source CSV at the chosen path:
+## Modular pipeline
 
-```bash
-python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/everynoise_style_engine.py \
-  --csv path/to/enao-genres-latest.csv \
-  --count 40 \
-  --atmospheric 0.7 --bouncy 0.4 \
-  --organic 0.6 --mechanical 0.8 \
-  --proximity 0.85 \
-  --out ./hopper_pulls/everynoise
-```
+Run from the repository root:
 
-Omit `--seed` for fresh randomness; supply it for reproducible output.
-The engine writes `styles_everynoise.txt` and
-`styles_everynoise_manifest.json`. The text output is a sequence of individual
-genre-derived words. The manifest records each selected word, its parent genre,
-coordinates, and retained source metadata.
+\`\`\`bash
+python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/modular_styles_pipeline.py \\
+  --seed 42 \\
+  --atmospheric 0.7 --bouncy 0.4 --organic 0.6 --mechanical 0.8 \\
+  --proximity 0.85 \\
+  --substitution-min 0.10 --substitution-max 0.50 \\
+  --out ./hopper_pulls/modular
+\`\`\`
 
-## Current scope
+The pipeline first builds the ordinary random Styles passage using the existing
+Styles corpus puller, then independently rolls each module's activation chance.
+Default activation chances are deliberately independent and configurable:
 
-This is the coordinate-selection component, not yet the full modular transformation
-pipeline. It does not yet perform passage replacement, affix mutation,
-compound/black-hole transformations, Every Noise percentage substitution, or
-module scheduling. The standard Styles puller's 1,000-character limit is not
-changed by this standalone component. The source CSV must be supplied; it has
-not been copied into the corpus by this change.
+| Module | Default activation chance |
+|---|---:|
+| \`passage_replacement\` | 0.20 |
+| \`everynoise_only\` | 0.08 |
+| \`everynoise_substitution\` | 0.30 |
+| \`affix_mutation\` | 0.18 |
+| \`compound_black_hole\` | 0.20 |
+
+Set a chance explicitly with repeated \`--chance MODULE=VALUE\` arguments. A
+module explicitly named with \`--modules\` is guaranteed to run for that pull;
+other modules remain independently eligible by chance. Use \`--order\` to
+specify the order of named modules; eligible modules not named there are
+appended in shuffled order. \`--repeats N\` repeats the full eligible sequence.
+Modules execute sequentially and receive the prior module's output.
+
+### Module behavior
+
+- \`passage_replacement\`: randomly replaces the current passage with a corpus
+  paragraph or a character-bounded passage. Overlong paragraphs are reduced
+  toward 1,000 characters by randomized sentence removal and then word /
+  punctuation removal.
+- \`everynoise_only\`: replaces the current prompt with a fresh sequence of
+  single-word Every Noise pulls.
+- \`everynoise_substitution\`: replaces a random percentage of prompt words
+  (default range 10–50%) with single-word Every Noise pulls. This operation is
+  distinct from Every Noise-only mode.
+- \`affix_mutation\`: learns frequent short prefixes and suffixes from corpus
+  text and randomly attaches them to selected words.
+- \`compound_black_hole\`: randomly fuses adjacent words and hollows a central
+  vowel cluster, creating compact compound mutations.
+
+The coordinate controls affect Every Noise word selection, not whether a module
+activates. No module is required to meet a quota or balance another module.
+
+## Character policy and artifacts
+
+The ordinary target is 1,000 characters. Transformations may overflow by up to
+500 characters; the final output is hard-truncated at 1,500 characters. The
+manifest records pre-cap length and whether truncation occurred. Every Noise
+substitution and Every Noise-only pulls are word-based and are not individually
+clamped to the ordinary 1,000-character target; the final pipeline ceiling still
+applies to the assembled output.
+
+The pipeline writes:
+
+- \`styles.txt\`: the plain Styles prompt field
+- \`styles_manifest.json\`: initial and final material, module chances and
+  activation, execution order, per-module character counts, transformation
+  events, source references, coordinate controls, and cap/truncation record
+
+Use \`--seed\` to reproduce a run. Omit it for fresh randomness.
+
+## Scope boundary
+
+The standalone coordinate sampler remains available for direct word pulls.
+The modular pipeline composes it with the existing random Styles corpus puller;
+it does not replace the separate general hopper compiler workflow.
