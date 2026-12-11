@@ -70,48 +70,56 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Check compiler syntax and command line
+      - name: Install puller dependencies
+        run: python -m pip install cmudict pypdf
+
+      - name: Check puller syntax and command lines
         run: |
-          python -m py_compile SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/random_hopper_compiler.py
-          python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/random_hopper_compiler.py --help
+          python -m py_compile SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/word_rhyme_pull.py
+          python -m py_compile SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/random_style_word_puller.py
+          python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/word_rhyme_pull.py --help
+          python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/random_style_word_puller.py --help
 
-      - name: Run compiler tests
-        run: python -m unittest discover -s tests -p "test_random_hopper_compiler.py" -v
+      - name: Run Styles puller tests
+        run: |
+          python -m unittest discover \
+            -s SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tests \
+            -p "test_random_style_word_puller.py" -v
 
-      - name: Compile all eligible corpus hoppers
+      - name: Generate the six-stanza Lyrics field
         shell: bash
         run: |
           out="$RUNNER_TEMP/hopper_pulls"
-          args=(--corpus corpus --out "$out" --lyrics-chars "${{ needs.parse-command.outputs.lyrics_chars }}" --styles-chars "${{ needs.parse-command.outputs.styles_chars }}")
+          mkdir -p "$out"
+          args=(--corpus corpus --out "$out" --stanza-count 6 --max-chars 5000)
           if [[ -n "${{ needs.parse-command.outputs.seed }}" ]]; then args+=(--seed "${{ needs.parse-command.outputs.seed }}"); fi
-          if [[ "${{ needs.parse-command.outputs.include_no_pull }}" == "true" ]]; then args+=(--include-no-pull); fi
-          python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/random_hopper_compiler.py "${args[@]}"
+          python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/word_rhyme_pull.py "${args[@]}"
 
-      - name: Display compiled fields in job logs
+      - name: Generate the Styles field
         shell: bash
         run: |
-          echo "::group::LYRICS_PULL"
-          cat "$RUNNER_TEMP/hopper_pulls/lyrics_pull.txt"
-          echo "::endgroup::"
-          echo "::group::STYLES_PULL"
-          cat "$RUNNER_TEMP/hopper_pulls/styles_pull.txt"
-          echo "::endgroup::"
-          echo "::group::PULL_MANIFEST_SUMMARY"
-          python - "$RUNNER_TEMP/hopper_pulls/pull_manifest.json" <<'PY'
-          import json, sys
-          manifest = json.load(open(sys.argv[1], encoding="utf-8"))
-          print("Compiler:", manifest.get("compiler"))
-          print("Seed:", manifest.get("seed"))
-          print("Hoppers:", manifest.get("hopper_count"))
-          print("Fragments:", manifest.get("fragment_count"))
-          print("Lyrics:", manifest.get("lyrics", {}).get("actual_characters"), "characters;",
-                manifest.get("lyrics", {}).get("pull_count"), "pulls")
-          print("Styles:", manifest.get("styles", {}).get("actual_characters"), "characters;",
-                manifest.get("styles", {}).get("pull_count"), "pulls")
-          PY
-          echo "::endgroup::"
+          out="$RUNNER_TEMP/hopper_pulls"
+          args=(--corpus corpus --out "$out" --max-chars 1000)
+          if [[ -n "${{ needs.parse-command.outputs.seed }}" ]]; then args+=(--seed "${{ needs.parse-command.outputs.seed }}"); fi
+          python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/random_style_word_puller.py "${args[@]}"
 
-      - name: Upload compiler outputs and provenance
+      - name: Display only the two generated fields and Lyrics character count
+        shell: bash
+        run: |
+          echo "::group::Styles"
+          cat "$RUNNER_TEMP/hopper_pulls/styles.txt"
+          echo "::endgroup::"
+          echo "::group::Lyrics"
+          cat "$RUNNER_TEMP/hopper_pulls/pulls.txt"
+          echo "::endgroup::"
+          python - "$RUNNER_TEMP/hopper_pulls/pulls.txt" <<'PY'
+          from pathlib import Path
+          import sys
+          text = Path(sys.argv[1]).read_text(encoding="utf-8")
+          print(f"LYRICS_CHARACTERS={len(text)}")
+          PY
+
+      - name: Upload Lyrics, Styles, and provenance
         uses: actions/upload-artifact@v4
         with:
           name: workbench-${{ github.event.issue.number }}-${{ github.run_number }}
