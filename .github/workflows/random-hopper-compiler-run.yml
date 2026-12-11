@@ -1,0 +1,59 @@
+name: Random Hopper Compiler Run
+
+on:
+  push:
+    paths:
+      - "SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/requests/random_hopper_compiler_request.json"
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run prompt compiler
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          import subprocess
+          import sys
+
+          request_path = "SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/requests/random_hopper_compiler_request.json"
+          request = json.load(open(request_path, encoding="utf-8"))
+          args = [
+              sys.executable,
+              "SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/random_hopper_compiler.py",
+              "--corpus", "corpus",
+              "--out", "hopper_pulls",
+              "--lyrics-chars", str(request.get("lyrics_chars", 5000)),
+              "--styles-chars", str(request.get("styles_chars", 1000)),
+          ]
+          if request.get("style_triage", True):
+              args.append("--style-triage")
+          if request.get("seed") is not None:
+              args.extend(["--seed", str(request["seed"])])
+          subprocess.run(args, check=True)
+          PY
+      - name: Display compiled prompt in logs
+        shell: bash
+        run: |
+          echo "::group::LYRICS_PULL"
+          cat hopper_pulls/lyrics_pull.txt
+          echo "::endgroup::"
+          echo "::group::STYLES_PULL"
+          cat hopper_pulls/styles_pull.txt
+          echo "::endgroup::"
+      - name: Save compiler outputs and provenance
+        uses: actions/upload-artifact@v4
+        with:
+          name: random-hopper-compiler-${{ github.run_number }}
+          path: hopper_pulls/
+          if-no-files-found: error
+          retention-days: 7
