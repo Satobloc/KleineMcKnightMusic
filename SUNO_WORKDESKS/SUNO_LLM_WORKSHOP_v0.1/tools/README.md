@@ -210,3 +210,42 @@ python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/everynoise_style_engine.py \
 
 The source CSV is not bundled by this change; see the dedicated documentation
 for its expected fields and current implementation boundaries.
+
+
+## Modular Every Noise Styles transformation pipeline
+
+`modular_styles_pipeline.py` composes the ordinary Styles pull with independently
+activated transformations. Every Noise coordinate selection, the four pole
+weights, and proximity pairing remain independent of module activation.
+
+```bash
+python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/modular_styles_pipeline.py \
+  --seed 42 \
+  --atmospheric 0.7 --bouncy 0.4 --organic 0.6 --mechanical 0.8 \
+  --proximity 0.85 \
+  --substitution-min 0.10 --substitution-max 0.50 \
+  --out ./hopper_pulls/modular
+```
+
+Modules can be selected explicitly, sequenced, repeated, and assigned
+independent activation probabilities:
+
+```bash
+python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/modular_styles_pipeline.py \
+  --modules everynoise_substitution affix_mutation compound_black_hole \
+  --order everynoise_substitution compound_black_hole affix_mutation \
+  --repeats 2 --chance passage_replacement=0.15
+```
+
+Available modules: `passage_replacement`, `everynoise_only`,
+`everynoise_substitution`, `affix_mutation`, and `compound_black_hole`.
+The standard Styles target is 1,000 characters; the final output can overflow
+by up to 500 characters and is hard-capped at 1,500. The output directory
+contains `styles.txt` and a provenance-rich `styles_manifest.json`.
+See `EVERYNOISE_STYLES_ENGINE.md` for full behavior and controls.
+
+The focused Workbench test command is a `[workbench]` issue with body:
+
+```json
+{"command": "modular-styles-test"}
+```
