@@ -25,7 +25,7 @@ PDF_EXTENSION = ".pdf"
 SKIP_NAMES = {".ds_store", "thumbs.db", "desktop.ini"}
 EXCLUDED_HOPPERS = {"NO-PULL_REF_HOPPER"}
 MAX_FILE_BYTES = 25 * 1024 * 1024
-QUALIFY_RE = re.compile(r"\b(?:styles?|genres?)\b", re.IGNORECASE)
+QUALIFY_RE = re.compile(r"(?:styles|genre)", re.IGNORECASE)
 WORD_RE = re.compile(r"\b[\w]+(?:['’\-][\w]+)*\b", re.UNICODE)
 EVERYNOISE_NAMES = {"every noise at once.pdf", "everynoiseintro.pdf"}
 
