@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Randomly compile Suno lyrics/style prompts from every corpus hopper.
+"""Randomly compile Suno lyrics/style prompts from the corpus hoppers.
 
-The compiler treats each immediate subdirectory of corpus/ as a hopper, walks
-it recursively, extracts text-bearing fragments, and routes each random pull
-to Lyrics or Styles with hopper-specific (but deliberately non-exclusive)
-biases. Binary media are not embedded; text sidecars and descriptive metadata
-are eligible. Outputs are local working artifacts, not repository additions.
+The compiler discovers immediate subdirectories under corpus/, except the
+explicit NO-PULL_REF_HOPPER reference area unless --include-no-pull is set.
+It extracts text-bearing fragments and routes each random pull to Lyrics or
+Styles with hopper-specific (but deliberately non-exclusive) biases. Binary
+media are not embedded; text sidecars and descriptive metadata are eligible.
+Outputs are local working artifacts, not repository additions.
 """
 from __future__ import annotations
 
@@ -30,6 +31,7 @@ SKIP_NAMES = {
     ".ds_store", "thumbs.db", "desktop.ini",
 }
 MAX_FILE_BYTES = 25 * 1024 * 1024
+NO_PULL_HOPPERS = {"NO-PULL_REF_HOPPER"}
 
 # Probability that a pull from a hopper goes to Styles. The complement goes
 # to Lyrics. No hopper is exclusive to either destination.
@@ -156,15 +158,19 @@ def split_text(text: str, suffix: str) -> list[str]:
 
 
 def load_hoppers(
-    corpus: Path, style_triage: bool = False
+    corpus: Path, style_triage: bool = False, include_no_pull: bool = False
 ) -> tuple[dict[str, list[Fragment]], dict[str, object]]:
     if not corpus.is_dir():
         raise SystemExit(f"Corpus directory not found: {corpus}")
 
     hoppers: dict[str, list[Fragment]] = {}
+    excluded_hoppers = sorted(NO_PULL_HOPPERS) if not include_no_pull else []
     triage = {"enabled": style_triage, "matched_files": [], "unmatched_files": [],
-              "binary_files_not_scanned": []}
-    hopper_dirs = sorted(p for p in corpus.iterdir() if p.is_dir())
+              "binary_files_not_scanned": [], "excluded_hoppers": excluded_hoppers}
+    hopper_dirs = sorted(
+        p for p in corpus.iterdir()
+        if p.is_dir() and (include_no_pull or p.name not in NO_PULL_HOPPERS)
+    )
     if not hopper_dirs:
         raise SystemExit(f"No hopper directories found under: {corpus}")
 
@@ -290,6 +296,10 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=None,
                         help="Optional integer seed for reproducible pulls")
     parser.add_argument(
+        "--include-no-pull", action="store_true",
+        help="Explicitly include NO-PULL_REF_HOPPER, whose README says it is not ordinarily pulled."
+    )
+    parser.add_argument(
         "--style-triage", action="store_true",
         help="Before fragment selection, allow Styles pulls only from text documents "
              "containing the whole word 'genres' or 'styles' (case-insensitive). "
@@ -301,7 +311,11 @@ def main() -> None:
         raise SystemExit("Character limits must be positive integers.")
 
     rng = random.Random(args.seed)
-    hoppers, triage = load_hoppers(args.corpus, style_triage=args.style_triage)
+    hoppers, triage = load_hoppers(
+        args.corpus,
+        style_triage=args.style_triage,
+        include_no_pull=args.include_no_pull,
+    )
     if not hoppers:
         raise SystemExit("No eligible text fragments found in any hopper.")
 
@@ -320,6 +334,8 @@ def main() -> None:
         "hopper_count": len(hoppers),
         "fragment_count": sum(len(items) for items in hoppers.values()),
         "hoppers_loaded": {name: len(items) for name, items in sorted(hoppers.items())},
+        "excluded_hoppers": triage["excluded_hoppers"],
+        "include_no_pull": args.include_no_pull,
         "style_triage": {
             **triage,
             "matching_rule": "case-insensitive whole-word match for 'genres' or 'styles' "
