@@ -52,6 +52,35 @@ def _paragraphs(corpus: Path) -> list[tuple[str, str]]:
     return found
 
 
+def _black_hole_compact(value: str, rng: random.Random) -> str:
+    """Fuse two neighboring tokens, hollow a middle vowel cluster, and absorb edge chars."""
+    tokens = list(re.finditer(r"\S+", value))
+    if len(tokens) < 2:
+        return value
+    index = rng.randrange(len(tokens) - 1)
+    left, right = tokens[index], tokens[index + 1]
+    compound = left.group() + right.group()
+    vowels = list(re.finditer(r"[aeiouyAEIOUY]+", compound))
+    if vowels:
+        hollow = vowels[len(vowels) // 2]
+        compound = compound[:hollow.start()] + compound[hollow.end():]
+    prefix, suffix = value[:left.start()], value[right.end():]
+    previous, following = list(re.finditer(r"\S+", prefix)), list(re.finditer(r"\S+", suffix))
+    if previous:
+        prior = previous[-1]
+        if prior.end() == len(prefix.rstrip()) and prior.group():
+            char = prior.group()[-1]
+            prefix = prefix[:prior.end() - 1] + prefix[prior.end():]
+            compound = char + compound
+    if following:
+        nxt = following[0]
+        if nxt.start() == len(suffix) - len(suffix.lstrip()) and nxt.group():
+            char = nxt.group()[0]
+            suffix = suffix[:nxt.start()] + suffix[nxt.start() + 1:]
+            compound += char
+    return prefix + compound + suffix
+
+
 def _trim_passage(text: str, rng: random.Random) -> tuple[str, list[str]]:
     """Reduce an overlong paragraph to the normal target without fixed-order bias."""
     actions: list[str] = []
@@ -66,6 +95,12 @@ def _trim_passage(text: str, rng: random.Random) -> tuple[str, list[str]]:
         words = list(re.finditer(r"\S+", value))
         if not words:
             break
+        if len(words) > 2 and rng.random() < 0.30:
+            compacted = _black_hole_compact(value, rng)
+            if compacted != value:
+                value = compacted
+                actions.append("black_hole_compound_absorbed_adjacent_characters")
+                continue
         # Prefer removable whitespace/punctuation and shorter words, but randomize ties.
         ranked = sorted(range(len(words)), key=lambda i: (
             len(re.sub(r"\w", "", words[i].group())) == 0,
