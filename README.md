@@ -28,6 +28,29 @@ A new seed is a simple way to request a different randomized sample. The workflo
 
 [Open repository Actions](../../actions)
 
+### 2a. Run the lyrics/styles compiler through the Workbench
+
+For chat-driven execution, use the issue command interface rather than asking the user to navigate to a manual Actions form.
+
+1. Open a new GitHub Issue with a title beginning `[workbench]`.
+2. Put a JSON command in the issue body:
+   ```json
+   {
+     "command": "hopper-trial",
+     "lyrics_chars": 5000,
+     "styles_chars": 1000
+   }
+   ```
+3. The issue must be opened by the repository owner account `Satobloc`; other authors are rejected by the workflow guard.
+4. The workflow checks out the exact repository revision associated with the issue event, validates the request, runs the current `random_hopper_compiler.py`, and uses every immediate subdirectory of `corpus/` by default. No hopper allowlist or style triage is applied.
+5. The workflow prints the complete Lyrics and Styles fields in separate log groups and uploads `lyrics_pull.txt`, `styles_pull.txt`, and `pull_manifest.json` as a seven-day artifact.
+6. Retrieve the artifact and/or job logs. Display the actual generated fields in the conversation; use the manifest for source provenance and run configuration.
+
+Optional reproducibility field: add `"seed": 20261211` to the JSON body. Omit it for a fresh random run. Character limits are bounded to 1–5,000 for Lyrics and 1–1,000 for Styles.
+
+The command workflow is `.github/workflows/workbench-command.yml`. Its issue is the durable command/receipt; its artifact is generated output. It does not commit generated pulls or modify corpus sources. The separate `.github/workflows/hopper-compiler-trial.yml` remains a manual prototype-trial route, not the default chat command path.
+
+
 ### 3. Configure a hopper-pull request
 
 The request file currently uses this schema:
