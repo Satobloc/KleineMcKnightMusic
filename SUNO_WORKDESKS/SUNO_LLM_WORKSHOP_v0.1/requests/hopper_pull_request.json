@@ -1,6 +1,7 @@
 {
   "schema_version": 1,
   "operation": "document_pair_word_rhyme",
-  "seed": 202612111220,
-  "json_mode": "structured"
+  "seed": 202612111221,
+  "json_mode": "structured",
+  "stanza_count": 6
 }
