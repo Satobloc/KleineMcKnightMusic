@@ -116,15 +116,13 @@ def _choose_pairing(
     """proximity: 0=random, .5=nearby clustering, 1=oppositional pairing."""
     if previous is None or proximity == 0:
         return rng.choices(genres, weights=weights, k=1)[0]
-    # A triangular control: center favors neighbors; upper end favors opposites.
-    if proximity < 0.5:
-        target = 0.0
-        strength = proximity * 2
-    else:
-        target = 1.0
-        strength = (proximity - 0.5) * 2
+    # 0 is neutral; 0.5 is strongest clustering; 1 is strongest opposition.
+    target = max(0.0, (proximity - 0.5) * 2.0)
+    strength = min(1.0, proximity * 2.0)
     adjusted = [
-        weight * (0.05 + (1 - strength) + strength * max(0.02, 1 - abs(_opposition(previous, item) - target)))
+        weight * ((1 - strength) + strength * max(
+            0.02, 1 - abs(_opposition(previous, item) - target)
+        ))
         for item, weight in zip(genres, weights)
     ]
     return rng.choices(genres, weights=adjusted, k=1)[0]
