@@ -118,7 +118,9 @@ def everynoise_substitution(current: str, context: dict, rng: random.Random) -> 
         return current
     low, high = context["substitution_percent"]
     percent = rng.uniform(low, high)
-    count = min(len(matches), max(1, round(len(matches) * percent)))
+    count = min(len(matches), round(len(matches) * percent))
+    if percent > 0 and count == 0:
+        count = 1
     chosen = set(rng.sample(range(len(matches)), count))
     words, trace = _noise_words(count, context, rng)
     # Reconstruct in source order; replacement words map to selected token positions.
