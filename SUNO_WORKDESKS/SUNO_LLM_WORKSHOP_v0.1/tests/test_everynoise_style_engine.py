@@ -7,10 +7,14 @@ from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parents[1] / "tools"
 sys.path.insert(0, str(TOOLS))
-from everynoise_style_engine import Genre, PoleWeights, _weights, load_genres, pull_words
+from everynoise_style_engine import DEFAULT_CSV_PATH, Genre, PoleWeights, _weights, load_genres, pull_words
 
 
 class EveryNoiseStyleEngineTests(unittest.TestCase):
+    def test_bundled_csv_default_resolves_inside_repository(self):
+        self.assertTrue(DEFAULT_CSV_PATH.is_file())
+        self.assertEqual(DEFAULT_CSV_PATH.name, "enao-genres-latest.csv")
+
     def test_loads_coordinates_and_preserves_source_fields(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "genres.csv"
