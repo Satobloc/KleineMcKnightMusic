@@ -225,8 +225,12 @@ def main():
     shared = best["shared"]
     rng.shuffle(shared)
     selected_classes = shared[:2]
+    if len(selected_classes) != 2:
+        raise SystemExit(
+            "Could not find two distinct shared rhyme classes across the selected "
+            "documents; no non-ABAB fallback will be substituted."
+        )
     stanza_records = []
-    fallback = []
 
     for stanza_number in range(args.stanza_count):
         stanza_used = [set(), set()]
@@ -237,68 +241,48 @@ def main():
                                    rng, stanza_used[0], stanza_used[1])
                 if pair:
                     picked.append((key, pair))
-            if len(picked) == 2:
-                pattern_name, lengths = stanza_lengths(rng)
-                # ABAB: A and B are distinct rhyme classes, each paired across docs.
-                line_specs = [
-                    (picked[0][0], picked[0][1][0], lengths[0], "A"),
-                    (picked[1][0], picked[1][1][0], lengths[1], "B"),
-                    (picked[0][0], picked[0][1][1], lengths[2], "A"),
-                    (picked[1][0], picked[1][1][1], lengths[3], "B"),
-                ]
-                lines = []
-                trace = []
-                for index, (key, item, target, slot) in enumerate(line_specs, 1):
-                    start, end = item["char_span"]
-                    line = character_excerpt(item["text"], start, end, target)
-                    lines.append(line)
-                    trace.append({
-                        "line_number": index, "rhyme_slot": slot,
-                        "rhyme_word": item["word"], "rhyme_phonemes": list(key),
-                        "target_characters": target, "actual_characters": len(line),
-                        "source_field": item["source_field"],
-                        "source_char_span": item["char_span"],
-                    })
-                stanza_records.append({
-                    "stanza_number": stanza_number + 1,
-                    "pattern": pattern_name, "target_line_characters": lengths,
-                    "rhyme_scheme": "ABAB", "lines": lines, "line_trace": trace,
-                    "total_characters": sum(map(len, lines)),
+            if len(picked) != 2:
+                raise SystemExit(
+                    f"Could not build a complete ABAB stanza {stanza_number + 1}; "
+                    "no partial or unrelated fallback will be substituted."
+                )
+            pattern_name, lengths = stanza_lengths(rng)
+            # ABAB: A and B are distinct rhyme classes, each paired across docs.
+            line_specs = [
+                (picked[0][0], picked[0][1][0], lengths[0], "A"),
+                (picked[1][0], picked[1][1][0], lengths[1], "B"),
+                (picked[0][0], picked[0][1][1], lengths[2], "A"),
+                (picked[1][0], picked[1][1][1], lengths[3], "B"),
+            ]
+            lines = []
+            trace = []
+            for index, (key, item, target, slot) in enumerate(line_specs, 1):
+                start, end = item["char_span"]
+                line = character_excerpt(item["text"], start, end, target)
+                lines.append(line)
+                trace.append({
+                    "line_number": index, "rhyme_slot": slot,
+                    "rhyme_word": item["word"], "rhyme_phonemes": list(key),
+                    "target_characters": target, "actual_characters": len(line),
+                    "source_field": item["source_field"],
+                    "source_char_span": item["char_span"],
                 })
-                continue
-
-        fallback.append(
-            f"Stanza {stanza_number + 1}: fewer than two usable shared rhyme classes/pairs; "
-            "no unrelated prose was substituted."
-        )
-        # Keep the requested stanza count visible even when the corpus cannot
-        # supply a complete ABAB stanza.
-        lines = []
-        for key in selected_classes:
-            pair = choose_pair(occurrences[0][key], occurrences[1][key],
-                               rng, stanza_used[0], stanza_used[1])
-            if pair:
-                for item in pair:
-                    start, end = item["char_span"]
-                    lines.append(character_excerpt(item["text"], start, end,
-                                                    rng.randint(32, 48)))
-        stanza_records.append({
-            "stanza_number": stanza_number + 1,
-            "pattern": "partial_rhyme_pairs" if lines else "empty",
-            "rhyme_scheme": "paired" if lines else None,
-            "lines": lines, "line_trace": [],
-            "total_characters": sum(map(len, lines)),
-        })
+            stanza_records.append({
+                "stanza_number": stanza_number + 1,
+                "pattern": pattern_name, "target_line_characters": lengths,
+                "rhyme_scheme": "ABAB", "lines": lines, "line_trace": trace,
+                "total_characters": sum(map(len, lines)),
+            })
 
     # Derive section roles from the actual pulls, not their requested patterns.
     nonempty = [i for i, stanza in enumerate(stanza_records) if stanza["lines"]]
-    if len(nonempty) < 3:
-        raise SystemExit(
-            "Need at least three non-empty stanzas to assign distinct chorus, "
-            "bridge, and verse roles; try another seed or increase the corpus."
-        )
+    if len(nonempty) != args.stanza_count:
+        raise SystemExit("Exactly six complete ABAB stanzas are required.")
     chorus_index = min(nonempty, key=lambda i: (stanza_records[i]["total_characters"], i))
-    bridge_index = max(nonempty, key=lambda i: (stanza_records[i]["total_characters"], -i))
+    bridge_index = max(
+        (i for i in nonempty if i != chorus_index),
+        key=lambda i: (stanza_records[i]["total_characters"], -i),
+    )
     verse_indices = [i for i in nonempty if i not in {chorus_index, bridge_index}]
 
     # Each arrangement uses every pulled stanza once, with the chorus repeated.
@@ -397,7 +381,7 @@ def main():
             ],
             "available_templates": arrangements,
         },
-        "fallback_notes": fallback,
+        "fallback_notes": [],
         "limitations": [
             "Rhyme detection still requires recognizable words in cmudict; character-based extraction applies to the source window.",
             "Only the first CMU pronunciation variant is used.",
