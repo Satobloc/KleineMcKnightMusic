@@ -83,7 +83,7 @@ def load_documents(corpus: Path) -> tuple[list[Document], dict[str, list[str]]]:
                 skipped["oversized"].append(rel)
                 continue
             text = read_document(path, suffix)
-        except (OSError, UnicodeError, ValueError, ImportError) as exc:
+        except Exception as exc:
             print(f"SKIP unreadable {rel}: {exc}", file=sys.stderr)
             skipped["unreadable"].append(rel)
             continue
