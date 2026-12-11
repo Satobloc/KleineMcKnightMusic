@@ -75,8 +75,8 @@ Modules execute sequentially and receive the prior module's output.
 
 - \`passage_replacement\`: randomly replaces the current passage with a corpus
   paragraph or a character-bounded passage. Overlong paragraphs are reduced
-  toward 1,000 characters by randomized sentence removal and then word /
-  punctuation removal.
+  toward 1,000 characters by randomized sentence removal, probabilistic compound /
+  black-hole compaction, and then word / punctuation removal.
 - \`everynoise_only\`: replaces the current prompt with a fresh sequence of
   single-word Every Noise pulls.
 - \`everynoise_substitution\`: replaces a random percentage of prompt words
