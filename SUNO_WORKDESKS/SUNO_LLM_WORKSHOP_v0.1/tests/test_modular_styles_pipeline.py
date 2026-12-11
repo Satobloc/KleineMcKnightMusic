@@ -9,12 +9,20 @@ TOOLS = Path(__file__).resolve().parents[1] / "tools"
 sys.path.insert(0, str(TOOLS))
 from everynoise_style_engine import Genre, PoleWeights
 from modular_styles_pipeline import (
-    DEFAULT_CSV_PATH, HARD_MAX_CHARS, MODULES, _affixes, _black_hole_compact, _trim_passage, compound_black_hole, everynoise_substitution,
+    DEFAULT_CSV_PATH, HARD_MAX_CHARS, MODULES, _affixes, _black_hole_compact, _trim_passage, compound_black_hole, enforce_final_ceiling, everynoise_substitution,
     run_pipeline,
 )
 
 
 class ModularStylesPipelineTests(unittest.TestCase):
+    def test_final_output_is_truncated_only_above_1500_characters(self):
+        under, under_truncated = enforce_final_ceiling("x" * 1500)
+        over, over_truncated = enforce_final_ceiling("x" * 1700)
+        self.assertEqual(len(under), 1500)
+        self.assertFalse(under_truncated)
+        self.assertEqual(len(over), HARD_MAX_CHARS)
+        self.assertTrue(over_truncated)
+
     def test_modular_pipeline_default_csv_is_bundled(self):
         self.assertTrue(DEFAULT_CSV_PATH.is_file())
 
