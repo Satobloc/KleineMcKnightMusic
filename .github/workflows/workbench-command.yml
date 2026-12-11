@@ -89,9 +89,7 @@ jobs:
           python -m unittest discover \
             -s SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tests \
             -p "test_random_style_word_puller.py" -v
-          python -m unittest discover \\
-            -s SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tests \\
-            -p "test_everynoise_style_engine.py" -v
+          python -m unittest discover -s SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tests -p "test_everynoise_style_engine.py" -v
 
       - name: Generate the six-stanza Lyrics field
         shell: bash
