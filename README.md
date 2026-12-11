@@ -42,8 +42,8 @@ For chat-driven execution, open a GitHub Issue with a title beginning `[workbenc
 
 The repository-owner authorization guard requires the issue author to be `Satobloc`. The workflow checks out the exact issue-event revision, installs `cmudict` and `pypdf`, and runs two separate pullers on the GitHub runner:
 
-- **Lyrics:** six four-line ABAB stanzas from random character windows ending at CMU-rhyming words. Sentence and source-line boundaries are ignored; whitespace inside each line is flattened. Line lengths use random equal or patterned variation. The shortest stanza is the Chorus, the longest is the Bridge, and a randomly chosen song arrangement places the verses and repeats the Chorus. One concatenated song-shaped field, maximum 5,000 characters.
-- **Styles:** documents whose filename or readable body contains `style(s)` or `genre(s)`, plus the Every Noise at Once / Everynoise documents. Random contiguous one- or two-word samples are concatenated into one field, maximum 1,000 characters.
+- **Lyrics:** six four-line stanzas from random character windows ending at CMU-rhyming words. Each stanza uses a different two-rhyme scheme (ABAB, AABB, ABBA, BAAB, BABA, or BBAA), with all six schemes used once per run. Sentence and source-line boundaries are ignored; whitespace inside each line is flattened. Line lengths use random equal or patterned variation. The shortest stanza is the Chorus, the longest is the Bridge, and a randomly chosen song arrangement places the verses and repeats the Chorus. One concatenated song-shaped field, maximum 5,000 characters.
+- **Styles:** documents whose filename or readable body contains `style(s)` or `genre(s)`, plus the Every Noise at Once / Everynoise documents. Random contiguous one- or two-word samples are concatenated into one continuous line, with source line breaks collapsed to spaces, maximum 1,000 characters.
 
 No editorial cleanup, semantic classification, or content filtering is performed beyond the specified source qualification and structural forcing. The workflow prints only the Styles field, Lyrics field, and actual Lyrics character count in the job logs. It uploads both text files and their provenance manifests as a seven-day artifact. Generated pulls are not committed to corpus sources.
 
@@ -139,7 +139,7 @@ Check each workflow file for its trigger, inputs, permissions, and outputs befor
 - Preserve provenance. Use the generated manifest to trace output back to source documents and fields.
 - Do not silently exclude metadata, explanatory prose, labels, notes, or other text categories. If text is in an eligible source, it may contribute to a pull unless the user specifies a filter.
 - For the word-rhyme puller, rhyme detection is phonetic/lexical, while excerpt extraction is character-based: take a raw character window ending at the rhyme-bearing word, without stopping at word, sentence, punctuation, underscore, line, or divider boundaries. Flatten whitespace to a single line.
-- The word-rhyme sampler pairs rhyme classes in an ABAB stanza pattern. Its draft line lengths are randomized; chorus and bridge roles are assigned from the shortest and longest pulled stanzas, respectively.
+- The word-rhyme sampler uses a different two-rhyme scheme in each stanza (all six four-line schemes are used once per six-stanza run). Its draft line lengths are randomized; chorus and bridge roles are assigned from the shortest and longest pulled stanzas, respectively.
 
 ### Make changes deliberately
 
