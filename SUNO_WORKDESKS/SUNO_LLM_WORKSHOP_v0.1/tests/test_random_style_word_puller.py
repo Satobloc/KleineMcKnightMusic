@@ -57,6 +57,15 @@ class RandomStyleWordPullerTests(unittest.TestCase):
             docs, _ = load_documents(root)
             self.assertEqual(docs, [])
 
+    def test_samples_collapse_all_source_line_breaks_and_whitespace(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "styles.txt").write_text("Styles\nfrom\tseveral  lines", encoding="utf-8")
+            docs, _ = load_documents(root)
+            sample = __import__("random_style_word_puller").sample_document(docs[0], __import__("random").Random(2))
+            self.assertNotIn("\\n", sample)
+            self.assertNotIn("\\r", sample)
+
     def test_output_fills_character_budget_with_one_or_two_word_samples(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
