@@ -319,7 +319,7 @@ def run_pipeline(
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--corpus", type=Path, default=Path("corpus"))
-    parser.add_argument("--csv", type=Path, default=Path(__file__).resolve().parents[4] /
+    parser.add_argument("--csv", type=Path, default=Path(__file__).resolve().parents[3] /
                         "corpus/Genre_Hopper/EveryNoise/enao-genres-latest.csv")
     parser.add_argument("--out", type=Path, default=Path("modular_styles"))
     parser.add_argument("--seed", type=int)
