@@ -1,6 +1,7 @@
 import importlib.util
 import tempfile
 import unittest
+import sys
 from pathlib import Path
 
 MODULE_PATH = (
@@ -12,6 +13,7 @@ MODULE_PATH = (
 )
 SPEC = importlib.util.spec_from_file_location("random_hopper_compiler", MODULE_PATH)
 compiler = importlib.util.module_from_spec(SPEC)
+sys.modules[SPEC.name] = compiler
 SPEC.loader.exec_module(compiler)
 
 
