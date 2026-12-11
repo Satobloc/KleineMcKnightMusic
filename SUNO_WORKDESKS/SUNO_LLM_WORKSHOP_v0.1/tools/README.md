@@ -189,3 +189,24 @@ The runner rejects unknown keys and invalid/out-of-range values. `per_hopper` is
 To run another sample, change the request (a new seed is useful) and commit it again. Changes to scripts or corpus files alone do not launch a pull; an explicit request-file change is required.
 
 This execution layer borrows only generic archive-operational practices: request-file triggering, bounded validated inputs, exact source revision capture, isolated generated outputs, artifact delivery, and provenance manifests. It does not import SAT/H(s)H scientific premises, theory-development methods, symbols, or theory authority.
+
+
+## Every Noise coordinate-aware Styles sampler
+
+The structured Every Noise sampler is documented in
+`../EVERYNOISE_STYLES_ENGINE.md`. It preserves map coordinates and source
+metadata, provides independent atmospheric, bouncy, organic, and mechanical
+weights, and uses a fifth proximity control to favor nearby clustering or
+oppositional adjacency. It emits individual words and a provenance manifest.
+
+Run it with a supplied Every Noise CSV:
+
+```bash
+python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/everynoise_style_engine.py \
+  --csv path/to/enao-genres-latest.csv --count 40 \
+  --atmospheric 0.5 --bouncy 0.5 --organic 0.5 --mechanical 0.5 \
+  --proximity 0.5 --out ./hopper_pulls/everynoise
+```
+
+The source CSV is not bundled by this change; see the dedicated documentation
+for its expected fields and current implementation boundaries.
