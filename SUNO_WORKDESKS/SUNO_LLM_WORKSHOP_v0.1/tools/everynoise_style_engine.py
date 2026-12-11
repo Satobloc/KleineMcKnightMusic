@@ -94,12 +94,13 @@ def _weights(genres: Sequence[Genre], poles: PoleWeights) -> list[float]:
     poles.validate()
     weights = []
     for genre in genres:
-        # Independent multiplicative controls: opposite poles never auto-compensate.
-        score = 1.0
-        score *= 0.15 + 1.85 * poles.atmospheric * _affinity(genre.x, "atmospheric")
-        score *= 0.15 + 1.85 * poles.bouncy * _affinity(genre.x, "bouncy")
-        score *= 0.15 + 1.85 * poles.organic * _affinity(genre.y, "organic")
-        score *= 0.15 + 1.85 * poles.mechanical * _affinity(genre.y, "mechanical")
+        # Additive pole influences stay independent: raising both opposing
+        # poles increases the likelihood of both ends rather than favoring the center.
+        score = 0.05
+        score += poles.atmospheric * _affinity(genre.x, "atmospheric")
+        score += poles.bouncy * _affinity(genre.x, "bouncy")
+        score += poles.organic * _affinity(genre.y, "organic")
+        score += poles.mechanical * _affinity(genre.y, "mechanical")
         weights.append(score)
     return weights
 
