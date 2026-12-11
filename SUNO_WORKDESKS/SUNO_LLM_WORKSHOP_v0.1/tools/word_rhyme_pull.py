@@ -24,6 +24,7 @@ MAX_BYTES = 25 * 1024 * 1024
 WORD_RE = re.compile(r"[A-Za-z]+(?:['’-][A-Za-z]+)*")
 VOWELS = {"AA", "AE", "AH", "AO", "AW", "AY", "EH", "ER", "EY",
           "IH", "IY", "OW", "OY", "UH", "UW"}
+RHYME_SCHEMES = ("ABAB", "AABB", "ABBA", "BAAB", "BABA", "BBAA")
 
 
 def json_string_segments(value, path="$"):
@@ -231,6 +232,8 @@ def main():
             "documents; no non-ABAB fallback will be substituted."
         )
     stanza_records = []
+    # Use each two-rhyme four-line scheme once per six-stanza run.
+    stanza_schemes = rng.sample(RHYME_SCHEMES, k=args.stanza_count)
 
     for stanza_number in range(args.stanza_count):
         stanza_used = [set(), set()]
@@ -247,13 +250,21 @@ def main():
                     "no partial or unrelated fallback will be substituted."
                 )
             pattern_name, lengths = stanza_lengths(rng)
-            # ABAB: A and B are distinct rhyme classes, each paired across docs.
-            line_specs = [
-                (picked[0][0], picked[0][1][0], lengths[0], "A"),
-                (picked[1][0], picked[1][1][0], lengths[1], "B"),
-                (picked[0][0], picked[0][1][1], lengths[2], "A"),
-                (picked[1][0], picked[1][1][1], lengths[3], "B"),
-            ]
+            # A and B are separate rhyme classes; each has two occurrences,
+            # paired across the two selected documents. Arrange them according
+            # to this stanza's independently selected four-line scheme.
+            rhyme_pairs = {
+                "A": (picked[0][0], picked[0][1]),
+                "B": (picked[1][0], picked[1][1]),
+            }
+            scheme = stanza_schemes[stanza_number]
+            pair_offsets = {"A": 0, "B": 0}
+            line_specs = []
+            for slot, target in zip(scheme, lengths):
+                key, pair = rhyme_pairs[slot]
+                item = pair[pair_offsets[slot]]
+                pair_offsets[slot] += 1
+                line_specs.append((key, item, target, slot))
             lines = []
             trace = []
             for index, (key, item, target, slot) in enumerate(line_specs, 1):
@@ -270,14 +281,14 @@ def main():
             stanza_records.append({
                 "stanza_number": stanza_number + 1,
                 "pattern": pattern_name, "target_line_characters": lengths,
-                "rhyme_scheme": "ABAB", "lines": lines, "line_trace": trace,
+                "rhyme_scheme": scheme, "lines": lines, "line_trace": trace,
                 "total_characters": sum(map(len, lines)),
             })
 
     # Derive section roles from the actual pulls, not their requested patterns.
     nonempty = [i for i, stanza in enumerate(stanza_records) if stanza["lines"]]
     if len(nonempty) != args.stanza_count:
-        raise SystemExit("Exactly six complete ABAB stanzas are required.")
+        raise SystemExit("Exactly six complete four-line, two-rhyme stanzas are required.")
     chorus_index = min(nonempty, key=lambda i: (stanza_records[i]["total_characters"], i))
     bridge_index = max(
         (i for i in nonempty if i != chorus_index),
@@ -329,7 +340,8 @@ def main():
 
     manifest = {
         "experiment": "cross_hopper_character_window_rhyme_stanza",
-        "algorithm_version": "0.3.0",
+        "algorithm_version": "0.4.0",
+        "stanza_rhyme_schemes": stanza_schemes,
         "requested_stanza_count": args.stanza_count,
         "max_characters": args.max_chars,
         "actual_characters": len(song_text),
@@ -354,8 +366,9 @@ def main():
             "line, punctuation, underscore, or other dividers; whitespace flattened"
         ),
         "stanza_method": (
-            "four short song-length lines in ABAB order; A and B are separate rhyme "
-            "classes, each paired across the two selected documents"
+            "four short song-length lines; each stanza uses a distinct randomized "
+            "two-rhyme scheme from ABAB, AABB, ABBA, BAAB, BABA, and BBAA; "
+            "A and B are separate rhyme classes, each paired across the two documents"
         ),
         "length_patterns": [
             "equal", "alternating_short_long", "alternating_long_short",
@@ -385,6 +398,7 @@ def main():
         "limitations": [
             "Rhyme detection still requires recognizable words in cmudict; character-based extraction applies to the source window.",
             "Only the first CMU pronunciation variant is used.",
+            "Each six-stanza run uses all six supported two-rhyme schemes exactly once."
             "If fewer than two shared rhyme classes are found, output is a partial paired draft or empty, not unrelated random filler.",
         ],
     }
