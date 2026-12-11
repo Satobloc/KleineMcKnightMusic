@@ -109,6 +109,7 @@ Check each workflow file for its trigger, inputs, permissions, and outputs befor
 
 - For computational or generation tasks with a repository workflow, initiate the GitHub Actions workflow and let the repository runner do the work.
 - Retrieve and inspect the resulting artifacts. Do not recreate the generator, run expensive processing in the chat session, or move computation into an unrelated local environment.
+- **Run, collect, display in a code window, with commentary if useful.** This is the default delivery sequence for generated text and code outputs: execute the task in the repository, collect the resulting artifact, and present the actual result in a code window in the conversation. Commentary is optional, brief, and separate from the output. Do not substitute instructions for the user to run the workflow themselves when the task can be carried through.
 - Keep conversation output focused on the requested result. Provide code, logs, and implementation details only when they are relevant to a requested change or diagnosis.
 
 ### Source material and excerpts
