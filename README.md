@@ -16,6 +16,8 @@ The project brings together formal musical modeling, musical knowledge, generati
 
 ## Start here
 
+- [TASKHEAD — Core Grammar & Reserved Sets](TASKHEAD.md): shared workflow grammar for intent, followthrough, continuity, cursors, checkpoints, pointers, and reusable notation.
+
 - [Toolbox inventory](docs/TOOLBOX.md)
 - [Toolbox registry](toolbox/registry.yaml)
 - [Source manifest](toolbox/source_manifest.yaml)
