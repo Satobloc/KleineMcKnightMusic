@@ -153,6 +153,13 @@ def build_report(
     return output, stats
 
 
+def wrap_field(text: str, width: int = 105) -> str:
+    """Insert hard line breaks at the visible-width limit without changing field content."""
+    if width < 1:
+        raise ValueError("width must be positive")
+    return "\\n".join(text[i:i + width] for i in range(0, len(text), width))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Build a random one/two-word Styles field from style/genre documents."
@@ -169,7 +176,7 @@ def main() -> None:
     output, stats = build_report(documents, args.max_chars, rng)
     stats.update({"seed": args.seed, "corpus": str(args.corpus), "skipped_files": skipped})
     args.out.mkdir(parents=True, exist_ok=True)
-    (args.out / "styles.txt").write_text(output, encoding="utf-8")
+    (args.out / "styles.txt").write_text(wrap_field(output, 105), encoding="utf-8")
     (args.out / "styles_manifest.json").write_text(
         json.dumps(stats, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
