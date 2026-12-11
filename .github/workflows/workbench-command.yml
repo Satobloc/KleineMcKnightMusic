@@ -17,6 +17,17 @@ jobs:
       styles_chars: ${{ steps.parse.outputs.styles_chars }}
       seed: ${{ steps.parse.outputs.seed }}
       include_no_pull: ${{ steps.parse.outputs.include_no_pull }}
+      modules: ${{ steps.parse.outputs.modules }}
+      module_order: ${{ steps.parse.outputs.module_order }}
+      repeats: ${{ steps.parse.outputs.repeats }}
+      atmospheric: ${{ steps.parse.outputs.atmospheric }}
+      bouncy: ${{ steps.parse.outputs.bouncy }}
+      organic: ${{ steps.parse.outputs.organic }}
+      mechanical: ${{ steps.parse.outputs.mechanical }}
+      proximity: ${{ steps.parse.outputs.proximity }}
+      substitution_min: ${{ steps.parse.outputs.substitution_min }}
+      substitution_max: ${{ steps.parse.outputs.substitution_max }}
+      chances: ${{ steps.parse.outputs.chances }}
     steps:
       - id: parse
         env:
@@ -27,7 +38,7 @@ jobs:
 
           payload = json.loads(os.environ.get("ISSUE_BODY", ""))
           command = payload.get("command")
-          if command not in {"hopper-trial", "well-fuck-corpus-acquire", "modular-styles-test"}:
+          if command not in {"hopper-trial", "well-fuck-corpus-acquire", "modular-styles-test", "modular-styles"}:
               raise SystemExit("Unsupported workbench command.")
 
           lines = [f"command={command}"]
@@ -47,6 +58,49 @@ jobs:
               lines.append(f"include_no_pull={str(include_no_pull).lower()}")
               if payload.get("seed") is not None:
                   lines.append(f"seed={int(payload['seed'])}")
+          elif command == "modular-styles":
+              allowed = {"command", "seed", "modules", "order", "repeats", "atmospheric",
+                         "bouncy", "organic", "mechanical", "proximity",
+                         "substitution_min", "substitution_max", "chances"}
+              unknown = set(payload) - allowed
+              if unknown:
+                  raise SystemExit(f"Unknown modular-styles fields: {sorted(unknown)}")
+              known = {"passage_replacement", "everynoise_only", "everynoise_substitution",
+                       "affix_mutation", "compound_black_hole"}
+              modules = payload.get("modules", [])
+              order = payload.get("order", [])
+              if not isinstance(modules, list) or not set(modules) <= known:
+                  raise SystemExit("modules must be a list of known module names.")
+              if not isinstance(order, list) or not set(order) <= known or len(order) != len(set(order)):
+                  raise SystemExit("order must be a unique list of known module names.")
+              repeats = int(payload.get("repeats", 1))
+              if not 1 <= repeats <= 10:
+                  raise SystemExit("repeats must be between 1 and 10.")
+              values = {key: float(payload.get(key, default)) for key, default in {
+                  "atmospheric": 0.5, "bouncy": 0.5, "organic": 0.5,
+                  "mechanical": 0.5, "proximity": 0.5,
+                  "substitution_min": 0.10, "substitution_max": 0.50}.items()}
+              if any(not 0 <= values[k] <= 1 for k in values):
+                  raise SystemExit("coordinate and substitution controls must be between 0 and 1.")
+              if values["substitution_min"] > values["substitution_max"]:
+                  raise SystemExit("substitution_min must not exceed substitution_max.")
+              chances = payload.get("chances", {})
+              if not isinstance(chances, dict) or not set(chances) <= known:
+                  raise SystemExit("chances must map known module names to probabilities.")
+              if any(not 0 <= float(v) <= 1 for v in chances.values()):
+                  raise SystemExit("module chances must be between 0 and 1.")
+              lines.extend([
+                  "modules=" + " ".join(modules), "module_order=" + " ".join(order),
+                  f"repeats={repeats}",
+                  f"atmospheric={values['atmospheric']}", f"bouncy={values['bouncy']}",
+                  f"organic={values['organic']}", f"mechanical={values['mechanical']}",
+                  f"proximity={values['proximity']}",
+                  f"substitution_min={values['substitution_min']}",
+                  f"substitution_max={values['substitution_max']}",
+                  "chances=" + " ".join(f"{k}={float(v)}" for k, v in chances.items()),
+              ])
+              if payload.get("seed") is not None:
+                  lines.append(f"seed={int(payload['seed'])}")
           elif set(payload) != {"command"}:
               raise SystemExit("well-fuck-corpus-acquire accepts only the command field.")
 
@@ -54,6 +108,52 @@ jobs:
               f.write("\n".join(lines) + "\n")
           PY
 
+
+
+  run-modular-styles:
+    needs: parse-command
+    if: needs.parse-command.outputs.command == 'modular-styles'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the exact repository revision
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install text extraction dependency
+        run: python -m pip install pypdf
+      - name: Run modular Styles pipeline
+        shell: bash
+        run: |
+          out="$RUNNER_TEMP/modular_styles"
+          args=(--corpus corpus --out "$out"
+            --atmospheric "${{ needs.parse-command.outputs.atmospheric }}"
+            --bouncy "${{ needs.parse-command.outputs.bouncy }}"
+            --organic "${{ needs.parse-command.outputs.organic }}"
+            --mechanical "${{ needs.parse-command.outputs.mechanical }}"
+            --proximity "${{ needs.parse-command.outputs.proximity }}"
+            --substitution-min "${{ needs.parse-command.outputs.substitution_min }}"
+            --substitution-max "${{ needs.parse-command.outputs.substitution_max }}"
+            --repeats "${{ needs.parse-command.outputs.repeats }}")
+          if [[ -n "${{ needs.parse-command.outputs.seed }}" ]]; then args+=(--seed "${{ needs.parse-command.outputs.seed }}"); fi
+          if [[ -n "${{ needs.parse-command.outputs.modules }}" ]]; then args+=(--modules ${{ needs.parse-command.outputs.modules }}); fi
+          if [[ -n "${{ needs.parse-command.outputs.module_order }}" ]]; then args+=(--order ${{ needs.parse-command.outputs.module_order }}); fi
+          for pair in ${{ needs.parse-command.outputs.chances }}; do args+=(--chance "$pair"); done
+          python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/modular_styles_pipeline.py "${args[@]}"
+          echo "::group::Styles"
+          cat "$out/styles.txt"
+          echo "::endgroup::"
+      - name: Upload Styles and provenance
+        uses: actions/upload-artifact@v4
+        with:
+          name: modular-styles-${{ github.event.issue.number }}-${{ github.run_number }}
+          path: ${{ runner.temp }}/modular_styles/
+          if-no-files-found: error
+          retention-days: 7
 
   run-modular-styles-tests:
     needs: parse-command
