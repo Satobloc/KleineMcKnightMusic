@@ -21,7 +21,7 @@ SAMPLER = WORKSHOP_ROOT / "tools" / "rhyme_association_pull.py"
 SYLLABLE_SAMPLER = WORKSHOP_ROOT / "tools" / "syllable_overlap_pull.py"
 WORD_SAMPLER = WORKSHOP_ROOT / "tools" / "word_rhyme_pull.py"
 ALLOWED_KEYS = {
-    "schema_version", "operation", "per_hopper", "volume_mix",
+    "schema_version", "operation", "per_hopper", "stanza_count", "volume_mix",
     "seed", "rhyme_rate", "no_rhyme", "json_mode",
 }
 
@@ -64,6 +64,7 @@ def main() -> None:
     rhyme_rate = request.get("rhyme_rate", 0.65)
     no_rhyme = request.get("no_rhyme", False)
     json_mode = request.get("json_mode", "structured")
+    stanza_count = request.get("stanza_count", 6)
 
     if isinstance(per_hopper, bool) or not isinstance(per_hopper, int) or not 1 <= per_hopper <= 500:
         fail("per_hopper must be an integer from 1 to 500")
@@ -73,6 +74,8 @@ def main() -> None:
         fail("rhyme_rate must be a number from 0 to 1")
     if seed is not None and (isinstance(seed, bool) or not isinstance(seed, int)):
         fail("seed must be an integer or null")
+    if isinstance(stanza_count, bool) or not isinstance(stanza_count, int) or not 3 <= stanza_count <= 50:
+        fail("stanza_count must be an integer from 3 to 50")
     if not isinstance(no_rhyme, bool):
         fail("no_rhyme must be true or false")
     if json_mode not in {"structured", "raw"}:
@@ -87,7 +90,7 @@ def main() -> None:
     if operation == "document_pair_word_rhyme":
         if seed is None:
             fail("document_pair_word_rhyme requires an explicit integer seed")
-        cmd = [sys.executable, str(WORD_SAMPLER), "--corpus", str(corpus), "--out", str(out), "--seed", str(seed), "--json-mode", json_mode]
+        cmd = [sys.executable, str(WORD_SAMPLER), "--corpus", str(corpus), "--out", str(out), "--seed", str(seed), "--json-mode", json_mode, "--stanza-count", str(stanza_count)]
     elif operation == "document_pair_syllable_rhyme":
         if seed is None:
             fail("document_pair_syllable_rhyme requires an explicit integer seed")
