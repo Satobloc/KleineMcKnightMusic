@@ -1,0 +1,89 @@
+import csv
+import random
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+TOOLS = Path(__file__).resolve().parents[1] / "tools"
+sys.path.insert(0, str(TOOLS))
+from everynoise_style_engine import Genre, PoleWeights
+from modular_styles_pipeline import (
+    HARD_MAX_CHARS, MODULES, _trim_passage, everynoise_substitution,
+    run_pipeline,
+)
+
+
+class ModularStylesPipelineTests(unittest.TestCase):
+    def test_trim_passage_respects_normal_target(self):
+        text = ("A sentence with several words. " * 80)
+        trimmed, actions = _trim_passage(text, random.Random(9))
+        self.assertLessEqual(len(trimmed), 1000)
+        self.assertTrue(actions)
+
+    def test_substitution_replaces_words_with_single_noise_tokens(self):
+        context = {
+            "substitution_percent": (1.0, 1.0),
+            "genres": [Genre("dream pop", 0.2, 0.2), Genre("industrial techno", 0.8, 0.8)],
+            "poles": PoleWeights(), "proximity": 0.5, "events": [],
+        }
+        result = everynoise_substitution("one two three four", context, random.Random(2))
+        self.assertEqual(len(result.split()), 4)
+        self.assertNotEqual(result, "one two three four")
+        event = context["events"][-1]
+        self.assertEqual(event["replaced_words"], 4)
+        self.assertTrue(all(" " not in item["word"] for item in event["pulls"]))
+
+    def test_explicit_module_runs_in_requested_order_on_main_pipeline(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            corpus = root / "corpus"
+            corpus.mkdir()
+            (corpus / "styles.txt").write_text(
+                "styles genre dream pop ambient electronic\n\n"
+                + ("A long paragraph of musical styles and genres. " * 30),
+                encoding="utf-8",
+            )
+            csv_path = root / "genres.csv"
+            with csv_path.open("w", newline="", encoding="utf-8") as handle:
+                writer = csv.DictWriter(handle, fieldnames=[
+                    "genre", "preview_url", "preview_track", "color",
+                    "top", "left", "font_size", "run_date"
+                ])
+                writer.writeheader()
+                writer.writerow({"genre": "dream pop", "top": "10px", "left": "10px"})
+                writer.writerow({"genre": "industrial techno", "top": "90px", "left": "90px"})
+            output, manifest = run_pipeline(
+                corpus, csv_path, seed=17, selected_modules=["everynoise_only"],
+                order=["everynoise_only"],
+                module_chances={name: 0.0 for name in MODULES},
+            )
+            self.assertTrue(output)
+            self.assertEqual(manifest["execution_order"], ["everynoise_only"])
+            self.assertEqual(manifest["module_events"][0]["module"], "everynoise_only")
+            self.assertLessEqual(len(output), HARD_MAX_CHARS)
+
+    def test_activation_probabilities_are_independent_and_configurable(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            corpus = root / "corpus"
+            corpus.mkdir()
+            (corpus / "styles.txt").write_text("styles genre ambient pop", encoding="utf-8")
+            csv_path = root / "genres.csv"
+            with csv_path.open("w", newline="", encoding="utf-8") as handle:
+                writer = csv.DictWriter(handle, fieldnames=[
+                    "genre", "preview_url", "preview_track", "color",
+                    "top", "left", "font_size", "run_date"
+                ])
+                writer.writeheader()
+                writer.writerow({"genre": "ambient", "top": "0", "left": "0"})
+            _, manifest = run_pipeline(
+                corpus, csv_path, seed=3,
+                module_chances={name: 0.0 for name in MODULES},
+            )
+            self.assertEqual(manifest["eligible_modules"], [])
+            self.assertEqual(manifest["execution_trace"], [])
+
+
+if __name__ == "__main__":
+    unittest.main()
