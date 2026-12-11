@@ -16,6 +16,7 @@ jobs:
       lyrics_chars: ${{ steps.parse.outputs.lyrics_chars }}
       styles_chars: ${{ steps.parse.outputs.styles_chars }}
       seed: ${{ steps.parse.outputs.seed }}
+      include_no_pull: ${{ steps.parse.outputs.include_no_pull }}
     steps:
       - id: parse
         env:
@@ -31,7 +32,7 @@ jobs:
 
           lines = [f"command={command}"]
           if command == "hopper-trial":
-              allowed = {"command", "lyrics_chars", "styles_chars", "seed"}
+              allowed = {"command", "lyrics_chars", "styles_chars", "seed", "include_no_pull"}
               unknown = set(payload) - allowed
               if unknown:
                   raise SystemExit(f"Unknown hopper-trial fields: {sorted(unknown)}")
@@ -40,6 +41,10 @@ jobs:
               if not (1 <= lyrics <= 5000 and 1 <= styles <= 1000):
                   raise SystemExit("Character limits outside allowed range.")
               lines.extend([f"lyrics_chars={lyrics}", f"styles_chars={styles}"])
+              include_no_pull = payload.get("include_no_pull", False)
+              if not isinstance(include_no_pull, bool):
+                  raise SystemExit("include_no_pull must be true or false.")
+              lines.append(f"include_no_pull={str(include_no_pull).lower()}")
               if payload.get("seed") is not None:
                   lines.append(f"seed={int(payload['seed'])}")
           elif set(payload) != {"command"}:
@@ -70,12 +75,16 @@ jobs:
           python -m py_compile SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/random_hopper_compiler.py
           python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/random_hopper_compiler.py --help
 
-      - name: Compile all corpus hoppers
+      - name: Run compiler tests
+        run: python -m unittest discover -s tests -p "test_random_hopper_compiler.py" -v
+
+      - name: Compile all eligible corpus hoppers
         shell: bash
         run: |
           out="$RUNNER_TEMP/hopper_pulls"
           args=(--corpus corpus --out "$out" --lyrics-chars "${{ needs.parse-command.outputs.lyrics_chars }}" --styles-chars "${{ needs.parse-command.outputs.styles_chars }}")
           if [[ -n "${{ needs.parse-command.outputs.seed }}" ]]; then args+=(--seed "${{ needs.parse-command.outputs.seed }}"); fi
+          if [[ "${{ needs.parse-command.outputs.include_no_pull }}" == "true" ]]; then args+=(--include-no-pull); fi
           python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/random_hopper_compiler.py "${args[@]}"
 
       - name: Display compiled fields in job logs
