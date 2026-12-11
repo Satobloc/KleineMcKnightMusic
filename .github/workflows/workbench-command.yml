@@ -77,6 +77,7 @@ jobs:
         run: |
           python -m py_compile SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/word_rhyme_pull.py
           python -m py_compile SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/random_style_word_puller.py
+          python -m py_compile SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/everynoise_style_engine.py
           python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/word_rhyme_pull.py --help
           python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/random_style_word_puller.py --help
 
@@ -88,6 +89,7 @@ jobs:
           python -m unittest discover \
             -s SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tests \
             -p "test_random_style_word_puller.py" -v
+          python -m unittest discover -s SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tests -p "test_everynoise_style_engine.py" -v
 
       - name: Generate the six-stanza Lyrics field
         shell: bash
