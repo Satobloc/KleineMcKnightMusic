@@ -181,18 +181,22 @@ def everynoise_substitution(current: str, context: dict, rng: random.Random) -> 
 
 
 def _affixes(corpus: Path) -> tuple[list[str], list[str]]:
-    counts: Counter[str] = Counter()
+    prefix_counts: Counter[str] = Counter()
+    suffix_counts: Counter[str] = Counter()
     for p in corpus.rglob("*"):
         if p.is_file() and p.suffix.lower() in {".txt", ".md", ".markdown", ".rst", ".csv"}:
             try:
-                text = p.read_text(encoding="utf-8-sig")
-            except (OSError, UnicodeError):
+                if p.stat().st_size > 2 * 1024 * 1024:
+                    continue
+                text = p.read_text(encoding="utf-8-sig", errors="ignore")
+            except OSError:
                 continue
             for word in _tokens(text.lower()):
                 if len(word) >= 6:
-                    counts.update((word[:2], word[:3], word[-2:], word[-3:]))
-    prefixes = [a for a, n in counts.items() if len(a) in (2, 3) and n >= 3]
-    suffixes = [a for a, n in counts.items() if len(a) in (2, 3) and n >= 3]
+                    prefix_counts.update((word[:2], word[:3]))
+                    suffix_counts.update((word[-2:], word[-3:]))
+    prefixes = [a for a, n in prefix_counts.items() if n >= 3]
+    suffixes = [a for a, n in suffix_counts.items() if n >= 3]
     return prefixes or ["neo", "hyper", "post"], suffixes or ["core", "wave", "punk"]
 
 
