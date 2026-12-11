@@ -175,12 +175,15 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--corpus", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--seed", type=int, required=True)
+    parser.add_argument("--seed", type=int, default=None, help="Optional reproducibility seed; omitted means fresh randomness")
     parser.add_argument("--stanza-count", type=int, default=6)
+    parser.add_argument("--max-chars", type=int, default=5000)
     parser.add_argument("--json-mode", choices=("structured", "raw"), default="structured")
     args = parser.parse_args()
-    if not 3 <= args.stanza_count <= 50:
-        parser.error("--stanza-count must be between 3 and 50")
+    if args.stanza_count != 6:
+        parser.error("--stanza-count is fixed at 6")
+    if not 1 <= args.max_chars <= 5000:
+        parser.error("--max-chars must be between 1 and 5000")
 
     try:
         import cmudict
@@ -332,13 +335,20 @@ def main():
         stanza = stanza_records[section["stanza_index"]]
         rendered.append(f"[{section['role'].upper()}]")
         rendered.extend(stanza["lines"])
-    (args.out / "pulls.txt").write_text("\n".join(rendered) + "\n",
-                                        encoding="utf-8")
+    song_text = "\n".join(rendered)
+    if len(song_text) > args.max_chars:
+        raise SystemExit(
+            f"Song-shaped output is {len(song_text)} characters, above the "
+            f"{args.max_chars}-character limit."
+        )
+    (args.out / "pulls.txt").write_text(song_text, encoding="utf-8")
 
     manifest = {
         "experiment": "cross_hopper_character_window_rhyme_stanza",
         "algorithm_version": "0.3.0",
         "requested_stanza_count": args.stanza_count,
+        "max_characters": args.max_chars,
+        "actual_characters": len(song_text),
         "seed": args.seed,
         "selected_hoppers": selected_hoppers,
         "selected_documents": [
