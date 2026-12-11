@@ -27,11 +27,9 @@ class SongShapedLyricsTests(unittest.TestCase):
             self.assertEqual(len(lengths), 4)
             self.assertTrue(all(27 <= length <= 64 for length in lengths))
 
-    def test_six_distinct_two_rhyme_schemes_are_available(self):
-        self.assertEqual(set(word_rhyme_pull.RHYME_SCHEMES), {
-            "ABAB", "AABB", "ABBA", "BAAB", "BABA", "BBAA"
-        })
-        self.assertEqual(len(set(word_rhyme_pull.RHYME_SCHEMES)), 6)
+    def test_every_stanza_uses_abab_and_requires_unique_rhyme_pairs(self):
+        self.assertEqual(word_rhyme_pull.RHYME_SCHEME, "ABAB")
+        self.assertEqual(word_rhyme_pull.RHYME_CLASSES_REQUIRED, 12)
 
     def test_full_run_creates_six_stanzas_and_song_arrangement_under_limit(self):
         try:
@@ -43,8 +41,8 @@ class SongShapedLyricsTests(unittest.TestCase):
             corpus = root / "corpus"
             out = root / "out"
             for hopper, text in (
-                ("A_Hopper", "light night bright sight day say way play " * 80),
-                ("B_Hopper", "night light sight bright say day play way " * 80),
+                ("A_Hopper", "light night bright sight day say way play cat hat dog log blue shoe rain train book look car star tree bee moon soon fire higher cold bold heart start ring sing " * 80),
+                ("B_Hopper", "night light sight bright say day play way hat cat log dog shoe blue train rain look book star car bee tree soon moon higher fire bold start heart sing ring cold " * 80),
             ):
                 folder = corpus / hopper
                 folder.mkdir(parents=True)
@@ -61,8 +59,9 @@ class SongShapedLyricsTests(unittest.TestCase):
             self.assertEqual(len(manifest["stanzas"]), 6)
             schemes = [stanza["rhyme_scheme"] for stanza in manifest["stanzas"]]
             self.assertTrue(all(len(stanza["lines"]) == 4 for stanza in manifest["stanzas"]))
-            self.assertEqual(len(set(schemes)), 6)
-            self.assertEqual(set(schemes), set(word_rhyme_pull.RHYME_SCHEMES))
+            self.assertEqual(set(schemes), {"ABAB"})
+            rhyme_pairs = [tuple(stanza["line_trace"][i]["rhyme_phonemes"]) for stanza in manifest["stanzas"] for i in (0, 1)]
+            self.assertEqual(len(set(rhyme_pairs)), 12)
             self.assertNotEqual(
                 manifest["section_roles"]["chorus_stanza_number"],
                 manifest["section_roles"]["bridge_stanza_number"],
