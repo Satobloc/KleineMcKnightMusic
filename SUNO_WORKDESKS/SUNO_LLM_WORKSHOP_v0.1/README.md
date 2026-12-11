@@ -1,3 +1,5 @@
+# DON'T RUN CODE IN THE CONVERSATION UNLESS IT'S NECESSARY FOR BUILDING NEW ARCHIVE INFRASTRUCTURE. LET THE CODE RUN IN THE ARCHIVE; IF YOU DON'T KNOW HOW TO DO THAT, READ THE READMES.
+
 # SUNO LLM WORKSHOP v0.1
 
 Purpose: build, break, test, hear, and revise conceptual song systems for Suno without mistaking prompt notation for a deterministic programming language.
