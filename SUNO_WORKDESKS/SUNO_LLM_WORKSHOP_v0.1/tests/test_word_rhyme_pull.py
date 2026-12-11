@@ -27,6 +27,12 @@ class SongShapedLyricsTests(unittest.TestCase):
             self.assertEqual(len(lengths), 4)
             self.assertTrue(all(27 <= length <= 64 for length in lengths))
 
+    def test_six_distinct_two_rhyme_schemes_are_available(self):
+        self.assertEqual(set(word_rhyme_pull.RHYME_SCHEMES), {
+            "ABAB", "AABB", "ABBA", "BAAB", "BABA", "BBAA"
+        })
+        self.assertEqual(len(set(word_rhyme_pull.RHYME_SCHEMES)), 6)
+
     def test_full_run_creates_six_stanzas_and_song_arrangement_under_limit(self):
         try:
             import cmudict  # noqa: F401
@@ -53,10 +59,10 @@ class SongShapedLyricsTests(unittest.TestCase):
             self.assertLessEqual(len(song), 5000)
             self.assertEqual(manifest["requested_stanza_count"], 6)
             self.assertEqual(len(manifest["stanzas"]), 6)
-            self.assertTrue(all(
-                len(stanza["lines"]) == 4 and stanza["rhyme_scheme"] == "ABAB"
-                for stanza in manifest["stanzas"]
-            ))
+            schemes = [stanza["rhyme_scheme"] for stanza in manifest["stanzas"]]
+            self.assertTrue(all(len(stanza["lines"]) == 4 for stanza in manifest["stanzas"]))
+            self.assertEqual(len(set(schemes)), 6)
+            self.assertEqual(set(schemes), set(word_rhyme_pull.RHYME_SCHEMES))
             self.assertNotEqual(
                 manifest["section_roles"]["chorus_stanza_number"],
                 manifest["section_roles"]["bridge_stanza_number"],
