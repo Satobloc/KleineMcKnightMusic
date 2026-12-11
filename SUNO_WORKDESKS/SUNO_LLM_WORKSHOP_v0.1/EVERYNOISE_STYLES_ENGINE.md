@@ -84,8 +84,8 @@ Modules execute sequentially and receive the prior module's output.
   distinct from Every Noise-only mode.
 - \`affix_mutation\`: learns frequent short prefixes and suffixes from corpus
   text and randomly attaches them to selected words.
-- \`compound_black_hole\`: randomly fuses adjacent words and hollows a central
-  vowel cluster, creating compact compound mutations.
+- \`compound_black_hole\`: randomly fuses adjacent words, hollows a central vowel cluster, and draws
+  boundary characters from neighboring words into the compound.
 
 The coordinate controls affect Every Noise word selection, not whether a module
 activates. No module is required to meet a quota or balance another module.
