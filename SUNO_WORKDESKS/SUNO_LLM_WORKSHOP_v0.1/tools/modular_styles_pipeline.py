@@ -1,0 +1,337 @@
+#!/usr/bin/env python3
+"""Composable Styles prompt transformations with Every Noise coordinate-aware pulls."""
+from __future__ import annotations
+
+import argparse
+import json
+import random
+import re
+import sys
+from collections import Counter
+from dataclasses import asdict
+from pathlib import Path
+from typing import Callable
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from everynoise_style_engine import PoleWeights, load_genres, pull_words
+from random_style_word_puller import load_documents, build_report
+
+TARGET_CHARS = 1000
+HARD_MAX_CHARS = 1500
+MODULES = ("passage_replacement", "everynoise_only", "everynoise_substitution",
+           "affix_mutation", "compound_black_hole")
+DEFAULT_CHANCES = {
+    "passage_replacement": 0.20,
+    "everynoise_only": 0.08,
+    "everynoise_substitution": 0.30,
+    "affix_mutation": 0.18,
+    "compound_black_hole": 0.20,
+}
+WORD_RE = re.compile(r"\b[\w]+(?:['’\-][\w]+)*\b", re.UNICODE)
+
+
+def _tokens(text: str) -> list[str]:
+    return WORD_RE.findall(text)
+
+
+def _paragraphs(corpus: Path) -> list[tuple[str, str]]:
+    found: list[tuple[str, str]] = []
+    for p in sorted(corpus.rglob("*")):
+        if not p.is_file() or p.suffix.lower() not in {".txt", ".md", ".markdown", ".rst"}:
+            continue
+        try:
+            raw = p.read_text(encoding="utf-8-sig")
+        except (OSError, UnicodeError):
+            continue
+        for para in re.split(r"\n\s*\n", raw):
+            para = re.sub(r"\s+", " ", para).strip()
+            if para:
+                found.append((p.relative_to(corpus).as_posix(), para))
+    return found
+
+
+def _trim_passage(text: str, rng: random.Random) -> tuple[str, list[str]]:
+    """Reduce an overlong paragraph to the normal target without fixed-order bias."""
+    actions: list[str] = []
+    value = text
+    while len(value) > TARGET_CHARS:
+        sentences = re.split(r"(?<=[.!?])\s+", value)
+        if len(sentences) > 1 and rng.random() < 0.55:
+            del sentences[rng.randrange(len(sentences))]
+            value = " ".join(sentences)
+            actions.append("random_sentence_removed")
+            continue
+        words = list(re.finditer(r"\S+", value))
+        if not words:
+            break
+        # Prefer removable whitespace/punctuation and shorter words, but randomize ties.
+        ranked = sorted(range(len(words)), key=lambda i: (
+            len(re.sub(r"\w", "", words[i].group())) == 0,
+            len(words[i].group()),
+            rng.random(),
+        ))
+        victim = words[ranked[0]]
+        value = (value[:victim.start()] + value[victim.end():]).strip()
+        actions.append("word_or_punctuation_removed")
+    return re.sub(r"\s+", " ", value).strip(), actions
+
+
+def passage_replacement(current: str, context: dict, rng: random.Random) -> str:
+    paragraphs = context["paragraphs"]
+    if not paragraphs:
+        return current
+    source, paragraph = rng.choice(paragraphs)
+    if rng.choice(("paragraph", "character_window")) == "character_window":
+        start = rng.randrange(max(1, len(paragraph)))
+        paragraph = paragraph[start:start + TARGET_CHARS]
+    actions: list[str] = []
+    if len(paragraph) > TARGET_CHARS:
+        paragraph, actions = _trim_passage(paragraph, rng)
+    context["events"].append({
+        "module": "passage_replacement", "source": source,
+        "selection": "paragraph_or_1000_character_window",
+        "trim_actions": actions, "characters": len(paragraph),
+    })
+    return paragraph
+
+
+def _noise_words(count: int, context: dict, rng: random.Random) -> tuple[list[str], list[dict]]:
+    words, trace = pull_words(
+        context["genres"], max(1, count), context["poles"],
+        context["proximity"], rng,
+    )
+    return words[:count], trace[:count]
+
+
+def everynoise_only(current: str, context: dict, rng: random.Random) -> str:
+    count = max(1, len(_tokens(current)))
+    words, trace = _noise_words(count, context, rng)
+    context["events"].append({"module": "everynoise_only", "replaced_prompt": True,
+                              "word_count": len(words), "pulls": trace})
+    return " ".join(words)
+
+
+def everynoise_substitution(current: str, context: dict, rng: random.Random) -> str:
+    matches = list(WORD_RE.finditer(current))
+    if not matches:
+        return current
+    low, high = context["substitution_percent"]
+    percent = rng.uniform(low, high)
+    count = min(len(matches), max(1, round(len(matches) * percent)))
+    chosen = set(rng.sample(range(len(matches)), count))
+    words, trace = _noise_words(count, context, rng)
+    replacements = iter(words)
+    output = current
+    for i in reversed(range(len(matches))):
+        if i in chosen:
+            match = matches[i]
+            output = output[:match.start()] + next(reversed(list(replacements))) + output[match.end():]
+            # Build the actual mapping below in forward order for stable provenance.
+    # Reconstruct with ordered replacements; each chosen position gets one ENAO word.
+    replacements_by_index = dict(zip(sorted(chosen), words))
+    chunks, cursor = [], 0
+    for i, match in enumerate(matches):
+        chunks.append(current[cursor:match.start()])
+        chunks.append(replacements_by_index.get(i, match.group()))
+        cursor = match.end()
+    chunks.append(current[cursor:])
+    context["events"].append({"module": "everynoise_substitution",
+                              "percentage": round(percent, 4),
+                              "replaced_words": count, "pulls": trace})
+    return "".join(chunks)
+
+
+def _affixes(corpus: Path) -> tuple[list[str], list[str]]:
+    counts: Counter[str] = Counter()
+    for p in corpus.rglob("*"):
+        if p.is_file() and p.suffix.lower() in {".txt", ".md", ".markdown", ".rst", ".csv"}:
+            try:
+                text = p.read_text(encoding="utf-8-sig")
+            except (OSError, UnicodeError):
+                continue
+            for word in _tokens(text.lower()):
+                if len(word) >= 6:
+                    counts.update((word[:2], word[:3], word[-2:], word[-3:]))
+    prefixes = [a for a, n in counts.items() if len(a) in (2, 3) and n >= 3]
+    suffixes = [a for a, n in counts.items() if len(a) in (2, 3) and n >= 3]
+    return prefixes or ["neo", "hyper", "post"], suffixes or ["core", "wave", "punk"]
+
+
+def affix_mutation(current: str, context: dict, rng: random.Random) -> str:
+    matches = list(WORD_RE.finditer(current))
+    if not matches:
+        return current
+    prefixes, suffixes = context["affixes"]
+    count = max(1, round(len(matches) * rng.uniform(0.03, 0.15)))
+    chosen = set(rng.sample(range(len(matches)), min(count, len(matches))))
+    output, cursor, changed = [], 0, []
+    for i, match in enumerate(matches):
+        output.append(current[cursor:match.start()])
+        word = match.group()
+        if i in chosen:
+            affix = rng.choice(prefixes if rng.random() < 0.5 else suffixes)
+            word = affix + word if affix in prefixes else word + affix
+            changed.append({"from": match.group(), "to": word})
+        output.append(word)
+        cursor = match.end()
+    output.append(current[cursor:])
+    context["events"].append({"module": "affix_mutation", "mutations": changed})
+    return "".join(output)
+
+
+def compound_black_hole(current: str, context: dict, rng: random.Random) -> str:
+    """Occasionally fuse neighboring words and hollow a middle vowel cluster."""
+    matches = list(WORD_RE.finditer(current))
+    if len(matches) < 2:
+        return current
+    pair_count = min(len(matches) // 2, max(1, round(len(matches) * rng.uniform(0.02, 0.08))))
+    starts = sorted(rng.sample(range(len(matches) - 1), min(pair_count, len(matches) - 1)), reverse=True)
+    value = current
+    events = []
+    for index in starts:
+        # Re-scan because prior edits may have shifted offsets.
+        now = list(WORD_RE.finditer(value))
+        if index + 1 >= len(now):
+            continue
+        left, right = now[index], now[index + 1]
+        between = value[left.end():right.start()]
+        if len(between) > 3 or "\n" in between:
+            continue
+        compound = left.group() + right.group()
+        vowels = list(re.finditer(r"[aeiouyAEIOUY]+", compound))
+        if vowels:
+            hollow = vowels[len(vowels) // 2]
+            compound = compound[:hollow.start()] + compound[hollow.end():]
+        value = value[:left.start()] + compound + value[right.end():]
+        events.append({"source_words": [left.group(), right.group()], "result": compound,
+                       "operation": "compound_and_central_syllable_hollow"})
+    context["events"].append({"module": "compound_black_hole", "transformations": events})
+    return value
+
+
+TRANSFORMS: dict[str, Callable] = {
+    "passage_replacement": passage_replacement,
+    "everynoise_only": everynoise_only,
+    "everynoise_substitution": everynoise_substitution,
+    "affix_mutation": affix_mutation,
+    "compound_black_hole": compound_black_hole,
+}
+
+
+def run_pipeline(
+    corpus: Path, genres_path: Path, seed: int | None = None,
+    poles: PoleWeights | None = None, proximity: float = 0.5,
+    module_chances: dict[str, float] | None = None,
+    selected_modules: list[str] | None = None, order: list[str] | None = None,
+    repeats: int = 1, substitution_percent: tuple[float, float] = (0.10, 0.50),
+) -> tuple[str, dict]:
+    rng = random.Random(seed)
+    poles = poles or PoleWeights()
+    poles.validate()
+    if not 0 <= proximity <= 1:
+        raise ValueError("proximity must be between 0 and 1")
+    if not (0 <= substitution_percent[0] <= substitution_percent[1] <= 1):
+        raise ValueError("substitution percentages must satisfy 0 <= min <= max <= 1")
+    if repeats < 1:
+        raise ValueError("repeats must be at least 1")
+    chances = dict(DEFAULT_CHANCES)
+    if module_chances:
+        unknown = set(module_chances) - set(MODULES)
+        if unknown:
+            raise ValueError(f"Unknown modules: {sorted(unknown)}")
+        chances.update(module_chances)
+    if any(not 0 <= v <= 1 for v in chances.values()):
+        raise ValueError("module activation chances must be between 0 and 1")
+    selected = selected_modules or []
+    if any(m not in MODULES for m in selected):
+        raise ValueError("Unknown explicitly selected module")
+    if order and (set(order) - set(MODULES) or len(order) != len(set(order))):
+        raise ValueError("Module order must contain unique known module names")
+    docs, skipped = load_documents(corpus)
+    base, base_manifest = build_report(docs, TARGET_CHARS, rng)
+    paragraphs = _paragraphs(corpus)
+    genres = load_genres(genres_path)
+    context = {
+        "corpus": corpus, "paragraphs": paragraphs, "genres": genres,
+        "poles": poles, "proximity": proximity, "events": [],
+        "substitution_percent": substitution_percent,
+        "affixes": _affixes(corpus),
+    }
+    eligible = [m for m in MODULES if m in selected or rng.random() < chances[m]]
+    if order:
+        execution_order = [m for m in order if m in eligible]
+        execution_order += [m for m in eligible if m not in execution_order]
+    else:
+        execution_order = eligible[:]
+        rng.shuffle(execution_order)
+    output = base
+    executed = []
+    for _ in range(repeats):
+        for module in execution_order:
+            before = len(output)
+            output = TRANSFORMS[module](output, context, rng)
+            executed.append({"module": module, "pass": len(executed) + 1,
+                             "input_characters": before, "output_characters": len(output)})
+    pre_cap_length = len(output)
+    if len(output) > HARD_MAX_CHARS:
+        output = output[:HARD_MAX_CHARS]
+    manifest = {
+        "seed": seed, "initial_material": base, "final_material": output,
+        "base_pull_manifest": base_manifest, "module_chances": chances,
+        "explicit_modules": selected, "eligible_modules": eligible,
+        "execution_order": execution_order, "execution_trace": executed,
+        "module_events": context["events"], "repeats": repeats,
+        "coordinate_controls": {"pole_weights": asdict(poles), "proximity": proximity},
+        "substitution_percent_range": list(substitution_percent),
+        "character_policy": {"normal_target": TARGET_CHARS, "overflow_allowance": 500,
+                             "hard_ceiling": HARD_MAX_CHARS,
+                             "pre_cap_characters": pre_cap_length,
+                             "truncated": pre_cap_length > HARD_MAX_CHARS},
+        "source": {"corpus": str(corpus), "every_noise_csv": str(genres_path),
+                   "genre_records": len(genres), "skipped_files": skipped},
+    }
+    return output, manifest
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--corpus", type=Path, default=Path("corpus"))
+    parser.add_argument("--csv", type=Path, default=Path(__file__).resolve().parents[4] /
+                        "corpus/Genre_Hopper/EveryNoise/enao-genres-latest.csv")
+    parser.add_argument("--out", type=Path, default=Path("modular_styles"))
+    parser.add_argument("--seed", type=int)
+    parser.add_argument("--modules", nargs="*", choices=MODULES, default=[])
+    parser.add_argument("--order", nargs="*", choices=MODULES)
+    parser.add_argument("--repeats", type=int, default=1)
+    parser.add_argument("--substitution-min", type=float, default=0.10)
+    parser.add_argument("--substitution-max", type=float, default=0.50)
+    parser.add_argument("--chance", action="append", default=[], metavar="MODULE=0.25")
+    parser.add_argument("--atmospheric", type=float, default=0.5)
+    parser.add_argument("--bouncy", type=float, default=0.5)
+    parser.add_argument("--organic", type=float, default=0.5)
+    parser.add_argument("--mechanical", type=float, default=0.5)
+    parser.add_argument("--proximity", type=float, default=0.5)
+    args = parser.parse_args()
+    chances = {}
+    for item in args.chance:
+        try:
+            name, value = item.split("=", 1)
+            chances[name] = float(value)
+        except ValueError:
+            parser.error(f"Invalid --chance {item!r}; use MODULE=0.25")
+    output, manifest = run_pipeline(
+        args.corpus, args.csv, args.seed,
+        PoleWeights(args.atmospheric, args.bouncy, args.organic, args.mechanical),
+        args.proximity, chances, args.modules, args.order, args.repeats,
+        (args.substitution_min, args.substitution_max),
+    )
+    args.out.mkdir(parents=True, exist_ok=True)
+    (args.out / "styles.txt").write_text(output, encoding="utf-8")
+    (args.out / "styles_manifest.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Styles: {len(output)} characters (pre-cap: {manifest['character_policy']['pre_cap_characters']})")
+
+
+if __name__ == "__main__":
+    main()
