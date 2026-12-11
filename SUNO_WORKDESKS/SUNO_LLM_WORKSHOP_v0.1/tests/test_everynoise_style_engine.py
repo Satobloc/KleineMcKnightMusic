@@ -7,7 +7,7 @@ from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parents[1] / "tools"
 sys.path.insert(0, str(TOOLS))
-from everynoise_style_engine import Genre, PoleWeights, load_genres, pull_words
+from everynoise_style_engine import Genre, PoleWeights, _weights, load_genres, pull_words
 
 
 class EveryNoiseStyleEngineTests(unittest.TestCase):
@@ -42,6 +42,18 @@ class EveryNoiseStyleEngineTests(unittest.TestCase):
             pull_words([Genre("x", 0.5, 0.5)], 1, PoleWeights(atmospheric=1.1), 0, random.Random())
         with self.assertRaises(ValueError):
             pull_words([Genre("x", 0.5, 0.5)], 1, PoleWeights(), 1.1, random.Random())
+
+
+    def test_opposing_poles_remain_independent(self):
+        left = Genre("left", 0.0, 0.5)
+        right = Genre("right", 1.0, 0.5)
+        balanced = _weights([left, right], PoleWeights())
+        both_x_poles = _weights(
+            [left, right],
+            PoleWeights(atmospheric=1.0, bouncy=1.0, organic=0.0, mechanical=0.0),
+        )
+        self.assertGreater(both_x_poles[0], balanced[0])
+        self.assertGreater(both_x_poles[1], balanced[1])
 
     def test_seed_reproduces_output_and_trace(self):
         genres = [Genre("alpha", 0.1, 0.1), Genre("beta", 0.9, 0.9)]
