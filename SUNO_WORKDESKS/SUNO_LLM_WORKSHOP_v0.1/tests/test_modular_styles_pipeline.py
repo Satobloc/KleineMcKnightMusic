@@ -9,7 +9,7 @@ TOOLS = Path(__file__).resolve().parents[1] / "tools"
 sys.path.insert(0, str(TOOLS))
 from everynoise_style_engine import Genre, PoleWeights
 from modular_styles_pipeline import (
-    DEFAULT_CSV_PATH, HARD_MAX_CHARS, MODULES, _trim_passage, compound_black_hole, everynoise_substitution,
+    DEFAULT_CSV_PATH, HARD_MAX_CHARS, MODULES, _affixes, _black_hole_compact, _trim_passage, compound_black_hole, everynoise_substitution,
     run_pipeline,
 )
 
@@ -17,6 +17,22 @@ from modular_styles_pipeline import (
 class ModularStylesPipelineTests(unittest.TestCase):
     def test_modular_pipeline_default_csv_is_bundled(self):
         self.assertTrue(DEFAULT_CSV_PATH.is_file())
+
+    def test_prefix_and_suffix_learning_use_separate_frequency_pools(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            corpus = Path(tmp)
+            (corpus / "affixes.txt").write_text("abcdefg abcdefg abcdefg", encoding="utf-8")
+            prefixes, suffixes = _affixes(corpus)
+            self.assertIn("abc", prefixes)
+            self.assertNotIn("abc", suffixes)
+            self.assertIn("efg", suffixes)
+            self.assertNotIn("efg", prefixes)
+
+    def test_black_hole_compaction_absorbs_adjacent_characters(self):
+        source = "outer alpha beta gamma inner"
+        compacted = _black_hole_compact(source, random.Random(7))
+        self.assertNotEqual(compacted, source)
+        self.assertLess(len(compacted), len(source))
 
     def test_trim_passage_respects_normal_target(self):
         text = ("A sentence with several words. " * 80)
