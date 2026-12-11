@@ -1,3 +1,5 @@
+# DON'T RUN CODE IN THE CONVERSATION UNLESS IT'S NECESSARY FOR BUILDING NEW ARCHIVE INFRASTRUCTURE. LET THE CODE RUN IN THE ARCHIVE; IF YOU DON'T KNOW HOW TO DO THAT, READ THE READMES.
+
 # Genre_Hopper
 
 A deliberately low-friction holding area for unsorted material that may be useful to KleineMcKnightMusic.
