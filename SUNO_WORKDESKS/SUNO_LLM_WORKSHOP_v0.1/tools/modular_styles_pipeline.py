@@ -160,7 +160,13 @@ def everynoise_substitution(current: str, context: dict, rng: random.Random) -> 
     chosen = set(rng.sample(range(len(matches)), count))
     words, trace = _noise_words(count, context, rng)
     # Reconstruct in source order; replacement words map to selected token positions.
-    replacements_by_index = dict(zip(sorted(chosen), words))
+    ordered_positions = sorted(chosen)
+    replacements_by_index = dict(zip(ordered_positions, words))
+    substitution_trace = [
+        {"token_index": index, "original_word": matches[index].group(),
+         "replacement_word": word, "source": trace[position]}
+        for position, (index, word) in enumerate(zip(ordered_positions, words))
+    ]
     chunks, cursor = [], 0
     for i, match in enumerate(matches):
         chunks.append(current[cursor:match.start()])
@@ -169,7 +175,8 @@ def everynoise_substitution(current: str, context: dict, rng: random.Random) -> 
     chunks.append(current[cursor:])
     context["events"].append({"module": "everynoise_substitution",
                               "percentage": round(percent, 4),
-                              "replaced_words": count, "pulls": trace})
+                              "replaced_words": count, "pulls": trace,
+                              "substitutions": substitution_trace})
     return "".join(chunks)
 
 
