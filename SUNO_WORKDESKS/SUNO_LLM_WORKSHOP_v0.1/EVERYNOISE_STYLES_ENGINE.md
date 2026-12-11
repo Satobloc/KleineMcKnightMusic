@@ -7,7 +7,9 @@ as an undifferentiated text document.
 
 ## Source data
 
-Provide the Every Noise at Once CSV with these original columns:
+The source CSV is bundled at
+`corpus/Genre_Hopper/EveryNoise/enao-genres-latest.csv`. The `--csv` option
+can override this path. It retains these original columns:
 
 `genre, preview_url, preview_track, color, top, left, font_size, run_date`
 
