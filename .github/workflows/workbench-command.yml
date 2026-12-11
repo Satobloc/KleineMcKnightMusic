@@ -109,33 +109,3 @@ jobs:
           path: ${{ runner.temp }}/hopper_pulls/
           if-no-files-found: error
           retention-days: 7
-
-  run-well-fuck-corpus-acquire:
-    needs: parse-command
-    if: needs.parse-command.outputs.command == 'well-fuck-corpus-acquire'
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - name: Check out the exact repository revision
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Acquire and verify approved corpus archives
-        run: |
-          python SIMULATION_WORKDESKS/WELL_FUCK/tools/acquire_language_corpora.py \
-            --manifest SIMULATION_WORKDESKS/WELL_FUCK/data/corpora/source_manifest.json \
-            --out "$RUNNER_TEMP/well-fuck-corpus-incoming"
-
-      - name: Upload Well, Fuck corpus intake
-        uses: actions/upload-artifact@v4
-        with:
-          name: well-fuck-corpus-intake-${{ github.event.issue.number }}-${{ github.run_number }}
-          path: ${{ runner.temp }}/well-fuck-corpus-incoming/
-          if-no-files-found: error
-          retention-days: 30
