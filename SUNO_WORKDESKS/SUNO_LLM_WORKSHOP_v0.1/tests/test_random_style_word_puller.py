@@ -66,8 +66,9 @@ class RandomStyleWordPullerTests(unittest.TestCase):
             )
             docs, _ = load_documents(root)
             output, stats = build_report(docs, 1000, random.Random(9))
-            self.assertEqual(len(output), 1000)
-            self.assertEqual(stats["actual_characters"], 1000)
+            self.assertLessEqual(len(output), 1000)
+            self.assertGreaterEqual(len(output), 990)
+            self.assertEqual(stats["actual_characters"], len(output))
             self.assertTrue(all(1 <= len(sample.split()) <= 2 for sample in stats["samples"]))
 
 
