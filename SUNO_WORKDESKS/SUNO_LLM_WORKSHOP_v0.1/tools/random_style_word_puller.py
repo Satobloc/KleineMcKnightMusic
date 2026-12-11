@@ -70,8 +70,9 @@ def load_documents(corpus: Path) -> tuple[list[Document], dict[str, list[str]]]:
     for path in sorted(p for p in corpus.rglob("*") if p.is_file()):
         if path.name.lower() in SKIP_NAMES:
             continue
-        rel = path.relative_to(corpus).as_posix()
-        if path.parts[-2] in EXCLUDED_HOPPERS if len(path.parts) > 1 else False:
+        relative = path.relative_to(corpus)
+        rel = relative.as_posix()
+        if relative.parts and relative.parts[0] in EXCLUDED_HOPPERS:
             continue
         suffix = path.suffix.lower()
         if suffix not in TEXT_EXTENSIONS and suffix != PDF_EXTENSION:
