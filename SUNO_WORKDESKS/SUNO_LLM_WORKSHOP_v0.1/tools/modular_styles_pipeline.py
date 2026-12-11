@@ -178,7 +178,7 @@ def affix_mutation(current: str, context: dict, rng: random.Random) -> str:
 
 
 def compound_black_hole(current: str, context: dict, rng: random.Random) -> str:
-    """Occasionally fuse neighboring words and hollow a middle vowel cluster."""
+    """Fuse adjacent words, hollow a central syllable, and draw in boundary characters."""
     matches = list(WORD_RE.finditer(current))
     if len(matches) < 2:
         return current
@@ -197,12 +197,37 @@ def compound_black_hole(current: str, context: dict, rng: random.Random) -> str:
             continue
         compound = left.group() + right.group()
         vowels = list(re.finditer(r"[aeiouyAEIOUY]+", compound))
+        hollowed = ""
         if vowels:
             hollow = vowels[len(vowels) // 2]
+            hollowed = hollow.group()
             compound = compound[:hollow.start()] + compound[hollow.end():]
-        value = value[:left.start()] + compound + value[right.end():]
-        events.append({"source_words": [left.group(), right.group()], "result": compound,
-                       "operation": "compound_and_central_syllable_hollow"})
+        # The hollow compound draws one boundary character from each neighbor.
+        # Characters are moved into the compound; they are not duplicated.
+        absorbed = []
+        prefix = value[:left.start()]
+        suffix = value[right.end():]
+        previous = list(WORD_RE.finditer(prefix))
+        following = list(WORD_RE.finditer(suffix))
+        if previous and previous[-1].end() == len(prefix.rstrip()):
+            prev = previous[-1]
+            char = prev.group()[-1:]
+            if char:
+                prefix = prefix[:prev.end() - 1] + prefix[prev.end():]
+                compound = char + compound
+                absorbed.append({"side": "left", "character": char})
+        if following and following[0].start() == len(suffix) - len(suffix.lstrip()):
+            nxt = following[0]
+            char = nxt.group()[:1]
+            if char:
+                suffix = suffix[:nxt.start()] + suffix[nxt.start() + 1:]
+                compound += char
+                absorbed.append({"side": "right", "character": char})
+        value = prefix + compound + suffix
+        events.append({"source_words": [left.group(), right.group()],
+                       "result": compound, "hollowed_cluster": hollowed,
+                       "absorbed_characters": absorbed,
+                       "operation": "compound_black_hole"})
     context["events"].append({"module": "compound_black_hole", "transformations": events})
     return value
 
