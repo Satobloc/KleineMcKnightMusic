@@ -8,7 +8,7 @@ from pathlib import Path
 TOOLS_DIR = Path(__file__).resolve().parents[1] / "tools"
 sys.path.insert(0, str(TOOLS_DIR))
 
-from random_style_word_puller import build_report, load_documents
+from random_style_word_puller import build_report, load_documents, wrap_field
 
 
 class RandomStyleWordPullerTests(unittest.TestCase):
@@ -67,6 +67,12 @@ class RandomStyleWordPullerTests(unittest.TestCase):
             sample = sample_document(docs[0], random.Random(2))
             self.assertNotIn("\n", sample)
             self.assertNotIn("\r", sample)
+
+    def test_wraps_at_105_characters_without_changing_content(self):
+        text = "x" * 220
+        wrapped = wrap_field(text, 105)
+        self.assertEqual([len(line) for line in wrapped.splitlines()], [105, 105, 10])
+        self.assertEqual("".join(wrapped.splitlines()), text)
 
     def test_output_fills_character_budget_with_one_or_two_word_samples(self):
         with tempfile.TemporaryDirectory() as tmp:
