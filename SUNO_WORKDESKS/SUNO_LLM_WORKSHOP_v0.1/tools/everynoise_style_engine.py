@@ -158,7 +158,8 @@ def pull_words(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    default_csv = Path(__file__).resolve().parents[3] / "corpus/Genre_Hopper/EveryNoise/enao-genres-latest.csv"
+    DEFAULT_CSV_PATH = Path(__file__).resolve().parents[3] / "corpus/Genre_Hopper/EveryNoise/enao-genres-latest.csv"
+    default_csv = DEFAULT_CSV_PATH
     parser.add_argument("--csv", type=Path, default=default_csv,
                         help="Every Noise genre CSV (defaults to the bundled Genre Hopper source)")
     parser.add_argument("--count", type=int, default=40, help="number of single-word pulls")
