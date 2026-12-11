@@ -28,28 +28,26 @@ A new seed is a simple way to request a different randomized sample. The workflo
 
 [Open repository Actions](../../actions)
 
-### 2a. Run the lyrics/styles compiler through the Workbench
+### 2a. Run the song-shaped Lyrics and Styles pullers through the Workbench
 
-For chat-driven execution, use the issue command interface rather than asking the user to navigate to a manual Actions form.
+For chat-driven execution, open a GitHub Issue with a title beginning `[workbench]` and this JSON body:
 
-1. Open a new GitHub Issue with a title beginning `[workbench]`.
-2. Put a JSON command in the issue body:
-   ```json
-   {
-     "command": "hopper-trial",
-     "lyrics_chars": 5000,
-     "styles_chars": 1000
-   }
-   ```
-3. The issue must be opened by the repository owner account `Satobloc`; other authors are rejected by the workflow guard.
-4. The workflow checks out the exact repository revision associated with the issue event, validates the request, runs the current `random_hopper_compiler.py`, and uses every immediate subdirectory of `corpus/` except `NO-PULL_REF_HOPPER` by default. That directory's own README says it is not ordinarily pulled for prompt construction. No other hopper allowlist or style triage is applied. Add `"include_no_pull": true` to the issue JSON only when you explicitly want that reference hopper included.
-5. The workflow prints the complete Lyrics and Styles fields in separate log groups and uploads `lyrics_pull.txt`, `styles_pull.txt`, and `pull_manifest.json` as a seven-day artifact.
-6. Retrieve the artifact and/or job logs. Display the actual generated fields in the conversation; use the manifest for source provenance and run configuration.
+```json
+{
+  "command": "hopper-trial",
+  "lyrics_chars": 5000,
+  "styles_chars": 1000
+}
+```
 
-Optional fields: add `"seed": 20261211` for a reproducible run, or `"include_no_pull": true` to opt in to `NO-PULL_REF_HOPPER`. Omit the seed for fresh randomness and omit `include_no_pull` for the normal source-defined default. Character limits are bounded to 1–5,000 for Lyrics and 1–1,000 for Styles.
+The repository-owner authorization guard requires the issue author to be `Satobloc`. The workflow checks out the exact issue-event revision, installs `cmudict` and `pypdf`, and runs two separate pullers on the GitHub runner:
 
-The command workflow is `.github/workflows/workbench-command.yml`. Its issue is the durable command/receipt; its artifact is generated output. It does not commit generated pulls or modify corpus sources. The separate `.github/workflows/hopper-compiler-trial.yml` remains a manual prototype-trial route, not the default chat command path.
+- **Lyrics:** six four-line ABAB stanzas from random character windows ending at CMU-rhyming words. Sentence and source-line boundaries are ignored; whitespace inside each line is flattened. Line lengths use random equal or patterned variation. The shortest stanza is the Chorus, the longest is the Bridge, and a randomly chosen song arrangement places the verses and repeats the Chorus. One concatenated song-shaped field, maximum 5,000 characters.
+- **Styles:** documents whose filename or readable body contains `style(s)` or `genre(s)`, plus the Every Noise at Once / Everynoise documents. Random contiguous one- or two-word samples are concatenated into one field, maximum 1,000 characters.
 
+No editorial cleanup, semantic classification, or content filtering is performed beyond the specified source qualification and structural forcing. The workflow prints only the Styles field, Lyrics field, and actual Lyrics character count in the job logs. It uploads both text files and their provenance manifests as a seven-day artifact. Generated pulls are not committed to corpus sources.
+
+Omit `seed` for fresh randomness; add an integer `seed` to reproduce a run against the same repository revision. Detailed tool behavior is documented in [the tools README](SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/README.md). The separate `.github/workflows/hopper-compiler-trial.yml` remains a prototype route and is not the default Workbench command path.
 
 ### 3. Configure a hopper-pull request
 
