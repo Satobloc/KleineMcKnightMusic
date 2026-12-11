@@ -288,6 +288,12 @@ TRANSFORMS: dict[str, Callable] = {
 }
 
 
+def enforce_final_ceiling(value: str) -> tuple[str, bool]:
+    """Apply the absolute 1,500-character ceiling after all transformations."""
+    truncated = len(value) > HARD_MAX_CHARS
+    return (value[:HARD_MAX_CHARS] if truncated else value), truncated
+
+
 def run_pipeline(
     corpus: Path, genres_path: Path, seed: int | None = None,
     poles: PoleWeights | None = None, proximity: float = 0.5,
@@ -343,8 +349,7 @@ def run_pipeline(
             executed.append({"module": module, "pass": len(executed) + 1,
                              "input_characters": before, "output_characters": len(output)})
     pre_cap_length = len(output)
-    if len(output) > HARD_MAX_CHARS:
-        output = output[:HARD_MAX_CHARS]
+    output, was_truncated = enforce_final_ceiling(output)
     manifest = {
         "seed": seed, "initial_material": base, "final_material": output,
         "base_pull_manifest": base_manifest, "module_chances": chances,
@@ -356,7 +361,7 @@ def run_pipeline(
         "character_policy": {"normal_target": TARGET_CHARS, "overflow_allowance": 500,
                              "hard_ceiling": HARD_MAX_CHARS,
                              "pre_cap_characters": pre_cap_length,
-                             "truncated": pre_cap_length > HARD_MAX_CHARS},
+                             "truncated": was_truncated},
         "source": {"corpus": str(corpus), "every_noise_csv": str(genres_path),
                    "genre_records": len(genres), "skipped_files": skipped},
     }
