@@ -35,6 +35,8 @@ class ModularStylesPipelineTests(unittest.TestCase):
         self.assertNotEqual(result, "one two three four")
         event = context["events"][-1]
         self.assertEqual(event["replaced_words"], 4)
+        self.assertEqual(len(event["substitutions"]), 4)
+        self.assertEqual(event["substitutions"][0]["original_word"], "one")
         self.assertTrue(all(" " not in item["word"] for item in event["pulls"]))
 
     def test_compound_black_hole_hollows_and_absorbs_boundary_characters(self):
