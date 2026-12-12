@@ -288,6 +288,11 @@ ARCHITECTURE≠WORK
 WORK FIRST; ARCHITECTURE SERVES WORK
 
 
-## 11. PROMPT-GENERATION OUTPUT DELIVERY
 
-When the user asks for a prompt-generation result, deliver the generated output itself directly in the reply. Default format is exactly two separate code blocks: **Styles** first and **Lyrics** second. Put the complete Styles output in the first code block and the complete Lyrics output in the second. Do not substitute links, tracking pages, artifact locations, summaries, explanations, or a description of work performed for the requested output. Links may be included only when separately requested or genuinely needed in addition to the output. If the output cannot be retrieved, state that plainly rather than fabricating or truncating it. More generally: when the user asks for something, give them that thing.
+## 12. WORKING BRANCH AND PROMPT DELIVERY RULES
+
+`main` is the working branch. Do not create new branches. Bring useful existing branch work into `main` by integrating the files, preserving newer `main` content and all unrelated repository material. Do not blindly merge stale branch histories or accept branch deletions that remove existing workspaces. When a branch's useful changes are already present in `main`, treat that work as integrated rather than reintroducing an older version.
+
+When the user asks for prompt generation, the reply is the generated prompt output itself, directly in chat, in exactly two separate code blocks and in this order: **Styles**, then **Lyrics**. Include the complete outputs. No links, ZIP files, manifests, run reports, explanations, critique, summaries, or status narration. Do not make the user ask again for the output. If a requested output cannot be retrieved, say so plainly and do not fabricate it.
+
+The immediate project objective is to get the existing Lyrics and Styles pullers working on `main`, integrate the useful work already sitting on existing branches, and begin reviewing their actual outputs together. Do not invent comparison-batch work or add process/infrastructure that does not directly help achieve that objective.
