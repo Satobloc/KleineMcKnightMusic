@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Build a 1,000-character field from all readable source-hopper content.
+"""Build a 1,000-character field from all source-hopper files.
 
-No content keywords or file-extension allowlist are used. The sole corpus
-exclusion is NO-PULL_REF_HOPPER.
+No content keywords or file-extension allowlist are used. Text and PDF content
+are read directly; unreadable binary files contribute filename fragments. The
+sole corpus exclusion is NO-PULL_REF_HOPPER.
 """
 from __future__ import annotations
 
