@@ -12,7 +12,6 @@ from __future__ import annotations
 
 import argparse
 import csv
-import hashlib
 import json
 import random
 import re
@@ -22,15 +21,6 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Iterator
 
-TEXT_EXTENSIONS = {
-    ".txt", ".md", ".markdown", ".csv", ".tsv", ".json", ".jsonl",
-    ".yaml", ".yml", ".toml", ".ini", ".cfg", ".xml", ".html", ".htm",
-    ".rst", ".log",
-}
-SKIP_NAMES = {
-    ".ds_store", "thumbs.db", "desktop.ini",
-}
-MAX_FILE_BYTES = 25 * 1024 * 1024
 NO_PULL_HOPPERS = {"NO-PULL_REF_HOPPER"}
 
 # Probability that a pull from a hopper goes to Styles. The complement goes
@@ -114,7 +104,7 @@ def split_text(text: str, suffix: str) -> list[str]:
             pieces = []
             for item in json_strings(parsed):
                 pieces.extend(split_text(item, ".txt"))
-            return pieces
+            return pieces if pieces else split_text(text, ".txt")
 
     if suffix in {".csv", ".tsv"}:
         delimiter = "\t" if suffix == ".tsv" else ","
@@ -178,28 +168,26 @@ def load_hoppers(
         name = hopper_dir.name
         found: list[Fragment] = []
         for path in sorted(hopper_dir.rglob("*")):
-            if not path.is_file() or path.name.lower() in SKIP_NAMES:
+            if not path.is_file():
                 continue
-            if path.suffix.lower() not in TEXT_EXTENSIONS:
-                # Binary assets contribute filename seeds to Lyrics only when
-                # strict style triage is enabled; filenames are not document text.
-                rel = path.relative_to(corpus).as_posix()
-                if style_triage:
-                    triage["binary_files_not_scanned"].append(rel)
+            rel = path.relative_to(corpus).as_posix()
+            try:
+                if path.suffix.lower() == ".pdf":
+                    from pypdf import PdfReader
+                    raw = "\\n".join(page.extract_text() or "" for page in PdfReader(str(path)).pages)
+                else:
+                    raw = path.read_text(encoding="utf-8-sig")
+            except UnicodeDecodeError:
                 label = re.sub(r"[_-]+", " ", path.stem).strip()
                 if label:
+                    if style_triage:
+                        triage["binary_files_not_scanned"].append(rel)
                     found.append(Fragment(label, name, rel, not style_triage))
                 continue
-            try:
-                if path.stat().st_size > MAX_FILE_BYTES:
-                    print(f"SKIP oversized: {path}", file=sys.stderr)
-                    continue
-                raw = path.read_text(encoding="utf-8-sig")
-            except (OSError, UnicodeError) as exc:
-                print(f"SKIP unreadable {path}: {exc}", file=sys.stderr)
+            except Exception as exc:
+                print(f"SKIP unreadable {rel}: {exc}", file=sys.stderr)
                 continue
 
-            rel = path.relative_to(corpus).as_posix()
             style_eligible = not style_triage or contains_style_terms(raw, path.suffix.lower())
             if style_triage:
                 triage["matched_files" if style_eligible else "unmatched_files"].append(rel)
