@@ -324,59 +324,14 @@ def main() -> None:
         style_triage=args.style_triage
     )
     args.out.mkdir(parents=True, exist_ok=True)
-    (args.out / "lyrics_pull.txt").write_text(lyrics, encoding="utf-8")
-    (args.out / "styles_pull.txt").write_text(styles, encoding="utf-8")
+    combined = f"[STYLES]\\n{styles}\\n\\n[LYRICS]\\n{lyrics}\\n"
+    output_path = args.out / "PROMPTS.txt"
+    output_path.write_text(combined, encoding="utf-8")
 
-    manifest = {
-        "compiler": "random_hopper_compiler.py",
-        "seed": args.seed,
-        "corpus": str(args.corpus),
-        "hopper_count": len(hoppers),
-        "fragment_count": sum(len(items) for items in hoppers.values()),
-        "hoppers_loaded": {name: len(items) for name, items in sorted(hoppers.items())},
-        "excluded_hoppers": triage["excluded_hoppers"],
-        "include_no_pull": args.include_no_pull,
-        "style_triage": {
-            **triage,
-            "matching_rule": "case-insensitive whole-word match for 'genres' or 'styles' "
-                             "in readable document text; JSON string values only",
-            "effect": "when enabled, nonmatching text files and binary filename seeds "
-                      "remain eligible for Lyrics but cannot enter Styles",
-        },
-        "lyrics": {
-            "target_characters": args.lyrics_chars,
-            "actual_characters": len(lyrics),
-            "pull_count": len(lyrics_manifest),
-            "pulls": lyrics_manifest,
-        },
-        "styles": {
-            "target_characters": args.styles_chars,
-            "actual_characters": len(styles),
-            "pull_count": len(styles_manifest),
-            "pulls": styles_manifest,
-        },
-        "routing_note": (
-            "Genre and Structure hoppers are strongly Styles-biased; "
-            "Lyrics and writing/content hoppers are strongly Lyrics-biased. "
-            "All hoppers remain eligible for either field."
-        ),
-        "divider": ".\\n",
-        "text_only_note": (
-            "Binary audio/image/video files are not embedded. Their filenames "
-            "become short text fragments; text sidecars, captions, and metadata "
-            "are also eligible."
-        ),
-    }
-    (args.out / "pull_manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
-
-    print(f"Loaded {len(hoppers)} hoppers and {manifest['fragment_count']} fragments.")
-    print(f"Lyrics: {len(lyrics)}/{args.lyrics_chars} characters "
-          f"from {len(lyrics_manifest)} pulls")
-    print(f"Styles: {len(styles)}/{args.styles_chars} characters "
-          f"from {len(styles_manifest)} pulls")
-    print(f"Outputs: {args.out.resolve()}")
+    print(f"Loaded {len(hoppers)} hoppers and {sum(len(items) for items in hoppers.values())} fragments.")
+    print(f"Lyrics: {len(lyrics)}/{args.lyrics_chars} characters from {len(lyrics_manifest)} pulls")
+    print(f"Styles: {len(styles)}/{args.styles_chars} characters from {len(styles_manifest)} pulls")
+    print(f"Output: {output_path.resolve()}")
     if len(lyrics) < args.lyrics_chars or len(styles) < args.styles_chars:
         print("WARNING: available material did not fill one or both targets.", file=sys.stderr)
 
