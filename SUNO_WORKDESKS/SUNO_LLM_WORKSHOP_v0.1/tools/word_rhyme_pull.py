@@ -73,6 +73,8 @@ def load_docs(corpus, json_mode="structured"):
                             if line.strip():
                                 segments.extend(json_string_segments(
                                     json.loads(line), f"$[line:{line_no}]"))
+                    if not segments and raw.strip():
+                        segments = [{"field_path": None, "text": raw}]
                 else:
                     raw = path.read_text(encoding="utf-8-sig")
                     segments = [{"field_path": None, "text": raw}] if raw.strip() else []
