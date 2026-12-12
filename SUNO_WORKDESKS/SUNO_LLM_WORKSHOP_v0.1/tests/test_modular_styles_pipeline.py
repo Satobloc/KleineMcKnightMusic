@@ -152,13 +152,13 @@ class ModularStylesPipelineTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             corpus = Path(tmp)
             (corpus / "snippet.py").write_text("def odd_source(): return 'keep me'", encoding="utf-8")
+            (corpus / "image.png").write_bytes(b"\\xff\\xfe\\x00")
             (corpus / "NO-PULL_REF_HOPPER").mkdir()
             (corpus / "NO-PULL_REF_HOPPER" / "excluded.py").write_text(
                 "excluded source", encoding="utf-8"
             )
             paragraphs = _paragraphs(corpus)
-            self.assertEqual(len(paragraphs), 1)
-            self.assertEqual(paragraphs[0][0], "snippet.py")
+            self.assertEqual({source for source, _ in paragraphs}, {"snippet.py", "image.png"})
 
     def test_substitution_replaces_words_with_single_noise_tokens(self):
         context = {
