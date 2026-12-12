@@ -133,7 +133,7 @@ jobs:
       - name: Run modular Styles pipeline
         shell: bash
         run: |
-          out="$RUNNER_TEMP/modular_styles"
+          out="$RUNNER_TEMP/generations"
           args=(--corpus corpus --out "$out"
             --atmospheric "${{ needs.parse-command.outputs.atmospheric }}"
             --bouncy "${{ needs.parse-command.outputs.bouncy }}"
@@ -156,7 +156,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: modular-styles-${{ github.event.issue.number }}-${{ github.run_number }}
-          path: ${{ runner.temp }}/modular_styles/
+          path: ${{ runner.temp }}/generations/styles.txt
           if-no-files-found: error
           retention-days: 7
 
@@ -228,7 +228,7 @@ jobs:
       - name: Generate the six-stanza Lyrics field
         shell: bash
         run: |
-          out="$RUNNER_TEMP/hopper_pulls"
+          out="$RUNNER_TEMP/generations"
           mkdir -p "$out"
           args=(--corpus corpus --out "$out" --stanza-count 6 --max-chars 5000)
           if [[ -n "${{ needs.parse-command.outputs.seed }}" ]]; then args+=(--seed "${{ needs.parse-command.outputs.seed }}"); fi
@@ -245,24 +245,27 @@ jobs:
       - name: Display only the two generated fields and Lyrics character count
         shell: bash
         run: |
-          echo "::group::Styles"
-          cat "$RUNNER_TEMP/hopper_pulls/styles.txt"
-          echo "::endgroup::"
-          echo "::group::Lyrics"
-          cat "$RUNNER_TEMP/hopper_pulls/pulls.txt"
-          echo "::endgroup::"
-          python - "$RUNNER_TEMP/hopper_pulls/pulls.txt" <<'PY'
+          python - "$RUNNER_TEMP/generations" <<'PY'
           from pathlib import Path
           import sys
-          text = Path(sys.argv[1]).read_text(encoding="utf-8")
-          print(f"LYRICS_CHARACTERS={len(text)}")
+          out = Path(sys.argv[1])
+          styles = (out / "styles.txt").read_text(encoding="utf-8").strip()
+          lyrics = (out / "pulls.txt").read_text(encoding="utf-8").strip()
+          combined = f"[STYLES]\\n{styles}\\n\\n[LYRICS]\\n{lyrics}\\n"
+          (out / "PROMPTS.txt").write_text(combined, encoding="utf-8")
+          (out / "styles.txt").unlink()
+          (out / "pulls.txt").unlink()
+          for manifest in out.glob("*manifest*.json"):
+              manifest.unlink()
+          print(f"LYRICS_CHARACTERS={len(lyrics)}")
+          print(combined)
           PY
 
       - name: Upload Lyrics, Styles, and provenance
         uses: actions/upload-artifact@v4
         with:
-          name: workbench-${{ github.event.issue.number }}-${{ github.run_number }}
-          path: ${{ runner.temp }}/hopper_pulls/
+          name: generations-${{ github.event.issue.number }}-${{ github.run_number }}
+          path: ${{ runner.temp }}/generations/PROMPTS.txt
           if-no-files-found: error
           retention-days: 7
 
@@ -283,34 +286,32 @@ jobs:
           python-version: "3.12"
       - name: Install generation dependencies
         run: python -m pip install cmudict pypdf
-      - name: Build fresh repository index
+      - name: Generate Lyrics and Styles together
+        shell: bash
         run: |
-          mkdir -p "$RUNNER_TEMP/prompt-batch/index"
-          python tools/index_repository.py --output "$RUNNER_TEMP/prompt-batch/index/INDEX.md"
-      - name: Generate Lyrics and random Styles
-        run: |
-          mkdir -p "$RUNNER_TEMP/prompt-batch/lyrics" "$RUNNER_TEMP/prompt-batch/styles"
-          python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/word_rhyme_pull.py --corpus corpus --out "$RUNNER_TEMP/prompt-batch/lyrics" --stanza-count 6 --max-chars 5000
-          python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/random_style_word_puller.py --corpus corpus --out "$RUNNER_TEMP/prompt-batch/styles" --max-chars 1000
-      - name: Generate modular Styles comparison
-        run: |
-          mkdir -p "$RUNNER_TEMP/prompt-batch/modular-styles"
-          python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/modular_styles_pipeline.py --corpus corpus --out "$RUNNER_TEMP/prompt-batch/modular-styles" --repeats 1 --max-cycles 5
-      - name: Add batch manifest
-        run: |
-          cat > "$RUNNER_TEMP/prompt-batch/BATCH.txt" <<'EOF'
-          KMcKM prompt batch
-          Source revision: ${{ github.sha }}
-          Contents:
-          - index/INDEX.md: fresh tracked-file inventory
-          - lyrics/: six-stanza Lyrics pull and worker output
-          - styles/: random Styles field and worker output
-          - modular-styles/: modular Styles result and provenance
-          EOF
-      - name: Upload complete batch
+          out="$RUNNER_TEMP/generations"
+          mkdir -p "$out"
+          python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/word_rhyme_pull.py --corpus corpus --out "$out" --stanza-count 6 --max-chars 5000
+          python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/random_style_word_puller.py --corpus corpus --out "$out" --max-chars 1000
+          python - "$out" <<'PY'
+          from pathlib import Path
+          import sys
+          out = Path(sys.argv[1])
+          styles = (out / "styles.txt").read_text(encoding="utf-8").strip()
+          lyrics = (out / "pulls.txt").read_text(encoding="utf-8").strip()
+          (out / "PROMPTS.txt").write_text(
+              f"[STYLES]\\n{styles}\\n\\n[LYRICS]\\n{lyrics}\\n",
+              encoding="utf-8",
+          )
+          (out / "styles.txt").unlink()
+          (out / "pulls.txt").unlink()
+          for manifest in out.glob("*manifest*.json"):
+              manifest.unlink()
+          PY
+      - name: Upload generations only
         uses: actions/upload-artifact@v4
         with:
-          name: prompt-generations-${{ github.event.issue.number }}-${{ github.run_number }}
-          path: ${{ runner.temp }}/prompt-batch/
+          name: generations-${{ github.event.issue.number }}-${{ github.run_number }}
+          path: ${{ runner.temp }}/generations/PROMPTS.txt
           if-no-files-found: error
           retention-days: 7
