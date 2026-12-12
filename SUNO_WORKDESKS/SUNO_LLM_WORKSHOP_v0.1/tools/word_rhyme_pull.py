@@ -13,14 +13,7 @@ import random
 import re
 from pathlib import Path
 
-TEXT_EXTENSIONS = {
-    ".txt", ".md", ".markdown", ".csv", ".tsv", ".json", ".jsonl",
-    ".yaml", ".yml", ".toml", ".ini", ".cfg", ".xml", ".html", ".htm",
-    ".rst", ".log",
-}
 EXCLUDED = {"NO-PULL_REF_HOPPER"}
-SKIP = {".ds_store", "thumbs.db", "desktop.ini", "gitignore.txt"}
-MAX_BYTES = 25 * 1024 * 1024
 WORD_RE = re.compile(r"[A-Za-z]+(?:['’-][A-Za-z]+)*")
 VOWELS = {"AA", "AE", "AH", "AO", "AW", "AY", "EH", "ER", "EY",
           "IH", "IY", "OW", "OY", "UH", "UW"}
@@ -81,8 +74,9 @@ def load_docs(corpus, json_mode="structured"):
                     segments = [{"field_path": None, "text": raw}] if raw.strip() else []
             except (OSError, UnicodeError):
                 continue
-            except json.JSONDecodeError as exc:
-                raise ValueError(f"Invalid JSON in {path.relative_to(corpus)}: {exc}") from exc
+            except json.JSONDecodeError:
+                raw = path.read_text(encoding="utf-8-sig")
+                segments = [{"field_path": None, "text": raw}] if raw.strip() else []
             if segments:
                 docs.append({"path": path.relative_to(corpus).as_posix(),
                              "segments": segments})
@@ -417,7 +411,7 @@ def main():
     if args.manifest_out:
         args.manifest_out.parent.mkdir(parents=True, exist_ok=True)
         args.manifest_out.write_text(
-            json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
+            json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
     print(json.dumps({
         "selected_hoppers": selected_hoppers,
