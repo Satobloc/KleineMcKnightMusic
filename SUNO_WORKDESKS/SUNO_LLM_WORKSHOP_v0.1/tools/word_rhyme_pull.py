@@ -407,7 +407,8 @@ def main():
             ],
             "available_templates": arrangements,
         },
-        "hopper_weighting": {"Lyrics_Hopper": 8, "all_other_hoppers": 1},\n        "fallback_notes": [],
+        "hopper_weighting": {"Lyrics_Hopper": 8, "all_other_hoppers": 1},
+        "fallback_notes": [],
         "limitations": [
             "Rhyme detection still requires recognizable words in cmudict; character-based extraction applies to the source window.",
             "Only the first CMU pronunciation variant is used.",
