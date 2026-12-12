@@ -181,3 +181,60 @@ At each meaningful handoff:
 - verify the saved file after each write.
 
 **Do not treat the export timestamp as the date of every song. Do not treat one clip as representative. Do not let continuity work displace making and listening to music.**
+
+
+---
+
+## 12. Follow-up checkpoint — 2026-12-12
+
+This checkpoint follows a second source review. It supersedes the earlier next-cursor ordering where current work has moved on; it does not imply that the earlier audit tasks are complete.
+
+### Repository and workspace verification
+
+- Confirmed the canonical repository is `Satobloc/KleineMcKnightMusic` (GitHub spelling: **Music**, not Musik).
+- Re-fetched and verified this desk's `README.md`, `IDENTITY.md`, and `CONTINUITY.md`; the parent `SUNO_WORKDESKS/README.md` links to this desk.
+- Re-read the root `README.md`, workdesk map, onboarding guide, operating protocol, action plan, Working Theory, Taste Model, Prompt Grammar, Open Questions, tools README, and relevant workflow.
+- No repository changes were made during the source review itself. This addendum records the review.
+
+### Recent conversation evidence and date qualification
+
+The raw conversation files uploaded in commit `b2a04c25d2017ec5db880ff60c69e015ce4b7cb5` are not all conversations from the upload date:
+
+- `corpus/Lyrics_Hopper/ND Write Suno Prompts - raw.json`: conversation created 2026-10-05. The user asks for invented/reconstructed musical traditions to be described with encyclopedic sincerity and plausible historical, geographic, linguistic, instrumental, and performance detail. Genre descriptions should imply a tradition's scale and ancestry through concrete choices, not announce modern analogues or prescribe a particular song unless structurally universal. Later work explores rough, decontextualized spoken field-recording material, amateur voices, dialect spelling, run-together word boundaries, tape degradation, and meandering anecdotes. The last user turn asks about recovering an earlier fair-ride odd-song prompt; this thread may have an unresolved continuation.
+- `corpus/Lyrics_Hopper/ND Song Structure Arrangement - raw.json`: created 2026-10-08, updated through 2026-11-02. Includes a constraint-led attempt to turn existing text into song structure without adding or rewriting source material, followed by a substantial Plotto/story-plotter exploration. Treat the Plotto/Storyo material as cross-project source fodder only; it does not grant authority to modify or administer Storyo.
+- `corpus/Lyrics_Hopper/ND Analyze surreal music description - raw (2).json`: created 2026-11-14, updated 2026-11-16. Includes the 1870s chamber-folk / Coptic underwater quadrille experiment, discussion of prompt interpretation versus Suno's actual realization, and Sonic Pi/sample-library exploration. The user explicitly corrected the direction away from catalogue maintenance: use the audio atlas as raw material to manipulate and recombine.
+- `CONVERSATIONS/README.md` still points to the November 16 Grumbleton's Patent Music note as its current narrative conversation. The December 12 Suno profile export is a library export, not a chat transcript. Do not conflate export/upload dates with conversation or song creation dates.
+- No December 12 creative-chat transcript was identified in the conversation index during this pass. The current chat handoff supplied by Nathan is itself new context and is not yet an archived repository conversation.
+
+### Current live creative lead: modular Styles
+
+- Open issue [#38 — Run modular Styles sample](https://github.com/Satobloc/KleineMcKnightMusic/issues/38), created 2026-12-12 04:44:54Z, is the clearest current work item found.
+- Its command explicitly selects all five modules: `passage_replacement`, `everynoise_only`, `everynoise_substitution`, `affix_mutation`, and `compound_black_hole`.
+- Controls: atmospheric 0.7, bouncy 0.4, organic 0.6, mechanical 0.8, proximity 0.85, substitution range 0.10–0.50, repeats 1.
+- The issue sets all chance overrides to zero. This does **not** disable the five explicitly selected modules: `run_pipeline()` treats explicitly selected modules as eligible regardless of chance. Since no explicit `order` is supplied, the pipeline shuffles the eligible modules. Thus this is a one-pass all-five-module composition in randomized order, not a no-op.
+- The workflow `.github/workflows/workbench-command.yml` accepts `modular-styles`, runs the pipeline on the issue-event revision, and uploads `styles.txt` plus `styles_manifest.json` as a seven-day artifact. The issue remains open; no output artifact or successful run was independently verified during this review. Do not claim the sample has been generated until the run and artifact are inspected.
+- The module pipeline's ordinary target is 1,000 characters and hard ceiling 1,500. Its manifest records initial material, module activation/order, per-module trace, source references, coordinate controls, and truncation.
+
+### Additional source reconnaissance
+
+- `corpus/Prompt_Hopper/BENT-N-DENT_SONG.txt`: an authored, first-person grotesque-comic narrative joined to a pseudo-technical musical chassis (1950s acoustic-noir, Sardinian magnetic bias, quadrille-stomp, 13/8 with 3/8 delay, synchronization failure). The narrative voice and musical architecture coexist without one being reduced to the other.
+- `corpus/Structure_Hopper/SONGPLAY.txt`: prompt-as-song-machine, with triggers, rotating meters, evolving layers, instrument-role swaps, and hooks as anchors amid chaotic change.
+- `corpus/Lyrics_Hopper/KRYSE_MISC.txt`: scraped Character.AI dialogue / roleplay material, not established as Nathan-authored. Treat as third-party source fodder with provenance and rights caution; do not present it as Nathan's voice or republish it casually.
+- Existing reviewed examples remain relevant: `SUNO SCRATCH.txt` for phonetic/glossolalic hooks and vocal transformations; `GENRELAB.txt` for a deliberately heterogeneous genre-collision pool; `MCKNIGHT FEW-SHOT SHEET.txt` for concrete, oblique writing preferences.
+
+### Updated working read
+
+The creative method is not simply "make prompts more detailed." A recurring approach is to begin with an improbable premise and then make its internal world convincing through historically and socially plausible particulars, musical behavior, performance idiom, and material texture. Strange language and malformed boundaries are compositional resources, not cleanup targets. When restructuring source material, preserve its words and let placement/relations do the work if that is the stated constraint. A prompt hypothesis is not evidence of Suno's realization; actual generated audio and Nathan's listening report remain separate evidence layers.
+
+The workshop's current aesthetic attractors and prompt grammar remain the best guides, but they are aids rather than a rigid template. Preserve self-surprise, concrete sonic causes, underplayed vocal delivery, rhythmic friction, phonetic play, and the possibility of a compelling hybrid.
+
+### Next cursor
+
+1. Check whether issue #38's Workbench run completed; if so, retrieve both output and manifest. If not, do not silently create a duplicate issue or run.
+2. Inspect the actual Styles result in full. Compare the manifest's module order and transformation events with what the output sounds/reads like; note any destructive or unexpectedly productive transformations.
+3. Resume the unfinished fair-ride odd-song prompt only if it is still relevant after checking the exact final exchange in `ND Write Suno Prompts - raw.json`.
+4. Continue the Suno library export audit separately from conversation review; establish date coverage before making account-level claims, and do not imply audio listening unless the audio was actually inspected.
+
+### Guardrails reaffirmed
+
+Other projects and workdesks in this repository are outside Gracklejack's administrative remit. Their material may be consulted as source fodder with provenance, but their files, code, policies, and continuity remain untouched. Do not create a competing workshop system, normalize original material, or let continuity administration displace making and listening to music.
