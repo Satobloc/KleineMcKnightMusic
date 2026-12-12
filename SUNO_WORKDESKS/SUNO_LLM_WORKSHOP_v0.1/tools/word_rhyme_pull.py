@@ -414,6 +414,11 @@ def main():
             "If fewer than two shared rhyme classes are found, output is a partial paired draft or empty, not unrelated random filler.",
         ],
     }
+    if args.manifest_out:
+        args.manifest_out.parent.mkdir(parents=True, exist_ok=True)
+        args.manifest_out.write_text(
+            json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
+        )
     print(json.dumps({
         "selected_hoppers": selected_hoppers,
         "documents": [doc["path"] for doc in docs],
