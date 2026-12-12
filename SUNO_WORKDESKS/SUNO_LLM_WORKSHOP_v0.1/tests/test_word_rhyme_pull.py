@@ -52,7 +52,7 @@ class SongShapedLyricsTests(unittest.TestCase):
             (source / "snippet.py").write_text("def source_code(): return 'night light'", encoding="utf-8")
             (source / "malformed.json").write_text("{broken: 'night light'", encoding="utf-8")
             (source / "numeric.json").write_text('{"values": [1, 2, 3]}', encoding="utf-8")
-            (source / "nightingale.wav").write_bytes(b"\\xff\\xfe\\x00")
+            (source / "nightingale.wav").write_bytes(b"\xff\xfe\x00")
             excluded = corpus / "NO-PULL_REF_HOPPER"
             excluded.mkdir()
             (excluded / "reference.py").write_text("def should_not_appear(): pass", encoding="utf-8")
