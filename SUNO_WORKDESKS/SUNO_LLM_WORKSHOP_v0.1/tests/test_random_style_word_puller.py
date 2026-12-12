@@ -29,6 +29,7 @@ class RandomStyleWordPullerTests(unittest.TestCase):
             (root / "Tooling_Hopper" / "numeric.json").write_text(
                 '{"values": [1, 2, 3]}', encoding="utf-8"
             )
+            (root / "Tooling_Hopper" / "field_recording.wav").write_bytes(b"\\xff\\xfe\\x00")
             excluded = root / "NO-PULL_REF_HOPPER"
             excluded.mkdir()
             (excluded / "ordinary.txt").write_text("reference material", encoding="utf-8")
@@ -41,6 +42,7 @@ class RandomStyleWordPullerTests(unittest.TestCase):
             self.assertIn("Tooling_Hopper/source.py", paths)
             self.assertIn("Tooling_Hopper/malformed.json", paths)
             self.assertIn("Tooling_Hopper/numeric.json", paths)
+            self.assertIn("Tooling_Hopper/field_recording.wav", paths)
 
     def test_genre_and_everynoise_content_receive_heavy_weight(self):
         from random_style_word_puller import Document
