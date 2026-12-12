@@ -62,6 +62,8 @@ def parse(text: str) -> list[dict]:
                 current.update(kind="patch", mode=None, target=None, code=[], in_code=False)
             elif address in WORKERS:
                 current["kind"] = "worker"
+            elif address == "document":
+                current["kind"] = "document"
             else:
                 raise ValueError(f"Line {number}: unknown address @{address}.")
             continue
@@ -93,6 +95,8 @@ def parse(text: str) -> list[dict]:
     if not jobs:
         raise ValueError("The batch contains no jobs.")
     for job in jobs:
+        if job["kind"] == "document" and not job["args"]:
+            raise ValueError("Use @document path/to/file [--lines START-END | --section HEADING].")
         if job["kind"] == "patch":
             if job["in_code"] or not job["code"]:
                 raise ValueError(f"Patch at line {job['line']} needs a closed {BEGIN}...{END} block.")
@@ -179,6 +183,71 @@ def run_patch(job: dict, output: Path) -> tuple[str, int, str]:
     return "patch:" + job["args"][0], 0, "Validated and applied in the checked-out workspace.\n" + diff
 
 
+def run_document(job: dict, output: Path, index: int) -> tuple[str, int, str]:
+    if len(job["args"]) < 1:
+        raise ValueError("@document requires a repository-relative file path.")
+    relative, *options = job["args"]
+    path = safe_target(relative)
+    if path.is_symlink() or path.stat().st_size > 5_000_000:
+        raise ValueError("Document pickup rejects symlinks and files larger than 5 MB.")
+    try:
+        content = path.read_text(encoding="utf-8-sig")
+    except UnicodeDecodeError as exc:
+        raise ValueError("Document pickup currently requires a UTF-8 text file.") from exc
+
+    selector = None
+    value = None
+    cursor = 0
+    while cursor < len(options):
+        option = options[cursor]
+        if option not in {"--lines", "--section"} or cursor + 1 >= len(options):
+            raise ValueError("Use --lines START-END or --section HEADING.")
+        if selector is not None:
+            raise ValueError("Choose only one document selector.")
+        selector, value = option, options[cursor + 1]
+        cursor += 2
+
+    if selector == "--lines":
+        try:
+            start_text, end_text = value.split("-", 1)
+            start, end = int(start_text), int(end_text)
+        except (ValueError, AttributeError):
+            raise ValueError("--lines must use START-END, for example --lines 12-40.")
+        lines = content.splitlines()
+        if start < 1 or end < start or end > len(lines):
+            raise ValueError(f"Line range must be within 1-{len(lines)}.")
+        content = "\\n".join(lines[start - 1:end]) + "\\n"
+        detail = f"lines {start}-{end}"
+    elif selector == "--section":
+        heading = value.strip().casefold()
+        lines = content.splitlines()
+        start = next((i for i, line in enumerate(lines)
+                      if line.lstrip().startswith("#")
+                      and line.lstrip("#").strip().casefold() == heading), None)
+        if start is None:
+            raise ValueError(f"Markdown heading not found: {value}")
+        level = len(lines[start]) - len(lines[start].lstrip("#"))
+        end = len(lines)
+        for i in range(start + 1, len(lines)):
+            candidate = lines[i]
+            if candidate.lstrip().startswith("#"):
+                candidate_level = len(candidate) - len(candidate.lstrip("#"))
+                if candidate_level <= level:
+                    end = i
+                    break
+        content = "\\n".join(lines[start:end]).rstrip() + "\\n"
+        detail = f"section {value}"
+    else:
+        detail = "complete file"
+
+    folder = output / f"{index:02d}-document"
+    folder.mkdir(parents=True, exist_ok=True)
+    destination = folder / Path(relative).name
+    destination.write_text(content, encoding="utf-8")
+    return "document:" + relative, 0, f"Packaged {detail} ({len(content)} characters) as {destination.name}."
+
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("instruction_file", type=Path)
@@ -203,7 +272,8 @@ def main() -> int:
         else:
             worker_jobs.append((index, job))
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futures = [pool.submit(run_worker, job, output, index)
+        futures = [pool.submit(run_document if job["kind"] == "document" else run_worker,
+                                job, output, index)
                    for index, job in worker_jobs]
         for future in concurrent.futures.as_completed(futures):
             try:
