@@ -39,7 +39,7 @@ jobs:
 
           payload = json.loads(os.environ.get("ISSUE_BODY", ""))
           command = payload.get("command")
-          if command not in {"hopper-trial", "well-fuck-corpus-acquire", "modular-styles-test", "modular-styles"}:
+          if command not in {"hopper-trial", "well-fuck-corpus-acquire", "modular-styles-test", "modular-styles", "prompt-batch"}:
               raise SystemExit("Unsupported workbench command.")
 
           lines = [f"command={command}"]
@@ -263,5 +263,54 @@ jobs:
         with:
           name: workbench-${{ github.event.issue.number }}-${{ github.run_number }}
           path: ${{ runner.temp }}/hopper_pulls/
+          if-no-files-found: error
+          retention-days: 7
+
+
+  run-prompt-batch:
+    needs: parse-command
+    if: needs.parse-command.outputs.command == 'prompt-batch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out the exact repository revision
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install generation dependencies
+        run: python -m pip install cmudict pypdf
+      - name: Build fresh repository index
+        run: |
+          mkdir -p "$RUNNER_TEMP/prompt-batch/index"
+          python tools/index_repository.py --output "$RUNNER_TEMP/prompt-batch/index/INDEX.md"
+      - name: Generate Lyrics and random Styles
+        run: |
+          mkdir -p "$RUNNER_TEMP/prompt-batch/lyrics" "$RUNNER_TEMP/prompt-batch/styles"
+          python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/word_rhyme_pull.py --corpus corpus --out "$RUNNER_TEMP/prompt-batch/lyrics" --stanza-count 6 --max-chars 5000
+          python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/random_style_word_puller.py --corpus corpus --out "$RUNNER_TEMP/prompt-batch/styles" --max-chars 1000
+      - name: Generate modular Styles comparison
+        run: |
+          mkdir -p "$RUNNER_TEMP/prompt-batch/modular-styles"
+          python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/modular_styles_pipeline.py --corpus corpus --out "$RUNNER_TEMP/prompt-batch/modular-styles" --repeats 1 --max-cycles 5
+      - name: Add batch manifest
+        run: |
+          cat > "$RUNNER_TEMP/prompt-batch/BATCH.txt" <<'EOF'
+          KMcKM prompt batch
+          Source revision: ${{ github.sha }}
+          Contents:
+          - index/INDEX.md: fresh tracked-file inventory
+          - lyrics/: six-stanza Lyrics pull and worker output
+          - styles/: random Styles field and worker output
+          - modular-styles/: modular Styles result and provenance
+          EOF
+      - name: Upload complete batch
+        uses: actions/upload-artifact@v4
+        with:
+          name: prompt-generations-${{ github.event.issue.number }}-${{ github.run_number }}
+          path: ${{ runner.temp }}/prompt-batch/
           if-no-files-found: error
           retention-days: 7
