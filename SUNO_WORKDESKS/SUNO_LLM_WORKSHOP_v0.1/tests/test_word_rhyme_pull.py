@@ -73,7 +73,7 @@ class SongShapedLyricsTests(unittest.TestCase):
             schemes = [stanza["rhyme_scheme"] for stanza in manifest["stanzas"]]
             self.assertTrue(all(len(stanza["lines"]) == 4 for stanza in manifest["stanzas"]))
             self.assertEqual(set(schemes), set(word_rhyme_pull.RHYME_SCHEMES))
-            rhyme_pairs = [tuple(stanza["line_trace"][i]["rhyme_phonemes"]) for stanza in manifest["stanzas"] for i in (0, 1)]
+            rhyme_pairs = [tuple(next(item["rhyme_phonemes"] for item in stanza["line_trace"] if item["rhyme_slot"] == slot)) for stanza in manifest["stanzas"] for slot in ("A", "B")]
             self.assertEqual(len(set(rhyme_pairs)), 12)
             self.assertNotEqual(
                 manifest["section_roles"]["chorus_stanza_number"],
