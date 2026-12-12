@@ -3,7 +3,7 @@
 Generated automatically from Git-tracked files. This is an inventory, not a copy of document contents.
 
 - Files indexed: **1102**
-- Indexed revision: `bc76a6f`
+- Indexed revision: `9cb68ed`
 
 | Path | Kind | Bytes | Type · SHA-256 prefix · document cues |
 |---|---:|---:|---|
@@ -1080,7 +1080,7 @@ Generated automatically from Git-tracked files. This is an inventory, not a copy
 | `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tests/test_everynoise_style_engine.py` | text | 3,226 | .py · b0f87938ac7f91d1 · import csv |
 | `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tests/test_modular_styles_pipeline.py` | text | 9,588 | .py · b58ec3ee41db3b8d · import csv |
 | `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tests/test_random_style_word_puller.py` | text | 3,226 | .py · 6f92baee30d1f74b · import random |
-| `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tests/test_word_rhyme_pull.py` | text | 4,298 | .py · d6b4449a1a814b9d · import json |
+| `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tests/test_word_rhyme_pull.py` | text | 4,355 | .py · 52a1584687ae13d6 · import json |
 | `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/everynoise_style_engine.py` | text | 7,728 | .py · 3bc5ebfbaeb3196d · #!/usr/bin/env python3; # CSV x increases from left to right; y increases from top to bottom.; # Additive pole influences stay independent: raising both opposing; # poles increases the likelihood of both ends rather than favoring the center.; # 0 means nearby; 1 means maximally opposed across both map axes.; # 0 is neutral; 0.5 is strongest clustering; 1 is strongest opposition.; # ENAO is a word-level source: multiword names become separate tokens. |
 | `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/interpret_prompt_residue.py` | text | 5,976 | .py · 871629b4d68a3550 · #!/usr/bin/env python3; # Preserve the entire string as a candidate vocal/textural source.; # Find image-style parameter/value pairs, while retaining all unmatched text.; # Always provide a generic whole-input fallback, even when no known flag exists.; # Remove exact duplicate readings while preserving order. |
 | `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/modular_styles_pipeline.py` | text | 20,723 | .py · bdbf539b3aa558f6 · #!/usr/bin/env python3; # Prefer removable whitespace/punctuation and shorter words, but randomize ties.; # Reconstruct in source order; replacement words map to selected token positions.; # Re-scan because prior edits may have shifted offsets.; # The hollow compound draws one boundary character from each neighbor.; # Characters are moved into the compound; they are not duplicated. |
