@@ -173,6 +173,7 @@ def main() -> None:
     output, stats = build_report(documents, args.max_chars, rng)
     stats.update({"seed": args.seed, "corpus": str(args.corpus), "skipped_files": skipped})
     args.out.mkdir(parents=True, exist_ok=True)
+    (args.out / "styles_manifest.json").unlink(missing_ok=True)
     (args.out / "styles.txt").write_text(wrap_field(output, 105), encoding="utf-8")
     print(f"Styles: {len(output)} characters")
 
