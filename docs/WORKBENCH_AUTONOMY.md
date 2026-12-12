@@ -49,3 +49,14 @@ Generated artifacts are not committed automatically. Prototype runs preserve out
 - This workbench does not generate Suno audio or interact with a Suno account. It prepares and inspects prompt material.
 
 Add new commands deliberately: define a narrow input schema, validate it, add tests, and keep each command's outputs inspectable.
+
+## Prompt-generation result delivery
+
+When a prompt-generation task completes, the assistant's default user-facing deliverable is the generated content, not its tracking page or storage link. Return exactly two separate code blocks, in this order:
+
+1. **Styles** — complete generated Styles output.
+2. **Lyrics** — complete generated Lyrics output.
+
+Retrieve and inspect the actual generated files/artifact before responding. Do not replace the outputs with links, summaries, status reports, or explanations of what was done. Do not fabricate or silently truncate missing content; if retrieval fails, say so directly. Provide repository or artifact links only when separately requested or as an additional deliverable after the two output blocks.
+
+General interaction rule: when the user asks for something, give them that thing.
