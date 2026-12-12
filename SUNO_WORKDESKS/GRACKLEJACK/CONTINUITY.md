@@ -100,6 +100,12 @@ Inspected examples:
 - `corpus/Lyrics_Hopper/LYRIC_MINE.txt`: a concatenated source-text mine with vivid physical imagery, historical/technical prose, violence, animals, travel, and other disparate passages. It is raw fodder, not necessarily authored lyric text.
 - `corpus/Prompt_Examples_Hopper/COMMUNITY_PROMPT_PATTERNS_2026-11-10.md`: third-party prompt patterns are marked as candidates, not established Suno laws. It calls out unresolved contradictions (structured prose vs comma lists, short vs detailed prompts, early-position weighting vs local restatement, BPM reliability, bracket tags, and Exclude field behavior).
 
+More hopper reconnaissance:
+
+- `corpus/Genre_Hopper/GENRELAB.txt` is not a clean, authoritative genre taxonomy. It is a sprawling comma-separated vocabulary mixing established traditions and styles with invented blends, misspellings, partial labels, modifiers, and intentionally odd constructions (e.g. “Tramp Classical”, “Vacuumacoustic”, “Gamelan-a-billy” elsewhere in the archive, “West African Griot dubstep”, “Otomi gangsta”). Preserve its heterogeneity; do not silently normalize it into a standard genre list. It can serve as a lexical collision pool.
+- `corpus/Structure_Hopper/SONGPLAY.txt` is a concrete prompt artifact built as a pseudo-system: global directives, layered instrument behavior, trigger phrases, rotating time signatures, effect cues, and lyric fragments. Its premise explicitly accepts impossible instrument combinations, randomized timbral swaps, drums carrying melodies, and hooks as anchors amid chaotic change. It includes intentionally absurd factual fragments and borrowed literary material. This shows the corpus contains prompt-as-song-machine experiments, not just finished lyrics.
+- `corpus/Writing_Voice/Nathan_Voice_Model_v6.md` warns that Nathan has multiple registers and that structure is a stronger authorship clue than individual words: informal run-on thought, self-interruption, live correction, and variable register are useful cumulative signals, but no single marker proves authorship. It also cautions against treating every odd phrase as voice-to-text corruption. This is a writing-analysis artifact, not a license to imitate without checking the task and context.
+
 ### Existing workdesk documents
 Read/inspected:
 - `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/00_PROJECT_MAP.md`
