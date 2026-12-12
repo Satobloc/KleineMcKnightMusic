@@ -9,8 +9,9 @@ TOOLS = Path(__file__).resolve().parents[1] / "tools"
 sys.path.insert(0, str(TOOLS))
 from everynoise_style_engine import Genre, PoleWeights
 from modular_styles_pipeline import (
-    DEFAULT_CSV_PATH, HARD_MAX_CHARS, MODULES, _affixes, _black_hole_compact, _trim_passage, compound_black_hole, enforce_final_ceiling, everynoise_substitution,
-    run_pipeline,
+    DEFAULT_CSV_PATH, HARD_MAX_CHARS, MODULES, _affixes, _black_hole_compact,
+    _paragraphs, _trim_passage, compound_black_hole, enforce_final_ceiling,
+    everynoise_only, everynoise_substitution, passage_replacement, run_pipeline,
 )
 
 
@@ -113,6 +114,51 @@ class ModularStylesPipelineTests(unittest.TestCase):
         trimmed, actions = _trim_passage(text, random.Random(9))
         self.assertLessEqual(len(trimmed), 1000)
         self.assertTrue(actions)
+
+    def test_passage_module_appends_only_after_full_everynoise_mutation(self):
+        source = "A source passage should never be copied as raw text."
+        context = {
+            "paragraphs": [("Writing_Voice/source.py", source)],
+            "genres": [Genre("dream pop", 0.2, 0.2), Genre("industrial techno", 0.8, 0.8)],
+            "poles": PoleWeights(), "proximity": 0.5,
+            "substitution_percent": (0.1, 0.5), "events": [],
+        }
+        existing = "existing styles words stay here"
+        result = passage_replacement(existing, context, random.Random(4))
+        self.assertTrue(result.startswith(existing + " "))
+        infused = result[len(existing) + 1:]
+        allowed = {"dream", "pop", "industrial", "techno"}
+        self.assertTrue(infused)
+        self.assertTrue(set(__import__("re").findall(r"\w+", infused.lower())) <= allowed)
+        self.assertNotEqual(infused, source)
+        self.assertEqual(context["events"][-1]["source"],
+                         "Writing_Voice/source.py")
+
+    def test_everynoise_only_dresses_but_does_not_replace_entire_prompt(self):
+        context = {
+            "genres": [Genre("dream pop", 0.2, 0.2), Genre("industrial techno", 0.8, 0.8)],
+            "poles": PoleWeights(), "proximity": 0.5,
+            "substitution_percent": (0.1, 0.5), "events": [],
+        }
+        original = "one two three four five six seven eight nine ten eleven twelve"
+        result = everynoise_only(original, context, random.Random(12))
+        original_tokens = set(original.split())
+        result_tokens = set(__import__("re").findall(r"\w+", result))
+        self.assertNotEqual(result, original)
+        self.assertTrue(result_tokens & original_tokens)
+        self.assertTrue(context["events"][-1]["noise_mutation"])
+
+    def test_paragraph_sources_include_code_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            corpus = Path(tmp)
+            (corpus / "snippet.py").write_text("def odd_source(): return 'keep me'", encoding="utf-8")
+            (corpus / "NO-PULL_REF_HOPPER").mkdir()
+            (corpus / "NO-PULL_REF_HOPPER" / "excluded.py").write_text(
+                "excluded source", encoding="utf-8"
+            )
+            paragraphs = _paragraphs(corpus)
+            self.assertEqual(len(paragraphs), 1)
+            self.assertEqual(paragraphs[0][0], "snippet.py")
 
     def test_substitution_replaces_words_with_single_noise_tokens(self):
         context = {
