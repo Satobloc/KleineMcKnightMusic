@@ -15,15 +15,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterator
 
-TEXT_EXTENSIONS = {
-    ".txt", ".md", ".markdown", ".csv", ".tsv", ".json", ".jsonl",
-    ".yaml", ".yml", ".toml", ".ini", ".cfg", ".xml", ".html", ".htm",
-    ".rst", ".log",
-}
 PDF_EXTENSION = ".pdf"
-SKIP_NAMES = {".ds_store", "thumbs.db", "desktop.ini"}
 EXCLUDED_HOPPERS = {"NO-PULL_REF_HOPPER"}
-MAX_FILE_BYTES = 25 * 1024 * 1024
 WORD_RE = re.compile(r"\b[\w]+(?:['’\-][\w]+)*\b", re.UNICODE)
 EVERYNOISE_NAMES = {"every noise at once.pdf", "everynoiseintro.pdf"}
 NO_PULL_HOPPER = "NO-PULL_REF_HOPPER"
@@ -79,8 +72,6 @@ def load_documents(corpus: Path) -> tuple[list[Document], dict[str, list[str]]]:
             skipped["unreadable"].append(rel)
             continue
 
-        if relative.parts and relative.parts[0] == NO_PULL_HOPPER:
-            continue
         spans = tuple(WORD_RE.finditer(text))
         if not spans:
             continue
