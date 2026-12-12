@@ -2,8 +2,8 @@
 
 Generated automatically from Git-tracked files. This is an inventory, not a copy of document contents.
 
-- Files indexed: **1111**
-- Indexed revision: `966c896`
+- Files indexed: **1121**
+- Indexed revision: `07bd54c`
 
 | Path | Kind | Bytes | Type · SHA-256 prefix · document cues |
 |---|---:|---:|---|
@@ -223,14 +223,21 @@ Generated automatically from Git-tracked files. This is an inventory, not a copy
 | `corpus/Lyrics_Hopper/ALMOTE_lexicon.txt` | text | 1,622,212 | .txt · 9482b596c718147e · text preview omitted (file exceeds 1 MB) |
 | `corpus/Lyrics_Hopper/Alternate World Names - .txt` | text | 2,052,352 | .txt · abe2d7426fff5193 · text preview omitted (file exceeds 1 MB) |
 | `corpus/Lyrics_Hopper/AN Excellent Request.txt` | text | 45,836 | .txt · d1a74dc6975c5801 · This is an excellent request, as it combines the descriptive content of Gampe’s travel guide with the elaborate synthesized grammar of High Gothoslavic develope |
+| `corpus/Lyrics_Hopper/Analyzing Suno Data — raw.txt` | text | 4,891,715 | .txt · 6bc045002a2abafe · text preview omitted (file exceeds 1 MB) |
+| `corpus/Lyrics_Hopper/ASHTON & LYRICS.txt` | text | 185,547 | .txt · 29d928a1a0474355 · # Ashton; ## Coda One; ## Coda Two; # The Winnebago and the Bronx |
 | `corpus/Lyrics_Hopper/ASTRACULA.txt` | text | 129,522 | .txt · 9f63097d48521f0e · ## ASTRACULA; #{{user}}: *looks at {{char}}* [{{char}} thinks: "Is he checking me out?"]; #{{char}}: *looks at {{user}}* [{{user}} thinks: "Is she checking me out?"]; #{{user}}: Hello!; #{{char}}: In so flagrant a case of thin blood, why has this principal cause been; #{{user}}: Good morning.; #{{char}}: Granting, however, for the sake of argument, that all, and more than; #{{user}}: Good day.; #{{char}}: Perhaps there is no disease which would appear, at first sight, so; #{{user}}: I see symbols carved into these books. What do they mean?; #{{char}}: Fascinating! Those are ancient rune markings. They're saying... "Beware the shifting sands." cleverly conceal; #{{user}}: This chamber seems to change every time we enter it. It's like it's... alive. |
+| `corpus/Lyrics_Hopper/AUDREYPAT.txt` | text | 6,502,394 | .txt · 288689f757887dec · text preview omitted (file exceeds 1 MB) |
 | `corpus/Lyrics_Hopper/AUTOCHAT.txt` | text | 15,814 | .txt · 197b8c1dc820419c · “AUTOCHAT” |
 | `corpus/Lyrics_Hopper/bath for two.txt` | text | 4,730 | .txt · cb3be1b2f8dbf97b · My Little Finger, My Little Stick |
 | `corpus/Lyrics_Hopper/battrytasters.txt` | text | 40,385 | .txt · d9a55fa8ad1f5f7b · A report on my findings. |
 | `corpus/Lyrics_Hopper/Bent 'N' Dent - Published Flash.txt` | text | 21,572 | .txt · d132d4ee4208389b · TITLE: BENT ‘N’ DENT |
 | `corpus/Lyrics_Hopper/BENT-N-DENT_SONG.txt` | text | 22,197 | .txt · 4508afb64e33a3d6 · Bent и Dent, Pt 1 |
 | `corpus/Lyrics_Hopper/best lines.txt` | text | 6,796 | .txt · 6449aee56627ae08 · "Miss Poughkeepsie 1954 was not a woman." |
+| `corpus/Lyrics_Hopper/Big Inventory.txt` | text | 5,155 | .txt · 57276186b31e293a · BIG INVENTORY |
+| `corpus/Lyrics_Hopper/BIOLOGICAL IMPLICATIONS OF SAT.txt` | text | 16,096 | .txt · fad511c2846924ad · You said: |
 | `corpus/Lyrics_Hopper/BLINKENLIGHTS.txt` | text | 48,833 | .txt · c89048fac5301c82 · #!/bin/sh |
+| `corpus/Lyrics_Hopper/Blowing up Suno — raw.json` | text | 204,006 | .json · c02ca23257f24d92 · { |
+| `corpus/Lyrics_Hopper/BMUSK.txt` | text | 2,161,734 | .txt · a4919d54aa9263bf · text preview omitted (file exceeds 1 MB) |
 | `corpus/Lyrics_Hopper/BOOK I -- SECOND TRY.txt` | text | 89,071 | .txt · 9056a3ce842c8f2e · HELLFIRE, BOOK I |
 | `corpus/Lyrics_Hopper/BOTH--Parts Both & Both.txt` | text | 1,040,344 | .txt · b472fe00a691fc54 · text preview omitted (file exceeds 1 MB) |
 | `corpus/Lyrics_Hopper/Briefe an Ludwig Tieck.txt` | text | 674,027 | .txt · 3385cd2e0ceb7988 · The Project Gutenberg eBook of Briefe an Ludwig Tieck (4/4) |
@@ -240,8 +247,11 @@ Generated automatically from Git-tracked files. This is an inventory, not a copy
 | `corpus/Lyrics_Hopper/Chewie v1 - Unfinished Short.txt` | text | 25,829 | .txt · 1b2a83014d4044a9 · Nathan Bellomy						About [3500] words |
 | `corpus/Lyrics_Hopper/CIELING.txt` | text | 2,966 | .txt · d5196c74a29c5e1f · Those small voices-- |
 | `corpus/Lyrics_Hopper/Cisco - Notes.txt` | text | 19,996 | .txt · 0dcbb1af03e33484 · Exercise: Write a western. |
+| `corpus/Lyrics_Hopper/CLAMPCAM USER GUIDE.txt` | text | 4,686 | .txt · 7f705b2cd807bb92 · Clampcam: User Guide |
 | `corpus/Lyrics_Hopper/CLIFFORD SIMAK STORIES.txt` | text | 566,068 | .txt · 5a3be39a051b888d · The Project Gutenberg eBook of The World That Couldn't Be |
 | `corpus/Lyrics_Hopper/croiks.txt` | text | 11,253 | .txt · 0c9b4fe92dcb92c6 · Now... these rendered fine--and anctually turned out pretty great. |
+| `corpus/Lyrics_Hopper/CTESIBIUS.md` | text | 9,599,445 | .md · 1fb1179817910f68 · text preview omitted (file exceeds 1 MB) |
+| `corpus/Lyrics_Hopper/CTESIBIUS_CANON_2026-08-20.md` | text | 30,891 | .md · abd4ce6e1bff3acc · # CTESIBIUS CANON; ## Canon freeze — 20 August 2026; # 1. Ctesibius; # 2. Name and performance pronunciation; # 3. Annoyed Ctesibius; # 4. Foundational organ scene; # 5. Porous language and Beodonk; # 6. The protected category: *Song*; # 7. “Personal sonic accoutrement”; # 8. Authorship, licensing, and provenance; # 9. Back catalogue; # 10. Ctesibius’s masterpieces / favorites |
 | `corpus/Lyrics_Hopper/DEBAUCH DISCUSSIONS.txt` | text | 512,210 | .txt · ad5c6b0e1472a961 · #1 has a Star Wars element.; #1 has a Star Wars element. |
 | `corpus/Lyrics_Hopper/Didactic-Spiral SF.txt` | text | 20,473 | .txt · 4ce44638dc97a29c · RANDOMIZED GENRES |
 | `corpus/Lyrics_Hopper/DISTILLOMASH.txt` | text | 575,152 | .txt · 3d3c65aa5f08f69d · NotebookLM Logo |
