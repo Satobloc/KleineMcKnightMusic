@@ -246,7 +246,7 @@ jobs:
           if [[ -n "${{ needs.parse-command.outputs.seed }}" ]]; then args+=(--seed "${{ needs.parse-command.outputs.seed }}"); fi
           python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/random_style_word_puller.py "${args[@]}"
 
-      - name: Display only the two generated fields and Lyrics character count
+      - name: Combine the generated fields
         shell: bash
         run: |
           python - "$RUNNER_TEMP/generations" <<'PY'
@@ -261,7 +261,6 @@ jobs:
           (out / "pulls.txt").unlink()
           for manifest in out.glob("*manifest*.json"):
               manifest.unlink()
-          print(f"LYRICS_CHARACTERS={len(lyrics)}")
           print(combined)
           PY
 
