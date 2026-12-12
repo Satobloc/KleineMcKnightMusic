@@ -173,6 +173,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install puller test dependencies
+        run: python -m pip install cmudict pypdf
       - name: Compile Workbench and modular Styles tools
         run: |
           python -m py_compile tools/workbench.py
@@ -182,6 +184,8 @@ jobs:
           python -m py_compile SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/modular_styles_pipeline.py
       - name: Run Every Noise and modular pipeline tests
         run: |
+          python -m unittest discover -s SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tests -p "test_word_rhyme_pull.py" -v
+          python -m unittest discover -s SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tests -p "test_random_style_word_puller.py" -v
           python -m unittest discover -s SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tests -p "test_everynoise_style_engine.py" -v
           python -m unittest discover -s SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tests -p "test_modular_styles_pipeline.py" -v
 
