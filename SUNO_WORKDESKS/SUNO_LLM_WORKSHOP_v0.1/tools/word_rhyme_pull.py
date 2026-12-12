@@ -81,7 +81,6 @@ def load_docs(corpus, json_mode="structured"):
             except (OSError, UnicodeError):
                 continue
             except (json.JSONDecodeError, RecursionError):
-                raw = path.read_text(encoding="utf-8-sig")
                 segments = [{"field_path": None, "text": raw}] if raw.strip() else []
             except Exception:
                 continue
