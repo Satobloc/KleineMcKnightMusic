@@ -215,8 +215,10 @@ for its expected fields and current implementation boundaries.
 ## Modular Every Noise Styles transformation pipeline
 
 `modular_styles_pipeline.py` composes the ordinary Styles pull with independently
-activated transformations. Every Noise coordinate selection, the four pole
-weights, and proximity pairing remain independent of module activation.
+activated transformations. The base word pull and passage-source selection both
+weight `Genre_Hopper` 8:1 and EveryNoise content 16:1 while retaining all other
+readable sources. Every Noise coordinate selection, the four pole weights, and
+proximity pairing remain independent of module activation.
 
 ```bash
 python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/modular_styles_pipeline.py \
