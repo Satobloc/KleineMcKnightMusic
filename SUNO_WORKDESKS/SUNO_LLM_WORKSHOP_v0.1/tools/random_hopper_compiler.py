@@ -184,8 +184,12 @@ def load_hoppers(
                         triage["binary_files_not_scanned"].append(rel)
                     found.append(Fragment(label, name, rel, not style_triage))
                 continue
-            except Exception as exc:
-                print(f"SKIP unreadable {rel}: {exc}", file=sys.stderr)
+            except Exception:
+                label = re.sub(r"[_-]+", " ", path.stem).strip()
+                if label:
+                    if style_triage:
+                        triage["binary_files_not_scanned"].append(rel)
+                    found.append(Fragment(label, name, rel, not style_triage))
                 continue
 
             style_eligible = not style_triage or contains_style_terms(raw, path.suffix.lower())
