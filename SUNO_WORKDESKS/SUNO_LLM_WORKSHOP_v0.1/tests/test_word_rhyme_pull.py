@@ -50,12 +50,17 @@ class SongShapedLyricsTests(unittest.TestCase):
             source = corpus / "Lyrics_Hopper"
             source.mkdir()
             (source / "snippet.py").write_text("def source_code(): return 'night light'", encoding="utf-8")
+            (source / "malformed.json").write_text("{broken: 'night light'", encoding="utf-8")
+            (source / "numeric.json").write_text('{"values": [1, 2, 3]}', encoding="utf-8")
             excluded = corpus / "NO-PULL_REF_HOPPER"
             excluded.mkdir()
             (excluded / "reference.py").write_text("def should_not_appear(): pass", encoding="utf-8")
             loaded = word_rhyme_pull.load_docs(corpus)
             self.assertEqual(set(loaded), {"Lyrics_Hopper"})
-            self.assertIn("Lyrics_Hopper/snippet.py", [doc["path"] for doc in loaded["Lyrics_Hopper"]])
+            paths = [doc["path"] for doc in loaded["Lyrics_Hopper"]]
+            self.assertIn("Lyrics_Hopper/snippet.py", paths)
+            self.assertIn("Lyrics_Hopper/malformed.json", paths)
+            self.assertIn("Lyrics_Hopper/numeric.json", paths)
 
     def test_full_run_creates_six_stanzas_and_song_arrangement_under_limit(self):
         try:
