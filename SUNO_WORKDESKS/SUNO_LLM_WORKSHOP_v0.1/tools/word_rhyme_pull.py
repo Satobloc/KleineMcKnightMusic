@@ -78,12 +78,11 @@ def load_docs(corpus, json_mode="structured"):
                 else:
                     raw = path.read_text(encoding="utf-8-sig")
                     segments = [{"field_path": None, "text": raw}] if raw.strip() else []
-            except (OSError, UnicodeError):
-                continue
             except (json.JSONDecodeError, RecursionError):
                 segments = [{"field_path": None, "text": raw}] if raw.strip() else []
             except Exception:
-                continue
+                fallback = path.stem.replace("_", " ").replace("-", " ")
+                segments = [{"field_path": None, "text": fallback}] if fallback.strip() else []
             if segments:
                 docs.append({"path": path.relative_to(corpus).as_posix(),
                              "segments": segments})
