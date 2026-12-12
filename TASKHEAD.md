@@ -286,3 +286,8 @@ LLM INTUITION+HUMAN INTUITION→joint interpretability
 🎯→continuously accessible  
 ARCHITECTURE≠WORK  
 WORK FIRST; ARCHITECTURE SERVES WORK
+
+
+## 11. PROMPT-GENERATION OUTPUT DELIVERY
+
+When the user asks for a prompt-generation result, deliver the generated output itself directly in the reply. Default format is exactly two separate code blocks: **Styles** first and **Lyrics** second. Put the complete Styles output in the first code block and the complete Lyrics output in the second. Do not substitute links, tracking pages, artifact locations, summaries, explanations, or a description of work performed for the requested output. Links may be included only when separately requested or genuinely needed in addition to the output. If the output cannot be retrieved, state that plainly rather than fabricating or truncating it. More generally: when the user asks for something, give them that thing.
