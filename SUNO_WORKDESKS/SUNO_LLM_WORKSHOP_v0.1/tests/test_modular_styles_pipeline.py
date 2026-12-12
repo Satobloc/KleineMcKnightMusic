@@ -152,7 +152,7 @@ class ModularStylesPipelineTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             corpus = Path(tmp)
             (corpus / "snippet.py").write_text("def odd_source(): return 'keep me'", encoding="utf-8")
-            (corpus / "image.png").write_bytes(b"\\xff\\xfe\\x00")
+            (corpus / "image.png").write_bytes(b"\xff\xfe\x00")
             (corpus / "NO-PULL_REF_HOPPER").mkdir()
             (corpus / "NO-PULL_REF_HOPPER" / "excluded.py").write_text(
                 "excluded source", encoding="utf-8"
