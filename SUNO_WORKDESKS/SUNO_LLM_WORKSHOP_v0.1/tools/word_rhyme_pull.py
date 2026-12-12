@@ -247,6 +247,8 @@ def main():
         )
     selected_classes = rng.sample(shared, k=RHYME_CLASSES_REQUIRED)
     stanza_records = []
+    scheme_order = list(RHYME_SCHEMES)
+    rng.shuffle(scheme_order)
 
     for stanza_number in range(args.stanza_count):
         stanza_used = [set(), set()]
