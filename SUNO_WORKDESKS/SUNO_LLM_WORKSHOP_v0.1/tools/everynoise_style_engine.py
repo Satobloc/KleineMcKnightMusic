@@ -177,6 +177,7 @@ def main() -> None:
     poles = PoleWeights(args.atmospheric, args.bouncy, args.organic, args.mechanical)
     words, trace = pull_words(genres, args.count, poles, args.proximity, rng)
     args.out.mkdir(parents=True, exist_ok=True)
+    (args.out / "styles_everynoise_manifest.json").unlink(missing_ok=True)
     (args.out / "styles_everynoise.txt").write_text(" ".join(words), encoding="utf-8")
     print(f"Every Noise words: {len(words)}")
 
