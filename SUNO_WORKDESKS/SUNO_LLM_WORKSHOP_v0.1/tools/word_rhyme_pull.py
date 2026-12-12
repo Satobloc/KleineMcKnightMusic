@@ -24,7 +24,7 @@ MAX_BYTES = 25 * 1024 * 1024
 WORD_RE = re.compile(r"[A-Za-z]+(?:['’-][A-Za-z]+)*")
 VOWELS = {"AA", "AE", "AH", "AO", "AW", "AY", "EH", "ER", "EY",
           "IH", "IY", "OW", "OY", "UH", "UW"}
-RHYME_SCHEME = "ABAB"
+RHYME_SCHEMES = ("ABAB", "AABB", "ABBA", "BBAA", "BAAB", "BABA")
 STANZAS_REQUIRED = 6
 RHYME_CLASSES_REQUIRED = STANZAS_REQUIRED * 2
 
@@ -42,6 +42,18 @@ def json_string_segments(value, path="$"):
             escaped = str(key).replace("~", "~0").replace("/", "~1")
             segments.extend(json_string_segments(item, f"{path}/{escaped}"))
     return segments
+
+
+def weighted_hopper_pair(hopper_names, rng):
+    """Choose two distinct hoppers, strongly favoring Lyrics_Hopper."""
+    remaining = list(hopper_names)
+    selected = []
+    while remaining and len(selected) < 2:
+        weights = [8.0 if name == "Lyrics_Hopper" else 1.0 for name in remaining]
+        chosen = rng.choices(remaining, weights=weights, k=1)[0]
+        selected.append(chosen)
+        remaining.remove(chosen)
+    return selected
 
 
 def load_docs(corpus, json_mode="structured"):
@@ -203,7 +215,7 @@ def main():
 
     # Probe random cross-hopper document pairs; prefer twelve distinct shared rhyme classes.
     for attempt in range(1, 1001):
-        selected_hoppers = rng.sample(hopper_names, 2)
+        selected_hoppers = weighted_hopper_pair(hopper_names, rng)
         docs = [rng.choice(hoppers[name]) for name in selected_hoppers]
         occurrences = [collect_document(doc, cmu) for doc in docs]
         shared = sorted(
@@ -258,7 +270,7 @@ def main():
                 "A": (picked[0][0], picked[0][1]),
                 "B": (picked[1][0], picked[1][1]),
             }
-            scheme = RHYME_SCHEME
+            scheme = scheme_order[stanza_number]
             pair_offsets = {"A": 0, "B": 0}
             line_specs = []
             for slot, target in zip(scheme, lengths):
@@ -341,7 +353,7 @@ def main():
 
     manifest = {
         "experiment": "cross_hopper_character_window_rhyme_stanza",
-        "algorithm_version": "0.4.0",
+        "algorithm_version": "0.5.0",
         "stanza_rhyme_schemes": [stanza["rhyme_scheme"] for stanza in stanza_records],
         "requested_stanza_count": args.stanza_count,
         "max_characters": args.max_chars,
@@ -367,7 +379,7 @@ def main():
             "line, punctuation, underscore, or other dividers; whitespace flattened"
         ),
         "stanza_method": (
-            "four short song-length lines; every stanza uses ABAB; each stanza has "
+            "four short song-length lines; six distinct two-rhyme schemes are used once each; each stanza has "
             "two rhyme classes unique to that stanza, with no rhyme-class reuse "
             "across the six stanzas; each rhyme pair is drawn across the two documents"
         ),
@@ -395,11 +407,11 @@ def main():
             ],
             "available_templates": arrangements,
         },
-        "fallback_notes": [],
+        "hopper_weighting": {"Lyrics_Hopper": 8, "all_other_hoppers": 1},\n        "fallback_notes": [],
         "limitations": [
             "Rhyme detection still requires recognizable words in cmudict; character-based extraction applies to the source window.",
             "Only the first CMU pronunciation variant is used.",
-            "All six stanzas use ABAB, with twelve distinct rhyme classes allocated two per stanza."
+            "Six distinct schemes are used once each, with twelve distinct rhyme classes allocated two per stanza."
             "If fewer than two shared rhyme classes are found, output is a partial paired draft or empty, not unrelated random filler.",
         ],
     }
