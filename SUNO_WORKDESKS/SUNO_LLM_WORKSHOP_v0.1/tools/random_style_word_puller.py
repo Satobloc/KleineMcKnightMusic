@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Build a 1,000-character field from random one/two-word pulls.
+"""Build a 1,000-character field from all readable source-hopper content.
 
-A document qualifies when its filename or readable body contains 'style(s)'
-or 'genre(s)'. The Every Noise at Once / Everynoise documents are included
-explicitly. Samples are drawn from anywhere in each qualifying document.
+No content keywords or file-extension allowlist are used. The sole corpus
+exclusion is NO-PULL_REF_HOPPER.
 """
 from __future__ import annotations
 
@@ -68,20 +67,12 @@ def load_documents(corpus: Path) -> tuple[list[Document], dict[str, list[str]]]:
     documents: list[Document] = []
     skipped: dict[str, list[str]] = {"oversized": [], "unreadable": [], "unsupported": []}
     for path in sorted(p for p in corpus.rglob("*") if p.is_file()):
-        if path.name.lower() in SKIP_NAMES:
-            continue
         relative = path.relative_to(corpus)
         rel = relative.as_posix()
         if relative.parts and relative.parts[0] in EXCLUDED_HOPPERS:
             continue
         suffix = path.suffix.lower()
-        if suffix not in TEXT_EXTENSIONS and suffix != PDF_EXTENSION:
-            skipped["unsupported"].append(rel)
-            continue
         try:
-            if path.stat().st_size > MAX_FILE_BYTES:
-                skipped["oversized"].append(rel)
-                continue
             text = read_document(path, suffix)
         except Exception as exc:
             print(f"SKIP unreadable {rel}: {exc}", file=sys.stderr)
@@ -125,7 +116,7 @@ def build_report(
     documents: list[Document], max_chars: int, rng: random.Random
 ) -> tuple[str, dict[str, object]]:
     if not documents:
-        raise SystemExit("No qualifying style/genre documents found.")
+        raise SystemExit("No readable source-hopper documents found.")
     pieces: list[str] = []
     provenance: list[str] = []
     output = ""
@@ -193,9 +184,6 @@ def main() -> None:
     stats.update({"seed": args.seed, "corpus": str(args.corpus), "skipped_files": skipped})
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "styles.txt").write_text(wrap_field(output, 105), encoding="utf-8")
-    (args.out / "styles_manifest.json").write_text(
-        json.dumps(stats, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
     print(f"Styles: {len(output)} characters")
 
 
