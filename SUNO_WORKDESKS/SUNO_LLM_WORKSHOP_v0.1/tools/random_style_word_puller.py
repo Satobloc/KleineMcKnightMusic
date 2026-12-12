@@ -46,7 +46,8 @@ def read_document(path: Path, suffix: str) -> str:
     raw = path.read_text(encoding="utf-8-sig")
     if suffix == ".json":
         try:
-            return "\n".join(json_strings(json.loads(raw)))
+            extracted = "\n".join(json_strings(json.loads(raw)))
+            return extracted if extracted.strip() else raw
         except (json.JSONDecodeError, RecursionError):
             pass
     return raw
