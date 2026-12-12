@@ -3,7 +3,7 @@
 **Checkpoint:** 2026-12-12  
 **Repository:** `Satobloc/KleineMcKnightMusic`  
 **Branch inspected:** `main`  
-**Status:** Initial reconnaissance complete; desk created. This is a working checkpoint, not a claim that every archive item or every song has been reviewed.
+**Status:** Initial reconnaissance complete; desk created; three contrasting Suno records sampled. The full profile export and broader archive remain only partially reviewed.
 
 ## 1. Current aim
 
@@ -155,12 +155,12 @@ Gracklejack is the assistant identity for this collaboration. See [IDENTITY.md](
 
 ## 10. Next cursor
 
-1. **Finish reconnaissance of the 2026-12-12 Suno export.** Determine the actual record date range and inspect a deliberate sample of prompts/lyrics/settings across different clip types. Distinguish export date from clip creation date; do not infer account-wide trends from one record.
+1. **Extend the 2026-12-12 Suno export audit.** Three contrasting records have now been sampled (created 2026-08-05, 2026-08-09, and 2026-09-27), with prompts/lyrics, model versions, settings, and metadata inspected. The complete record date range and broader distribution remain unverified. Continue sampling across clip types before making account-level claims. Distinguish export date from clip creation date.
 2. **Inspect the relevant hoppers more broadly.** Browse Prompt_Hopper, Lyrics_Hopper, Genre_Hopper, Structure_Hopper, Writing_Voice, and selected other hoppers. Choose actual source examples with provenance; do not flatten their different purposes.
 3. **Reconcile current state.** Verify experiment ledger, model behavior registry, case index, latest workbench issue/workflow artifacts, and any recent additions after this checkpoint.
 4. **Then update this file** with verified discoveries and a smaller next action. Do not create a second continuity dashboard.
 
-Completion condition for step 1: a concise, evidence-backed summary of export coverage and several contrasting real prompts, including their associated model/version/settings where present.
+Completion condition for step 1: establish the export's actual record date range and coverage limitations, then inspect enough contrasting records to support a useful but appropriately qualified description of prompt/lyric practices and model/settings variation.
 
 ## 11. Update protocol
 
