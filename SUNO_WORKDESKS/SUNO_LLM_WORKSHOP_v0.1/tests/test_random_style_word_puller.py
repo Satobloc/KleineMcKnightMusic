@@ -1,5 +1,4 @@
 import random
-import random
 import sys
 import tempfile
 import unittest
@@ -21,6 +20,9 @@ class RandomStyleWordPullerTests(unittest.TestCase):
                 (folder / "ordinary.txt").write_text(
                     "ordinary prose with no style or genre keyword", encoding="utf-8"
                 )
+            (root / "Tooling_Hopper" / "source.py").write_text(
+                "def source_code(): return 'odd fragment'", encoding="utf-8"
+            )
             excluded = root / "NO-PULL_REF_HOPPER"
             excluded.mkdir()
             (excluded / "ordinary.txt").write_text("reference material", encoding="utf-8")
@@ -28,6 +30,9 @@ class RandomStyleWordPullerTests(unittest.TestCase):
             self.assertEqual(
                 {doc.path.split("/")[0] for doc in docs},
                 {"Lyrics_Hopper", "Genre_Hopper", "Tooling_Hopper"},
+            )
+            self.assertIn(
+                "Tooling_Hopper/source.py", {doc.path for doc in docs}
             )
 
     def test_genre_and_everynoise_content_receive_heavy_weight(self):
@@ -48,6 +53,23 @@ class RandomStyleWordPullerTests(unittest.TestCase):
             sample = sample_document(docs[0], random.Random(2))
             self.assertNotIn("\n", sample)
             self.assertNotIn("\r", sample)
+
+    def test_cli_output_folder_contains_only_the_generation(self):
+        from unittest.mock import patch
+        import sys
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            corpus = root / "corpus"
+            corpus.mkdir()
+            (corpus / "all.txt").write_text("all readable words stay eligible", encoding="utf-8")
+            out = root / "generations"
+            with patch.object(sys, "argv", [
+                "random_style_word_puller.py", "--corpus", str(corpus),
+                "--out", str(out), "--max-chars", "20",
+            ]):
+                from random_style_word_puller import main
+                main()
+            self.assertEqual({p.name for p in out.iterdir()}, {"styles.txt"})
 
     def test_wraps_at_105_characters_without_changing_content(self):
         text = "x" * 220
