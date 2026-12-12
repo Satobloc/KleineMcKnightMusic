@@ -51,7 +51,7 @@ def _paragraphs(corpus: Path) -> list[tuple[str, str]]:
             else:
                 raw = p.read_text(encoding="utf-8-sig")
         except Exception:
-            continue
+            raw = p.stem.replace("_", " ").replace("-", " ")
         for para in re.split(r"\n\s*\n", raw):
             para = re.sub(r"\s+", " ", para).strip()
             if para:
@@ -235,7 +235,7 @@ def _affixes(corpus: Path) -> tuple[list[str], list[str]]:
                 else:
                     text = p.read_text(encoding="utf-8-sig", errors="ignore")
             except Exception:
-                continue
+                text = p.stem.replace("_", " ").replace("-", " ")
             for word in _tokens(text.lower()):
                 if len(word) >= 6:
                     prefix_counts.update((word[:2], word[:3]))
