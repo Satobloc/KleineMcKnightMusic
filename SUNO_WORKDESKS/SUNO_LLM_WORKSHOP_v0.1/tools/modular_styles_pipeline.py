@@ -490,6 +490,7 @@ def main() -> None:
         args.max_cycles, args.target_min, args.target_max,
     )
     args.out.mkdir(parents=True, exist_ok=True)
+    (args.out / "styles_manifest.json").unlink(missing_ok=True)
     (args.out / "styles.txt").write_text(output, encoding="utf-8")
     retry = manifest["retry_policy"]
     print(f"Styles: {len(output)} characters; cycles={retry['cycles_run']}/{retry['max_cycles']}; "
