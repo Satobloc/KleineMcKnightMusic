@@ -295,4 +295,10 @@ WORK FIRST; ARCHITECTURE SERVES WORK
 
 When the user asks for prompt generation, the reply is the generated prompt output itself, directly in chat, in exactly two separate code blocks and in this order: **Styles**, then **Lyrics**. Include the complete outputs. No links, ZIP files, manifests, run reports, explanations, critique, summaries, or status narration. Do not make the user ask again for the output. If a requested output cannot be retrieved, say so plainly and do not fabricate it.
 
-The immediate project objective is to get the existing Lyrics and Styles pullers working on `main`, integrate the useful work already sitting on existing branches, and begin reviewing their actual outputs together. Do not invent comparison-batch work or add process/infrastructure that does not directly help achieve that objective.
+The immediate project objective is to keep the Lyrics and Styles pullers working on `main` and review their actual outputs together.
+
+Corpus intake: include every hopper and every readable source file unless Nathan explicitly excludes it. The only current hopper exclusion is `NO-PULL_REF_HOPPER`. Do not add content-keyword filters, file-extension allowlists, or silent content-class exclusions. Weight Lyrics pulls heavily toward `Lyrics_Hopper` (16:1 against each other hopper). Weight Styles pulls toward `Genre_Hopper` (8:1) and EveryNoise content (16:1), with all other eligible sources retained.
+
+Modular Styles rule: every module must transform the existing Styles prompt, never replace it wholesale. A selected source passage must have its words replaced with EveryNoise terms before the mutated fragment is appended to the existing prompt; never emit a raw passage as the Styles prompt. EveryNoise-only mode is a strong word-level mutation that retains some original words and prompt structure.
+
+Generation output: keep all generated files together in one `generations/` directory. When Lyrics and Styles are generated together, combine them in one `PROMPTS.txt` file with clear field labels. The generation folder contains only generated prompt text—no README, index, manifest, report, or other supporting files. Provenance may be returned for tests or written separately only when explicitly requested.
