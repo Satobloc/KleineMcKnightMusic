@@ -59,7 +59,11 @@ def load_docs(corpus, json_mode="structured"):
                 continue
             try:
                 suffix = path.suffix.lower()
-                if suffix in {".json", ".jsonl"} and json_mode == "structured":
+                if suffix == ".pdf":
+                    from pypdf import PdfReader
+                    raw = "\n".join(page.extract_text() or "" for page in PdfReader(str(path)).pages)
+                    segments = [{"field_path": None, "text": raw}] if raw.strip() else []
+                elif suffix in {".json", ".jsonl"} and json_mode == "structured":
                     raw = path.read_text(encoding="utf-8-sig")
                     if suffix == ".json":
                         segments = json_string_segments(json.loads(raw))
@@ -74,7 +78,7 @@ def load_docs(corpus, json_mode="structured"):
                     segments = [{"field_path": None, "text": raw}] if raw.strip() else []
             except (OSError, UnicodeError):
                 continue
-            except json.JSONDecodeError:
+            except (json.JSONDecodeError, RecursionError):
                 raw = path.read_text(encoding="utf-8-sig")
                 segments = [{"field_path": None, "text": raw}] if raw.strip() else []
             if segments:
