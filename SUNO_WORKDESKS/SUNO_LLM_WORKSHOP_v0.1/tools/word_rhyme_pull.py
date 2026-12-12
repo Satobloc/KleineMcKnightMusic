@@ -336,6 +336,8 @@ def main():
     section_order_names = [item["role"] for item in arranged_sections]
 
     args.out.mkdir(parents=True, exist_ok=True)
+    if not args.manifest_out:
+        (args.out / "pull_manifest.json").unlink(missing_ok=True)
     rendered = []
     for section_number, section in enumerate(arranged_sections, 1):
         if section_number > 1:
