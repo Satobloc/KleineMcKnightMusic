@@ -197,7 +197,7 @@ The structured Every Noise sampler is documented in
 `../EVERYNOISE_STYLES_ENGINE.md`. It preserves map coordinates and source
 metadata, provides independent atmospheric, bouncy, organic, and mechanical
 weights, and uses a fifth proximity control to favor nearby clustering or
-oppositional adjacency. It emits individual words and a provenance manifest.
+oppositional adjacency. Its output folder contains only the generated word field.
 
 Run it with a supplied Every Noise CSV:
 
