@@ -3,12 +3,12 @@
 Generated automatically from Git-tracked files. This is an inventory, not a copy of document contents.
 
 - Files indexed: **1102**
-- Indexed revision: `660dcea`
+- Indexed revision: `6f30240`
 
 | Path | Kind | Bytes | Type · SHA-256 prefix · document cues |
 |---|---:|---:|---|
 | `.github/workflows/hopper-compiler-trial.yml` | text | 2,169 | .yml · c0097b5b6a61cfd4 · name: Hopper Compiler Trial |
-| `.github/workflows/hopper-pull.yml` | text | 1,357 | .yml · 1bdcf309cdc5a571 · name: Hopper Pull |
+| `.github/workflows/hopper-pull.yml` | text | 1,265 | .yml · 1954fd4a03a13c78 · name: Hopper Pull |
 | `.github/workflows/repository-index.yml` | text | 1,296 | .yml · 9e1de2400fd0f151 · name: Repository Index |
 | `.github/workflows/source-hopper-checks.yml` | text | 742 | .yml · 35792f3f19bbdb18 · name: Source Hopper Checks |
 | `.github/workflows/well-fuck-continuity.yml` | text | 1,529 | .yml · 6bf46d8d1989c4f3 · name: Well, Fuck. Continuity |
@@ -1081,7 +1081,7 @@ Generated automatically from Git-tracked files. This is an inventory, not a copy
 | `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tests/test_modular_styles_pipeline.py` | text | 12,014 | .py · 94162dbc55d568df · import csv |
 | `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tests/test_random_style_word_puller.py` | text | 4,235 | .py · b42f4b054791254d · import random |
 | `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tests/test_word_rhyme_pull.py` | text | 5,166 | .py · a88ccd4c3a577fe6 · import json |
-| `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/everynoise_style_engine.py` | text | 7,728 | .py · 3bc5ebfbaeb3196d · #!/usr/bin/env python3; # CSV x increases from left to right; y increases from top to bottom.; # Additive pole influences stay independent: raising both opposing; # poles increases the likelihood of both ends rather than favoring the center.; # 0 means nearby; 1 means maximally opposed across both map axes.; # 0 is neutral; 0.5 is strongest clustering; 1 is strongest opposition.; # ENAO is a word-level source: multiword names become separate tokens. |
+| `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/everynoise_style_engine.py` | text | 7,072 | .py · 08e92d207aa90d10 · #!/usr/bin/env python3; # CSV x increases from left to right; y increases from top to bottom.; # Additive pole influences stay independent: raising both opposing; # poles increases the likelihood of both ends rather than favoring the center.; # 0 means nearby; 1 means maximally opposed across both map axes.; # 0 is neutral; 0.5 is strongest clustering; 1 is strongest opposition.; # ENAO is a word-level source: multiword names become separate tokens. |
 | `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/interpret_prompt_residue.py` | text | 5,976 | .py · 871629b4d68a3550 · #!/usr/bin/env python3; # Preserve the entire string as a candidate vocal/textural source.; # Find image-style parameter/value pairs, while retaining all unmatched text.; # Always provide a generic whole-input fallback, even when no known flag exists.; # Remove exact duplicate readings while preserving order. |
 | `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/modular_styles_pipeline.py` | text | 21,497 | .py · 9f5086796d53f77a · #!/usr/bin/env python3; # Prefer removable whitespace/punctuation and shorter words, but randomize ties.; # Reconstruct in source order; replacement words map to selected token positions.; # Re-scan because prior edits may have shifted offsets.; # The hollow compound draws one boundary character from each neighbor.; # Characters are moved into the compound; they are not duplicated. |
 | `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/prompt_fodder_stats.py` | text | 3,789 | .py · c92712b237663f28 · #!/usr/bin/env python3 |
