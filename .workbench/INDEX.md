@@ -3,7 +3,7 @@
 Generated automatically from Git-tracked files. This is an inventory, not a copy of document contents.
 
 - Files indexed: **1102**
-- Indexed revision: `17975e3`
+- Indexed revision: `5ea3e7b`
 
 | Path | Kind | Bytes | Type · SHA-256 prefix · document cues |
 |---|---:|---:|---|
@@ -1081,7 +1081,7 @@ Generated automatically from Git-tracked files. This is an inventory, not a copy
 | `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tests/test_modular_styles_pipeline.py` | text | 12,014 | .py · 94162dbc55d568df · import csv |
 | `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tests/test_random_style_word_puller.py` | text | 4,649 | .py · b773845c00ec12c2 · import random |
 | `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tests/test_word_rhyme_pull.py` | text | 5,507 | .py · 8cfe1d79cbaef4ec · import json |
-| `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/everynoise_style_engine.py` | text | 7,072 | .py · 08e92d207aa90d10 · #!/usr/bin/env python3; # CSV x increases from left to right; y increases from top to bottom.; # Additive pole influences stay independent: raising both opposing; # poles increases the likelihood of both ends rather than favoring the center.; # 0 means nearby; 1 means maximally opposed across both map axes.; # 0 is neutral; 0.5 is strongest clustering; 1 is strongest opposition.; # ENAO is a word-level source: multiword names become separate tokens. |
+| `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/everynoise_style_engine.py` | text | 7,080 | .py · 0a77268fef8d6da2 · #!/usr/bin/env python3; # CSV x increases from left to right; y increases from top to bottom.; # Additive pole influences stay independent: raising both opposing; # poles increases the likelihood of both ends rather than favoring the center.; # 0 means nearby; 1 means maximally opposed across both map axes.; # 0 is neutral; 0.5 is strongest clustering; 1 is strongest opposition.; # ENAO is a word-level source: multiword names become separate tokens. |
 | `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/interpret_prompt_residue.py` | text | 5,976 | .py · 871629b4d68a3550 · #!/usr/bin/env python3; # Preserve the entire string as a candidate vocal/textural source.; # Find image-style parameter/value pairs, while retaining all unmatched text.; # Always provide a generic whole-input fallback, even when no known flag exists.; # Remove exact duplicate readings while preserving order. |
 | `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/modular_styles_pipeline.py` | text | 22,375 | .py · 2645224078418936 · #!/usr/bin/env python3; # Prefer removable whitespace/punctuation and shorter words, but randomize ties.; # Reconstruct in source order; replacement words map to selected token positions.; # Re-scan because prior edits may have shifted offsets.; # The hollow compound draws one boundary character from each neighbor.; # Characters are moved into the compound; they are not duplicated. |
 | `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/prompt_fodder_stats.py` | text | 3,789 | .py · c92712b237663f28 · #!/usr/bin/env python3 |
