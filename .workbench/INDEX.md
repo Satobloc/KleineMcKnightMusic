@@ -2,8 +2,8 @@
 
 Generated automatically from Git-tracked files. This is an inventory, not a copy of document contents.
 
-- Files indexed: **1078**
-- Indexed revision: `196e586`
+- Files indexed: **1097**
+- Indexed revision: `1779987`
 
 | Path | Kind | Bytes | Type · SHA-256 prefix · document cues |
 |---|---:|---:|---|
@@ -991,6 +991,25 @@ Generated automatically from Git-tracked files. This is an inventory, not a copy
 | `PROMPT_GENERATIONS/2026-12-12/run-37/styles-random.txt` | text | 1,005 | .txt · 5b19cad9224bdff4 · native prompt a it of the Dans ref_index released hydrothermometer the motion, sound uploads of his Or wa |
 | `PROMPT_GENERATIONS/README.md` | text | 378 | .md · eaac46071dec5cbd · # Prompt Generations |
 | `README.md` | text | 11,328 | .md · daeecf3408bf153b · # DON'T RUN CODE IN THE CONVERSATION UNLESS IT'S NECESSARY FOR BUILDING NEW ARCHIVE INFRASTRUCTURE. LET THE CODE RUN IN ; # KleineMcKnightMusic; ## How to use the repository; ### 1. Find source material; ### 2. Run a tool; ### 2a. Run the song-shaped Lyrics and Styles pullers through the Workbench; ### 3. Configure a hopper-pull request; ## Available tools; ### Repository-level tools — `tools/`; ### Suno workdesk tools — `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/`; ### GitHub Actions workflows; ## Working conventions |
+| `RESEARCH_WORKDESKS/MEDIATLAS/ACTIVE_TRAY.md` | text | 3,213 | .md · 39b5416e57a13751 · # Active Tray; ## Current operation; ## Working plan; ## First question set; ## Completed design work; ## Immediate procedure; ## Handoff |
+| `RESEARCH_WORKDESKS/MEDIATLAS/DECISION_LOG.md` | text | 3,604 | .md · cbb247945994655c · # Decision Log; ## 2026-12-08 — Initial workspace structure; ## 2026-12-08 — Implementation and code-reuse latitude; ## 2026-12-09 — Continuity architecture and transition to inquiry |
+| `RESEARCH_WORKDESKS/MEDIATLAS/environments/README.md` | text | 539 | .md · e7e350d9dceca5ee · # Environments |
+| `RESEARCH_WORKDESKS/MEDIATLAS/field_notes/README.md` | text | 479 | .md · d4e64ccb38bed21a · # Field Notes |
+| `RESEARCH_WORKDESKS/MEDIATLAS/MULTILINGUAL_RESEARCH.md` | text | 3,690 | .md · 9bce73d662eb38e4 · # Multilingual Research Protocol; ## Why this is a core method; ## Two complementary modes; ### 1. Directed search; ### 2. Discovery search; ## Search practice; ## Interpretation and translation; ## Community and cross-community scope; ## Reporting |
+| `RESEARCH_WORKDESKS/MEDIATLAS/OPERATION_LOG.md` | text | 2,757 | .md · 1e9a33bc8e443513 · # Operation Log; ## 2026-12-08 — Initial workspace bootstrap; ## 2026-12-08 — Expanded implementation latitude; ## 2026-12-09 — Record design plan and begin question-led inquiry |
+| `RESEARCH_WORKDESKS/MEDIATLAS/pathways/README.md` | text | 444 | .md · 925e0ae8e46a7508 · # Pathways |
+| `RESEARCH_WORKDESKS/MEDIATLAS/README.md` | text | 9,554 | .md · a532a0a63111a41c · # MediAtlas; ## A Global Atlas of Media Environments and Information Circulation; ## Four working layers; ## Project plan; ## Four operating layers are not the whole architecture; ## Start here; ## Operating principles; ## Implementation, reuse, and adaptation; ## Relationship to the host repository and music work; ## Public-repository note; ## Current state |
+| `RESEARCH_WORKDESKS/MEDIATLAS/RECORD_MODEL.md` | text | 3,075 | .md · 486c0b1d2a6549e7 · # Record Model (Provisional); ## Source record; ## Environment record; ## Pathway record; ## Traffic/circulation case; ## Field note; ## Process record; ## Identity and links |
+| `RESEARCH_WORKDESKS/MEDIATLAS/RESEARCH_METHOD.md` | text | 5,056 | .md · 57fbcaf6384b63f7 · # Research Method; ## Purpose; ## Core distinctions; ## Working sequence; ## Evidence labels; ## Circulation cases; ## Granularity and uncertainty; ## Models and visualization; ## Revision |
+| `RESEARCH_WORKDESKS/MEDIATLAS/RESEARCH_QUESTIONS.md` | text | 2,866 | .md · 0132d579e0843a70 · # Research Questions; ## Active; ### Q-MA-001 — What is a useful scale for describing a media environment?; ## Open foundational questions; ### Q-MA-002 — Which relationships need directionality, time, or intensity dimensions?; ### Q-MA-003 — When is a platform a shared infrastructure, and when does it function as distinct local ecosystems?; ### Q-MA-004 — How should circulation cases represent remixing, translation, partial uptake, and reverse flows?; ### Q-MA-005 — Which quantitative measures are useful without confusing availability with consumption?; ## Working rules |
+| `RESEARCH_WORKDESKS/MEDIATLAS/sources/README.md` | text | 723 | .md · 980d7f30b0830330 · # Sources |
+| `RESEARCH_WORKDESKS/MEDIATLAS/templates/circulation-case.md` | text | 668 | .md · 444b35894987f11f · # Circulation Case; ## Case narrative |
+| `RESEARCH_WORKDESKS/MEDIATLAS/templates/environment-profile.md` | text | 648 | .md · 1ddced10679d0293 · # Environment Profile; ## Working description |
+| `RESEARCH_WORKDESKS/MEDIATLAS/templates/query-log.md` | text | 456 | .md · 5127c2f27910dfc7 · # Multilingual Query Log |
+| `RESEARCH_WORKDESKS/MEDIATLAS/templates/source-record.md` | text | 663 | .md · 90f11b4025f5f116 · # Source Record |
+| `RESEARCH_WORKDESKS/MEDIATLAS/traffic/README.md` | text | 579 | .md · 6dbf60c944bc4521 · # Traffic and Circulation Cases |
+| `RESEARCH_WORKDESKS/MEDIATLAS/WORK_QUEUE.md` | text | 1,693 | .md · f9c51d534322f33c · # Work Queue; ## Near-term research work; ## Deferred / later |
+| `RESEARCH_WORKDESKS/MEDIATLAS/WORKSPACE_MAP.md` | text | 4,969 | .md · 6e9529aea55c4581 · # MediAtlas Workspace Map; ## Main areas; ## Suggested record families; ## Data handling; ## Continuity and retrieval; ## Tools and implementation; ## Scope boundary |
 | `SIMULATION_WORKDESKS/WELL_FUCK/.gitignore` | file | 208 | (no extension) · aecfbd2bed628ae4 ·  |
 | `SIMULATION_WORKDESKS/WELL_FUCK/ACTIVE_TRAY.md` | text | 4,740 | .md · 30e16d928cc6f916 · # Active Tray; ## Operation |
 | `SIMULATION_WORKDESKS/WELL_FUCK/BOOT.md` | text | 4,530 | .md · e7bfb691b5f1a793 · # Well, Fuck. — Boot Capsule; ## Mission; ## Load order; ## Restart and checkpoint rule; ## Current pin; ## Truth conditions |
