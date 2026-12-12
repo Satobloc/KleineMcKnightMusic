@@ -239,9 +239,15 @@ python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/modular_styles_pipeline.py \
 
 Available modules: `passage_replacement`, `everynoise_only`,
 `everynoise_substitution`, `affix_mutation`, and `compound_black_hole`.
-The standard Styles target is 1,000 characters; the final output can overflow
-by up to 500 characters and is hard-capped at 1,500. The output directory
-contains `styles.txt` and a provenance-rich `styles_manifest.json`.
+The standard Styles target is 1,000 characters. After each module pass, the
+pipeline accepts output in the 500–1,500 character range. If it falls outside
+that range, it runs the eligible modules again in a newly shuffled order, up to
+five cycles by default. The best candidate is retained if no cycle reaches the
+range; it is not silently truncated. Set `--max-cycles N` to change the bound
+(1–20 in the Workbench), and `--target-min` / `--target-max` to change the
+range. The manifest records each cycle, its module order, character count, and
+whether the target was met. The output directory contains `styles.txt` and a
+provenance-rich `styles_manifest.json`.
 See `EVERYNOISE_STYLES_ENGINE.md` for full behavior and controls.
 
 The focused Workbench test command is a `[workbench]` issue with body:
