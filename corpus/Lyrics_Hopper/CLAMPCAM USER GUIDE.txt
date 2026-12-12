@@ -1,0 +1,114 @@
+Clampcam: User Guide
+Overview The Clampcam is a versatile, DIY analog film camera constructed from an adjustable bellows and a Minolta MD ROKKOR-X lens. It is designed for creative photography, offering flexibility in focusing, aperture control, and exposure. The camera lacks a mechanical shutter; instead, exposure is controlled by manually turning a light source on and off. The Clampcam uses Fuji X-ray film, which has unique characteristics that require specific development techniques.
+Camera Specifications
+•
+Body: Adjustable bellows with Minolta MD ROKKOR-X lens
+•
+Lens: 50mm f/2.0 Minolta lens with an adjustable aperture
+•
+Focal Length: Adjustable, approximately 3 to 7.5 inches
+•
+Aperture: Adjustable from f/2.0 to f/16
+•
+Film: Fuji X-ray film, with an estimated ISO of 80
+•
+Film Projection Area: 2.25 x 2.25 inches
+•
+Focus: Adjustable from 0.5 meters to infinity, using the bellows and focus ring
+•
+Shutter: None; exposure controlled manually by turning a light source on and off
+Operational Parameters
+•
+ISO: Approximately 80-100
+•
+Optimal EV Range: 5-7
+•
+Exposure Times:
+◦
+At f/2.0: ~0.3 to 1.2 seconds
+◦
+At f/4.0: ~1.2 - 4.8 seconds
+◦
+At f/16: ~5 to 20 seconds
+Focusing
+•
+The Clampcam uses an adjustable bellows and focus ring for precise focusing.
+•
+Focus can be adjusted from 0.5 meters to infinity.
+•
+Use the bellows to extend or retract the lens for a desired focal distance and sharpness.
+•
+The focus ring on the lens can be used for fine adjustments.
+Aperture Control
+•
+The Clampcam's aperture is adjustable from f/2.0 to f/16.
+•
+Wider apertures (e.g., f/2.0) allow for shorter exposure times and a shallower depth of field.
+•
+Smaller apertures (e.g., f/16) require longer exposure times and result in sharper images with a greater depth of field.
+•
+Adjusting the aperture allows for creative control over exposure and the image's sharpness.
+Exposure Control
+•
+Exposure is controlled manually by turning a light source on and off.
+•
+The minimum exposure time is approximately 1/10th of a second, but more precise timing can be achieved at 1/2 second intervals or longer.
+•
+Use a timer or metronome to synchronize the light on/off cycles for more accurate exposures.
+Film
+•
+The Clampcam uses Fuji X-ray film, with an estimated ISO of 80-100.
+•
+X-ray film is known for its high contrast, which can be mitigated during development.
+•
+The film is orthochromatic, meaning it is sensitive to blue and green light, but less responsive to red. This can affect how colors are rendered in black and white images.
+•
+The film may experience reciprocity failure, especially with long exposures.
+Recommended Settings for Single Camera Use
+•
+Lighting: Use indoor lighting within an EV range of 5-7.
+•
+Exposure Times:
+◦
+f/2.0: ~0.3 to 1.2 seconds
+◦
+f/4.0: ~1.2 - 4.8 seconds
+◦
+f/16: ~5 to 20 seconds
+•
+Aperture: Adjust as needed to control exposure time and depth of field.
+•
+Focus: Use the adjustable bellows and focus ring to achieve sharp focus on the subject from 0.5m to infinity.
+•
+Film: Ensure that the film is securely clamped in place.
+•
+Development: Use a diluted developer (e.g., 1:1 or 1:2 dilution) and gentle agitation to mitigate the high contrast of the film.
+Simultaneous Shooting Setup (with Keeblerkam and The Royale)
+•
+Lighting: Controlled indoor light source at EV 6.
+•
+Exposure Time: 4 seconds for all cameras.
+•
+Camera Settings:
+◦
+Clampcam: Set the aperture to f/4.0 and adjust the bellows for focusing on the subject at approximately 33 inches.
+•
+Timing: Use a synchronized light-on/light-off method for uniform exposure.
+•
+Film Placement: Ensure the film is flat and securely clamped.
+•
+Development: Use a diluted developer and gentle agitation to adjust tones and contrast during processing.
+Key Considerations for Use
+•
+Versatility: The adjustable bellows and aperture allow for a wide range of creative possibilities.
+•
+Manual Control: The camera requires manual control over focusing and exposure.
+•
+Bracketing: Due to film loading constraints, it may be best to aim for an accurate single exposure using ideal settings.
+•
+Experimentation: Experiment with the different settings to learn how the camera behaves in varying conditions.
+•
+Film Handling: The X-ray film must be cut to size and carefully loaded to avoid light leaks.
+•
+Projection Area: Keep in mind the smaller projection area of 2.25 x 2.25 inches.
+By understanding these parameters and experimenting with the camera, you can successfully capture images with the Clampcam.
