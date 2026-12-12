@@ -39,14 +39,18 @@ def _tokens(text: str) -> list[str]:
 def _paragraphs(corpus: Path) -> list[tuple[str, str]]:
     found: list[tuple[str, str]] = []
     for p in sorted(corpus.rglob("*")):
-        if not p.is_file() or p.suffix.lower() not in {".txt", ".md", ".markdown", ".rst"}:
+        if not p.is_file():
             continue
         relative = p.relative_to(corpus)
         if relative.parts and relative.parts[0] == "NO-PULL_REF_HOPPER":
             continue
         try:
-            raw = p.read_text(encoding="utf-8-sig")
-        except (OSError, UnicodeError):
+            if p.suffix.lower() == ".pdf":
+                from pypdf import PdfReader
+                raw = "\\n".join(page.extract_text() or "" for page in PdfReader(str(p)).pages)
+            else:
+                raw = p.read_text(encoding="utf-8-sig")
+        except Exception:
             continue
         for para in re.split(r"\n\s*\n", raw):
             para = re.sub(r"\s+", " ", para).strip()
@@ -117,22 +121,31 @@ def _trim_passage(text: str, rng: random.Random) -> tuple[str, list[str]]:
 
 
 def passage_replacement(current: str, context: dict, rng: random.Random) -> str:
+    """Infuse a source passage after replacing its words with EveryNoise terms.
+
+    The existing Styles prompt is retained intact; only a transformed passage
+    fragment is appended.
+    """
     paragraphs = context["paragraphs"]
     if not paragraphs:
         return current
     source, paragraph = rng.choice(paragraphs)
-    if rng.choice(("paragraph", "character_window")) == "character_window":
-        start = rng.randrange(max(1, len(paragraph)))
-        paragraph = paragraph[start:start + TARGET_CHARS]
-    actions: list[str] = []
-    if len(paragraph) > TARGET_CHARS:
-        paragraph, actions = _trim_passage(paragraph, rng)
+    max_fragment = min(220, max(40, TARGET_CHARS // 4))
+    if len(paragraph) > max_fragment:
+        start = rng.randrange(max(1, len(paragraph) - max_fragment + 1))
+        paragraph = paragraph[start:start + max_fragment]
+    passage_context = dict(context)
+    passage_context["substitution_percent"] = (1.0, 1.0)
+    passage_context["events"] = []
+    mutated = everynoise_substitution(paragraph, passage_context, rng)
     context["events"].append({
         "module": "passage_replacement", "source": source,
-        "selection": "paragraph_or_1000_character_window",
-        "trim_actions": actions, "characters": len(paragraph),
+        "selection": "passage_fragment_appended_after_full_everynoise_word_substitution",
+        "source_fragment_characters": len(paragraph),
+        "mutated_fragment_characters": len(mutated),
+        "noise_mutation": passage_context["events"],
     })
-    return paragraph
+    return current.rstrip() + " " + mutated
 
 
 def _noise_words(count: int, context: dict, rng: random.Random) -> tuple[list[str], list[dict]]:
@@ -144,11 +157,17 @@ def _noise_words(count: int, context: dict, rng: random.Random) -> tuple[list[st
 
 
 def everynoise_only(current: str, context: dict, rng: random.Random) -> str:
-    count = max(1, len(_tokens(current)))
-    words, trace = _noise_words(count, context, rng)
-    context["events"].append({"module": "everynoise_only", "replaced_prompt": True,
-                              "word_count": len(words), "pulls": trace})
-    return " ".join(words)
+    """Strongly EveryNoise-dress the existing prompt while retaining original words."""
+    transform_context = dict(context)
+    transform_context["substitution_percent"] = (0.65, 0.85)
+    transform_context["events"] = []
+    result = everynoise_substitution(current, transform_context, rng)
+    context["events"].append({
+        "module": "everynoise_only",
+        "behavior": "strong_word_level_everynoise_dressing; original_prompt_structure_retained",
+        "noise_mutation": transform_context["events"],
+    })
+    return result
 
 
 def everynoise_substitution(current: str, context: dict, rng: random.Random) -> str:
@@ -190,12 +209,14 @@ def _affixes(corpus: Path) -> tuple[list[str], list[str]]:
         relative = p.relative_to(corpus)
         if relative.parts and relative.parts[0] == "NO-PULL_REF_HOPPER":
             continue
-        if p.is_file() and p.suffix.lower() in {".txt", ".md", ".markdown", ".rst", ".csv"}:
+        if p.is_file():
             try:
-                if p.stat().st_size > 2 * 1024 * 1024:
-                    continue
-                text = p.read_text(encoding="utf-8-sig", errors="ignore")
-            except OSError:
+                if p.suffix.lower() == ".pdf":
+                    from pypdf import PdfReader
+                    text = "\\n".join(page.extract_text() or "" for page in PdfReader(str(p)).pages)
+                else:
+                    text = p.read_text(encoding="utf-8-sig", errors="ignore")
+            except Exception:
                 continue
             for word in _tokens(text.lower()):
                 if len(word) >= 6:
@@ -452,8 +473,6 @@ def main() -> None:
     )
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "styles.txt").write_text(output, encoding="utf-8")
-    (args.out / "styles_manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     retry = manifest["retry_policy"]
     print(f"Styles: {len(output)} characters; cycles={retry['cycles_run']}/{retry['max_cycles']}; "
           f"target_met={retry['target_met']}")
