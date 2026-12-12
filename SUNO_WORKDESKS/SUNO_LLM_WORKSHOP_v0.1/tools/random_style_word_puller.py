@@ -67,10 +67,9 @@ def load_documents(corpus: Path) -> tuple[list[Document], dict[str, list[str]]]:
         suffix = path.suffix.lower()
         try:
             text = read_document(path, suffix)
-        except Exception as exc:
-            print(f"SKIP unreadable {rel}: {exc}", file=sys.stderr)
-            skipped["unreadable"].append(rel)
-            continue
+        except Exception:
+            text = path.stem.replace("_", " ").replace("-", " ")
+            skipped["filename_fallback"].append(rel)
 
         spans = tuple(WORD_RE.finditer(text))
         if not spans:
