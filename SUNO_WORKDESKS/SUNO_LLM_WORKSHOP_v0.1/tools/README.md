@@ -6,7 +6,7 @@ The Workbench's `hopper-trial` command runs two independent repository-side pull
 
 ## Lyrics
 
-`word_rhyme_pull.py` produces six raw four-line stanzas from randomly selected cross-hopper documents. Each stanza receives a different two-rhyme scheme; the six schemes ABAB, AABB, ABBA, BAAB, BABA, and BBAA are each used once per run.
+`word_rhyme_pull.py` produces six raw four-line stanzas from randomly selected cross-hopper documents. Each stanza receives a different two-rhyme scheme; the six schemes ABAB, AABB, ABBA, BBAA, BAAB, and BABA are each used once per run. `Lyrics_Hopper` receives eight times the hopper-selection weight of each other eligible hopper.
 
 - Rhyme classes are identified with the CMU Pronouncing Dictionary.
 - Each line is a randomized raw character window ending at a rhyme-bearing word. Source sentence, punctuation, and line boundaries do not stop the window.
@@ -27,9 +27,9 @@ Optional `--seed INTEGER` makes a run reproducible. Omit it for fresh randomness
 
 ## Styles
 
-`random_style_word_puller.py` selects documents whose filename or readable body contains whole-word `style`, `styles`, `genre`, or `genres`. It also explicitly includes the repository's Every Noise at Once / Everynoise documents. The no-pull reference hopper remains excluded.
+`random_style_word_puller.py` draws from every readable document in every corpus hopper except `NO-PULL_REF_HOPPER`; selection is not limited to documents mentioning styles or genres. `Genre_Hopper` receives eight times the weight of other hoppers, and EveryNoise content receives sixteen times the weight. The no-pull reference hopper remains excluded.
 
-- Samples are random contiguous spans of one or two words drawn from anywhere in each qualifying document.
+- Samples are random contiguous spans of one or two words drawn from anywhere in the eligible documents.
 - All source whitespace, including line breaks, is collapsed to single spaces; the resulting Styles field is one continuous line up to 1,000 characters.
 - No genre classification, semantic interpretation, or other prose cleanup is applied.
 
