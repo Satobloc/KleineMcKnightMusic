@@ -2,8 +2,8 @@
 
 Generated automatically from Git-tracked files. This is an inventory, not a copy of document contents.
 
-- Files indexed: **1098**
-- Indexed revision: `a2a119e`
+- Files indexed: **1102**
+- Indexed revision: `70161b5`
 
 | Path | Kind | Bytes | Type · SHA-256 prefix · document cues |
 |---|---:|---:|---|
@@ -990,7 +990,11 @@ Generated automatically from Git-tracked files. This is an inventory, not a copy
 | `PROMPT_GENERATIONS/2026-12-12/run-37/README.md` | text | 1,299 | .md · 21ec11c244b553af · # Prompt generation batch — Issue #40, run 37; ## Contents; ## Run result and quality note |
 | `PROMPT_GENERATIONS/2026-12-12/run-37/styles-modular.txt` | text | 1,033 | .txt · 6448ec22c894ae63 · harmé, mais c'est en vain, et, s'il en retrouve en sa pensée quelques traits épars, ils sont difformes, sans lien entre eux, et semblent être le résultat d'un c |
 | `PROMPT_GENERATIONS/2026-12-12/run-37/styles-random.txt` | text | 1,005 | .txt · 5b19cad9224bdff4 · native prompt a it of the Dans ref_index released hydrothermometer the motion, sound uploads of his Or wa |
-| `PROMPT_GENERATIONS/README.md` | text | 378 | .md · eaac46071dec5cbd · # Prompt Generations |
+| `PROMPT_GENERATIONS/2026-12-12/run-38/lyrics.txt` | text | 1,468 | .txt · f8df5ea7e7a5361c · # DON'T RUN CODE IN THE CONVERSATION; # DON'T RUN CODE; # DON'T RUN; # DON'T RUN; # DON'T RUN |
+| `PROMPT_GENERATIONS/2026-12-12/run-38/README.md` | text | 1,712 | .md · ccf85d401b24a3e2 · # Prompt generation batch — Issue #44, run 38; ## Contents; ## Run result and quality note |
+| `PROMPT_GENERATIONS/2026-12-12/run-38/styles-modular.txt` | text | 717 | .txt · 34608d6ae5471847 · The ancient history of the Rhinoceros is interesting, but intricate. It seems to be mentioned in several passages of the Scriptures, in most of which the animal |
+| `PROMPT_GENERATIONS/2026-12-12/run-38/styles-random.txt` | text | 1,048 | .txt · c06a149edb526cc2 · Assistant-maintained research my_files/file_00000000c64881f68281697e838cc7be source data I've* had Conver |
+| `PROMPT_GENERATIONS/README.md` | text | 424 | .md · 6349344a0b649d1c · # Prompt Generations |
 | `README.md` | text | 11,328 | .md · daeecf3408bf153b · # DON'T RUN CODE IN THE CONVERSATION UNLESS IT'S NECESSARY FOR BUILDING NEW ARCHIVE INFRASTRUCTURE. LET THE CODE RUN IN ; # KleineMcKnightMusic; ## How to use the repository; ### 1. Find source material; ### 2. Run a tool; ### 2a. Run the song-shaped Lyrics and Styles pullers through the Workbench; ### 3. Configure a hopper-pull request; ## Available tools; ### Repository-level tools — `tools/`; ### Suno workdesk tools — `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/`; ### GitHub Actions workflows; ## Working conventions |
 | `RESEARCH_WORKDESKS/MEDIATLAS/ACTIVE_TRAY.md` | text | 3,213 | .md · 39b5416e57a13751 · # Active Tray; ## Current operation; ## Working plan; ## First question set; ## Completed design work; ## Immediate procedure; ## Handoff |
 | `RESEARCH_WORKDESKS/MEDIATLAS/DECISION_LOG.md` | text | 3,604 | .md · cbb247945994655c · # Decision Log; ## 2026-12-08 — Initial workspace structure; ## 2026-12-08 — Implementation and code-reuse latitude; ## 2026-12-09 — Continuity architecture and transition to inquiry |
@@ -1090,7 +1094,7 @@ Generated automatically from Git-tracked files. This is an inventory, not a copy
 | `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/word_rhyme_pull.py` | text | 18,081 | .py · f26210591a7e6832 · #!/usr/bin/env python3; # Newlines and other whitespace are not boundaries in this sampler.; # Probe random cross-hopper document pairs; prefer twelve distinct shared rhyme classes.; # A and B are unique rhyme classes for this stanza; each pair; # uses distinct source occurrences from the two selected documents.; # Derive section roles from the actual pulls, not their requested patterns.; # Each arrangement uses every pulled stanza once, with the chorus repeated.; # Trim templates to the number of verse stanzas while retaining section order. |
 | `SUNO_WORKDESKS/WORKSHOP_INDEX.md` | text | 19,843 | .md · 23e5768cc432fef5 · # KleineMcKnightMusic Workshop Index; ## 1. Start here; ## 2. Existing indexes and index-like documents; ## 3. Repository map by major work area; ### 3.1 Core music workshop; ### 3.2 Other workdesks and project areas; ### 3.3 Source archives and research; ### 3.4 Tools, tests, and documentation; ## 4. Suno LLM Workshop document directory; ## 5. Existing source-mining and hopper architecture; ## 6. Indexing layers — keep their jobs distinct; ## 7. Coverage, confidence, and known gaps |
 | `SUNO_WORKDESKS/WORKSHOP_SCRATCHPAD.md` | text | 21,929 | .md · c453e7a251868292 · # Workshop Scratchpad; ## Working principles; ## Entry 001 — Clinamen / deterministic reinterpretation of image-prompt residue; ### Source string; ### Core proposal; ### Illustrative direct readings; ### Other possible readings of `3:2`; ### Other tokens: `--q 2`; ### Ratios and malformed or extreme values; ### Literal, impossible, and intentionally awkward musical instructions; ### Multi-line and cross-sectional transformations; ### Weighted interpretation and selection framework |
-| `TASKHEAD.md` | text | 15,691 | .md · 9bd3763dfbc6945c · # TASKHEAD — CORE GRAMMAR & RESERVED SETS; ## 1. PURPOSE / GOVERNANCE; ## 2. TOKEN GRAMMAR; ## 3. CORE HEAD / POINTER OPERATORS; ## 4. CURSORS / STATE / CHECKPOINTS; ## 5. RECOMMENDED SEMANTIC PRINCIPLES; ## 6. COMPOSITIONAL ICONOGRAPHY; ## 7. SPECIFIC DESIGNATORS / CANDIDATE RESERVED SETS; ## 8. ADDRESSING / DIRECTORY STRUCTURE; ## 9. CREDENZA / WORKFLOW IMPLEMENTATION; ## 10. ADOPTION PRINCIPLE; ## 11. PROMPT-GENERATION OUTPUT DELIVERY |
+| `TASKHEAD.md` | text | 16,211 | .md · e0b8be56c853fc8e · # TASKHEAD — CORE GRAMMAR & RESERVED SETS; ## 1. PURPOSE / GOVERNANCE; ## 2. TOKEN GRAMMAR; ## 3. CORE HEAD / POINTER OPERATORS; ## 4. CURSORS / STATE / CHECKPOINTS; ## 5. RECOMMENDED SEMANTIC PRINCIPLES; ## 6. COMPOSITIONAL ICONOGRAPHY; ## 7. SPECIFIC DESIGNATORS / CANDIDATE RESERVED SETS; ## 8. ADDRESSING / DIRECTORY STRUCTURE; ## 9. CREDENZA / WORKFLOW IMPLEMENTATION; ## 10. ADOPTION PRINCIPLE; ## 12. WORKING BRANCH AND PROMPT DELIVERY RULES |
 | `tests/test_random_hopper_compiler.py` | text | 1,838 | .py · 42d7a57dc47011e8 · import importlib.util |
 | `tests/test_source_hopper.py` | text | 4,136 | .py · 0a3e3552d25a9e8f · from __future__ import annotations |
 | `tests/test_well_fuck_browser_regression.py` | text | 6,073 | .py · 38797ecc8184be3a · #!/usr/bin/env python3; # Restart Chromium per seed to bound memory in longer suites. |
