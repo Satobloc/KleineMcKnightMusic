@@ -44,6 +44,19 @@ class SongShapedLyricsTests(unittest.TestCase):
         ]
         self.assertGreater(selections.count("Lyrics_Hopper"), 700)
 
+    def test_load_docs_reads_code_and_only_excludes_no_pull_hopper(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            corpus = Path(tmp)
+            source = corpus / "Lyrics_Hopper"
+            source.mkdir()
+            (source / "snippet.py").write_text("def source_code(): return 'night light'", encoding="utf-8")
+            excluded = corpus / "NO-PULL_REF_HOPPER"
+            excluded.mkdir()
+            (excluded / "reference.py").write_text("def should_not_appear(): pass", encoding="utf-8")
+            loaded = word_rhyme_pull.load_docs(corpus)
+            self.assertEqual(set(loaded), {"Lyrics_Hopper"})
+            self.assertIn("snippet.py", [doc["path"] for doc in loaded["Lyrics_Hopper"]])
+
     def test_full_run_creates_six_stanzas_and_song_arrangement_under_limit(self):
         try:
             import cmudict  # noqa: F401
@@ -62,6 +75,7 @@ class SongShapedLyricsTests(unittest.TestCase):
                 (folder / "source.txt").write_text(text, encoding="utf-8")
             with patch.object(sys, "argv", [
                 "word_rhyme_pull.py", "--corpus", str(corpus), "--out", str(out),
+                "--manifest-out", str(root / "pull_manifest.json"),
                 "--seed", "20261211", "--stanza-count", "6", "--max-chars", "5000",
             ]):
                 word_rhyme_pull.main()
