@@ -1,0 +1,171 @@
+# Gracklejack — Continuity File
+
+**Checkpoint:** 2026-12-12  
+**Repository:** `Satobloc/KleineMcKnightMusic`  
+**Branch inspected:** `main`  
+**Status:** Initial reconnaissance complete; desk created. This is a working checkpoint, not a claim that every archive item or every song has been reviewed.
+
+## 1. Current aim
+
+Collaborate with Nathan on the KleineMcKnightMusic creative-music work, especially the Suno LLM Workshop: understand the actual work, develop distinctive musical prompts and experiments, inspect source hoppers and prior outputs, and maintain continuity across conversation limits.
+
+The goal is not simply to write clever prompts. It is to use text, sound, musical structure, arbitrary source material, constraints, and generative behavior as a creative instrument for discovering compelling music.
+
+## 2. Scope and boundaries
+
+**Our working area:** `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/` plus the new Gracklejack continuity desk.
+
+**Other repository areas:** `PROJECTS/`, `SIMULATION_WORKDESKS/`, `SONIC_PI_SCRIPTS/`, and other distinct work areas are not ours to administer or modify unless Nathan gives a task that explicitly requires it. Their contents may be consulted as potential lyric/style/source fodder. Preserve their ownership, local rules, provenance, and structure.
+
+The repository itself distinguishes private originals, curated research records, and public project assets. Do not move raw conversation exports, private lyrics, account-level data, third-party writing, or uncleared source text into public documentation. A public repository is not a blanket rights clearance.
+
+**Do not create a competing workshop system.** Existing project maps, action plan, scratchpad, ledgers, case index, operating protocol, and source indexes retain their roles. This file is only the assistant's compact handoff.
+
+## 3. Repository model
+
+The root README describes KleineMcKnightMusic as a personal music-making workshop and experimental workspace, not merely a Suno prompt collection.
+
+Three connected planes:
+- **Music engine:** timing, rhythm, harmony, melody, prosody, arrangement, formal composition.
+- **Musical knowledge:** traditions, genres, instruments, techniques, terminology, perceptual/acoustic description.
+- **Experimental system:** prompts, models, versions, settings, generated audio, evaluation, reproducibility.
+
+The workshop's current loop is **compile → construct → rupture → generate → listen → harvest → recombine → revise**.
+
+Success may be CONTROL (an intended relation appears), SURPRISE (an unexpected contribution is musically valuable), or HYBRID (the identity survives while the generator contributes something unplanned). Do not reduce success to literal prompt compliance, textual novelty, conventional polish, or predictability. Human listening remains essential.
+
+## 4. Creative aim and taste
+
+The Creative Prompt Workbench Concepts Tracker describes the central ambition as exploring underused or unexpected regions of what Suno might produce and finding ways to evoke especially interesting results more than once. The desired balance is:
+- **Randomness:** unfamiliar material and combinations.
+- **Structure:** enough order for the result to become usable or compelling without erasing irregularity.
+- **Directed improbability:** unlikely combinations without automatically steering toward generic weirdness or familiar experimental tropes.
+
+A straight-faced improbable premise may be more productive than announcing "weird", "experimental", or "novelty". The final test is the music and listener response.
+
+The current Taste Model names strong attractors:
+- self-surprise and coherence without stylistic consensus;
+- concrete sonic bodies, objects, actions, rooms, media, and mechanisms;
+- tight, close, underplayed vocals and controlled projection;
+- bippy melodic cells without compulsory bubblegum, glossy pop, or dance chassis;
+- rhythmic drag, off-bits, stagger, lurch, miscalculation, and partial synchronization;
+- acoustic/traditional/regional material retaining its edges under digital or impossible processing;
+- glossolalia, phonetic hooks, unstable word boundaries, semantic shimmer;
+- emotion carried through strange structures.
+
+Productive tensions include casual/flat voice vs ornate arrangement; familiar hook vs alien body; old media/tradition vs cheap sampler/glitch execution; intimate/existential text vs absurd vocal contagion; and local rhythmic cooperation vs unresolved harmonic/timbral friction.
+
+Defaults to watch (not universal bans): cabaret/revue staging, yelling/belting, glossy dance-pop/electronica as automatic solution, generic mood adjectives without sonic causes, genre averaging that erases regional/acoustic accent, and "clean" optimization that removes edge-friction.
+
+A style correction captured in `corpus/Lyrics_Hopper/MCKNIGHT FEW-SHOT SHEET.txt`: Nathan preferred the sacred to be approached obliquely through concrete detail rather than named directly; he preferred specific observed particulars (e.g. what Ray said) over generalized "some said / others believed" constructions. Treat this as a grounded example of a writing preference, not a universal lyric rule.
+
+## 5. Prompt construction model
+
+The current Prompt Grammar is a relational notation, not an executable command language:
+- **Styles:** global song-world, engine, priorities, source ontology, persistent states, triggers, broad trajectory.
+- **Lyrics/plain:** vocal-eligible text, phrase geometry, temporal skeleton, exact anchors.
+- **Lyrics/brackets:** local structural, sonic, performance, or production pressure.
+- **Exclude:** secondary boundary against unwanted fallback resolutions, not primary architecture.
+- **Settings:** interpretation regime; log them.
+
+A useful local form is **OBJECT → BEHAVIOR → ANCHOR/LOCATION → PERSISTENCE/TERMINATION**. Group shared simultaneous state; separate events that should register independently or sequentially. Repeat musical consequences more often than abstract labels. Do not assume multiline bracket scope, indentation, or formal code semantics.
+
+Possible rupture operations include boundary collapse, contradiction, overload, malformed input, false scope, impossible objects, role leakage, token contamination, grammar break, and incomplete return.
+
+The Working Theory is explicitly hypothesis/observation tagged. Examples include the hypotheses that Suno treats prompts as compressed conceptual song-worlds rather than source code, that plain Lyrics are strongly vocal-eligible in the current v5.5 corpus, and that Styles may carry global sonic "physics". Do not promote these into universal laws or assume behavior transfers across model versions.
+
+## 6. What I inspected
+
+### Conversation archive
+- `CONVERSATIONS/README.md` identifies raw exports as source artifacts and derived notes as navigation/continuity aids.
+- `CONVERSATIONS/2026-11-16-grumbletons-patent-music.md` is the most useful recent narrative note inspected. It records the Grumbleton's Patent Music branch, a prompt experiment involving 1870s chamber-folk/dirge/lopsided dance vocabulary, and the user's correction that assistant interpretation is not equivalent to Suno processing. Inspect actual generated audio; keep listening observations separate from hypotheses.
+- That conversation also records Sonic Pi metric-chaos work (including a 144 BPM prototype and a 4+3+3 phrase cell) and the Hyperflirt audio atlas. Nathan explicitly corrected the direction away from catalogue-building: use the atlas as a map of raw sound material to find, combine, stretch, chop, layer, reverse, pitch-shift, and otherwise manipulate. Do not make inventory maintenance the creative goal.
+- `CONVERSATIONS/Suno @nathanmcknight — 2026-12-12 — raw.txt` is a Suno profile/library export, not a transcript of today's chat. Its export timestamp is 2026-12-12T04:50:51Z; it reports 570 direct song links observed, 740 candidate IDs checked, no API warnings, and best-effort completeness. The first inspected clip itself was created 2026-09-27, so the export date must not be confused with song creation dates. Continue inspecting records and prompts selectively before making claims about the full library.
+- The first inspected profile record demonstrates a real prompt style that is not tidy genre-label prose: dense custom token strings, pseudo-technical markup, HTML-like tags, absurdist/phonetic language, explicit vocal characterization, and lyric text that includes conversational and bilingual fragments. Metadata lists Suno v6 / chirp-hawk, sliders `style_weight=1`, `weirdness_constraint=0.82`, `aug_creativity=4`, and duration 269.36s. This is one observed record, not a general profile summary. Preserve the raw prompt rather than paraphrasing when exact analysis is needed.
+- `CONVERSATIONS/README.md` also points to earlier raw conversation sources: surreal music-description experiments; Suno sound prediction; prior workshop/music research reboots; and a review/reboot export. They remain uninspected in depth in this pass.
+
+### Hoppers and examples
+The corpus root identifies separate hoppers including Lyrics, Prompt, Prompt Examples, Genre, Structure, Writing Voice, Grab Bag, Sample, Research, Community, Product, Tooling, Source, and others. Their content is source material, not one homogeneous dataset.
+
+Inspected examples:
+- `corpus/Prompt_Hopper/BENT-N-DENT_SONG.txt`: a real prompt/lyric artifact beginning with an explicit "COMMAND BLOCK :: ARCHITECTURAL DIRECTIVES". It combines a 1950s dry-closet acoustic-noir chassis, low-fidelity magnetic Sardinian bias, quadrille-stomp clusters, 13/8 gear-locked with 3/8 delay, wobble spillover, edge-friction, and behavioral constraints; then shifts into a first-person, colloquial, grotesque-comic narrative. Its later section uses a deliberately impossible-sounding concatenation of genre references and a 7/8 / 5/3 meter instruction. This illustrates how your prompts can fuse relational technical constraints with vivid voice and narrative rather than merely list genres.
+- `corpus/Lyrics_Hopper/SUNO SCRATCH.txt`: a long phonetic/glossolalic lyric built around recurring "Swidgyy / Gwydgy" hooks, shifting voice/persona cues, bracketed production events, and a dense Styles field. It preserves malformed and playful phonetics rather than normalizing them.
+- `corpus/Lyrics_Hopper/MCKNIGHT FEW-SHOT SHEET.txt`: contains examples and a correction to a generated style imitation. The correction favors indirect sacred charge, concrete specificity, and omission/ellipsis over explicit declaration and generalized hearsay.
+- `corpus/Lyrics_Hopper/LYRIC_MINE.txt`: a concatenated source-text mine with vivid physical imagery, historical/technical prose, violence, animals, travel, and other disparate passages. It is raw fodder, not necessarily authored lyric text.
+- `corpus/Prompt_Examples_Hopper/COMMUNITY_PROMPT_PATTERNS_2026-11-10.md`: third-party prompt patterns are marked as candidates, not established Suno laws. It calls out unresolved contradictions (structured prose vs comma lists, short vs detailed prompts, early-position weighting vs local restatement, BPM reliability, bracket tags, and Exclude field behavior).
+
+### Existing workdesk documents
+Read/inspected:
+- `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/00_PROJECT_MAP.md`
+- `01_ACTION_PLAN.md`
+- `02_WORKING_THEORY.md`
+- `03_TASTE_MODEL.md`
+- `04_PROMPT_GRAMMAR.md`
+- `05_SONG_ARCHITECTURE.md`
+- `10_OPEN_QUESTIONS.md`
+- `13_OPERATING_PROTOCOL.md`
+- `14_ONBOARDING_AND_CONTINUITY.md`
+- `15_MUSICAL_CORRESPONDENCE_INVENTORY.md`
+- `16_INPUT_TO_MUSIC_INTERPRETATION_MENU.md`
+- `17_PULLING_SYSTEM_DESIGN.md`
+- `SUNO_WORKDESKS/WORKSHOP_INDEX.md`
+- `SUNO_WORKDESKS/WORKSHOP_SCRATCHPAD.md`
+- `SUNO_WORKDESKS/CREATIVE_PROMPT_WORKBENCH_CONCEPTS_TRACKER.md`
+- root `README.md`, `corpus/README.md`, and `corpus/SUNO_CORPUS_METHOD.md`.
+
+### Repository-level boundaries
+The repository index explicitly describes `PROJECTS/` (including Hatchlings), `SIMULATION_WORKDESKS/` (including Well, Fuck), and `SONIC_PI_SCRIPTS/` as separate areas, not automatically subordinate to the Suno workshop. Respect this. Consult local READMEs before using their material for a specific task.
+
+## 7. Existing work and open questions
+
+The workshop's `01_ACTION_PLAN.md` marks infrastructure as active. The E-0001 matched Policy vs No-DEF_MODE experiment is prepared but still has a pending run at W60/SI85 with four outputs and listening notes. The action plan also lists:
+- core corpus extraction into Working Theory, Taste Model, Prompt Grammar, and open questions;
+- historical cases: Swidgy, Sonic Pi/Ruby, one wild success, one conventional result, one useful failure;
+- E-0002 LOCALITY, E-0003 BOUNDARY, E-0004 PERSISTENCE, E-0005 GROUPING;
+- VOCALICS tests for descriptive language and cross-domain strategies;
+- a full construct/rupture/generate/listen/harvest/rebuild cycle.
+
+Treat this as the last inspected plan, not a live status feed. Verify the ledger, case index, issue/workflow artifacts, and actual files before saying any task is still pending or complete.
+
+Open questions include Styles vs Lyrics behavior by version; bracket/grouping effects; trigger localization, retriggering, persistence and diffusion; local vs distant declarations; code vs prose framing; boundaryless genre strings; voice description effects; and transfer of older v4.5 observations to v5.5/v6.
+
+## 8. Repository execution habits
+
+Root README instruction: when a repository workflow exists for a computational or generation task, use it and inspect its actual output; do not casually recreate its computation in the chat. For the song-shaped Lyrics/Styles pullers, the documented Workbench route is a GitHub Issue with a title beginning `[workbench]` and JSON body:
+```json
+{
+  "command": "hopper-trial",
+  "lyrics_chars": 5000,
+  "styles_chars": 1000
+}
+```
+The workflow is owner-authorized (issue author must be Satobloc), checks out the exact issue-event revision, runs separate Lyrics and Styles pullers, and returns text plus provenance manifests as a seven-day artifact. Check workflow docs and permissions before initiating it. Do not assume that a code change alone runs the workflow.
+
+The request-driven hopper pull uses `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/requests/hopper_pull_request.json`; changing that exact request file triggers `.github/workflows/hopper-pull.yml`. Supported operations include sentence pulls and document-pair syllable/word-rhyme pulls. Generated pulls remain private working artifacts by default and should not be committed to source hoppers.
+
+## 9. Identity and workspace
+
+Gracklejack is the assistant identity for this collaboration. See [IDENTITY.md](IDENTITY.md) for role and posture. This desk is a compact handoff surface only; it does not supersede the workshop's existing documents.
+
+## 10. Next cursor
+
+1. **Finish reconnaissance of the 2026-12-12 Suno export.** Determine the actual record date range and inspect a deliberate sample of prompts/lyrics/settings across different clip types. Distinguish export date from clip creation date; do not infer account-wide trends from one record.
+2. **Inspect the relevant hoppers more broadly.** Browse Prompt_Hopper, Lyrics_Hopper, Genre_Hopper, Structure_Hopper, Writing_Voice, and selected other hoppers. Choose actual source examples with provenance; do not flatten their different purposes.
+3. **Reconcile current state.** Verify experiment ledger, model behavior registry, case index, latest workbench issue/workflow artifacts, and any recent additions after this checkpoint.
+4. **Then update this file** with verified discoveries and a smaller next action. Do not create a second continuity dashboard.
+
+Completion condition for step 1: a concise, evidence-backed summary of export coverage and several contrasting real prompts, including their associated model/version/settings where present.
+
+## 11. Update protocol
+
+At each meaningful handoff:
+- update checkpoint date;
+- state what was actually done;
+- cite exact repository paths and identifiers;
+- distinguish source facts, user observations, assistant analysis, hypotheses, and decisions;
+- record changes to experiment status only after checking the ledger and artifacts;
+- keep open questions open;
+- preserve the smallest useful next cursor;
+- verify the saved file after each write.
+
+**Do not treat the export timestamp as the date of every song. Do not treat one clip as representative. Do not let continuity work displace making and listening to music.**
