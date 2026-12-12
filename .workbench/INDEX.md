@@ -3,11 +3,11 @@
 Generated automatically from Git-tracked files. This is an inventory, not a copy of document contents.
 
 - Files indexed: **1102**
-- Indexed revision: `34cf413`
+- Indexed revision: `b0843ef`
 
 | Path | Kind | Bytes | Type · SHA-256 prefix · document cues |
 |---|---:|---:|---|
-| `.github/workflows/hopper-compiler-trial.yml` | text | 2,169 | .yml · c0097b5b6a61cfd4 · name: Hopper Compiler Trial |
+| `.github/workflows/hopper-compiler-trial.yml` | text | 2,006 | .yml · 9159fbca33ea98d4 · name: Hopper Compiler Trial |
 | `.github/workflows/hopper-pull.yml` | text | 1,271 | .yml · 1725d1be404882cd · name: Hopper Pull |
 | `.github/workflows/repository-index.yml` | text | 1,296 | .yml · 9e1de2400fd0f151 · name: Repository Index |
 | `.github/workflows/source-hopper-checks.yml` | text | 742 | .yml · 35792f3f19bbdb18 · name: Source Hopper Checks |
