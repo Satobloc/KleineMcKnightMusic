@@ -30,7 +30,7 @@ jobs:
         run: python tools/index_repository.py
       - name: Commit index when it changed
         run: |
-          if git diff --quiet -- .workbench/INDEX.md; then
+          if git diff --quiet -- .workbench/INDEX.md && git ls-files --error-unmatch .workbench/INDEX.md >/dev/null 2>&1; then
             echo "Repository index is already current."
             exit 0
           fi
