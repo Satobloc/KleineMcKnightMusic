@@ -289,7 +289,7 @@ WORK FIRST; ARCHITECTURE SERVES WORK
 
 
 
-## 12. WORKING BRANCH AND PROMPT DELIVERY RULES
+## 11. WORKING BRANCH AND PROMPT DELIVERY RULES
 
 `main` is the working branch. Do not create new branches. Bring useful existing branch work into `main` by integrating the files, preserving newer `main` content and all unrelated repository material. Do not blindly merge stale branch histories or accept branch deletions that remove existing workspaces. When a branch's useful changes are already present in `main`, treat that work as integrated rather than reintroducing an older version.
 
