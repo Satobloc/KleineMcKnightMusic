@@ -300,6 +300,7 @@ def run_pipeline(
     module_chances: dict[str, float] | None = None,
     selected_modules: list[str] | None = None, order: list[str] | None = None,
     repeats: int = 1, substitution_percent: tuple[float, float] = (0.10, 0.50),
+    max_cycles: int = 5, target_min: int = 500, target_max: int = HARD_MAX_CHARS,
 ) -> tuple[str, dict]:
     rng = random.Random(seed)
     poles = poles or PoleWeights()
@@ -310,6 +311,10 @@ def run_pipeline(
         raise ValueError("substitution percentages must satisfy 0 <= min <= max <= 1")
     if repeats < 1:
         raise ValueError("repeats must be at least 1")
+    if max_cycles < 1:
+        raise ValueError("max_cycles must be at least 1")
+    if not 0 <= target_min < target_max:
+        raise ValueError("target range must satisfy 0 <= min < max")
     chances = dict(DEFAULT_CHANCES)
     if module_chances:
         unknown = set(module_chances) - set(MODULES)
@@ -342,20 +347,55 @@ def run_pipeline(
         rng.shuffle(execution_order)
     output = base
     executed = []
-    for _ in range(repeats):
+    cycle_records = []
+    best_output = None
+    best_score = None
+    previous_order = execution_order[:]
+    cycles_run = 0
+    for cycle in range(1, max_cycles + 1):
+        cycles_run = cycle
+        if cycle > 1 and execution_order:
+            next_order = execution_order[:]
+            rng.shuffle(next_order)
+            if len(next_order) > 1 and next_order == previous_order:
+                next_order = next_order[1:] + next_order[:1]
+            execution_order = next_order
+        cycle_start = len(output)
+        cycle_trace_start = len(executed)
         for module in execution_order:
             before = len(output)
             output = TRANSFORMS[module](output, context, rng)
-            executed.append({"module": module, "pass": len(executed) + 1,
+            executed.append({"module": module, "cycle": cycle,
+                             "pass": len(executed) + 1,
                              "input_characters": before, "output_characters": len(output)})
+        cycle_length = len(output)
+        in_range = target_min <= cycle_length <= target_max
+        score = (0 if in_range else 1, abs(cycle_length - TARGET_CHARS))
+        if best_score is None or score < best_score:
+            best_score, best_output = score, output
+        cycle_records.append({
+            "cycle": cycle, "input_characters": cycle_start,
+            "output_characters": cycle_length, "within_target_range": in_range,
+            "execution_order": execution_order[:],
+            "modules_executed": len(executed) - cycle_trace_start,
+        })
+        previous_order = execution_order[:]
+        if in_range or not execution_order:
+            break
+    output = best_output if best_output is not None else output
     pre_cap_length = len(output)
-    output, was_truncated = enforce_final_ceiling(output)
+    was_truncated = False
     manifest = {
         "seed": seed, "initial_material": base, "final_material": output,
         "base_pull_manifest": base_manifest, "module_chances": chances,
         "explicit_modules": selected, "eligible_modules": eligible,
         "execution_order": execution_order, "execution_trace": executed,
         "module_events": context["events"], "repeats": repeats,
+        "retry_policy": {"target_min": target_min, "target_max": target_max,
+                         "max_cycles": max_cycles, "cycles_run": cycles_run,
+                         "target_met": target_min <= len(output) <= target_max,
+                         "cycle_history": cycle_records,
+                         "selected_candidate_characters": len(output)},
         "coordinate_controls": {"pole_weights": asdict(poles), "proximity": proximity},
         "substitution_percent_range": list(substitution_percent),
         "character_policy": {"normal_target": TARGET_CHARS, "overflow_allowance": 500,
@@ -377,6 +417,9 @@ def main() -> None:
     parser.add_argument("--modules", nargs="*", choices=MODULES, default=[])
     parser.add_argument("--order", nargs="*", choices=MODULES)
     parser.add_argument("--repeats", type=int, default=1)
+    parser.add_argument("--max-cycles", type=int, default=5)
+    parser.add_argument("--target-min", type=int, default=500)
+    parser.add_argument("--target-max", type=int, default=1500)
     parser.add_argument("--substitution-min", type=float, default=0.10)
     parser.add_argument("--substitution-max", type=float, default=0.50)
     parser.add_argument("--chance", action="append", default=[], metavar="MODULE=0.25")
@@ -398,12 +441,15 @@ def main() -> None:
         PoleWeights(args.atmospheric, args.bouncy, args.organic, args.mechanical),
         args.proximity, chances, args.modules, args.order, args.repeats,
         (args.substitution_min, args.substitution_max),
+        args.max_cycles, args.target_min, args.target_max,
     )
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "styles.txt").write_text(output, encoding="utf-8")
     (args.out / "styles_manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Styles: {len(output)} characters (pre-cap: {manifest['character_policy']['pre_cap_characters']})")
+    retry = manifest["retry_policy"]
+    print(f"Styles: {len(output)} characters; cycles={retry['cycles_run']}/{retry['max_cycles']}; "
+          f"target_met={retry['target_met']}")
 
 
 if __name__ == "__main__":
