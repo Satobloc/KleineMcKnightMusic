@@ -29,8 +29,12 @@ def tracked_files() -> list[Path]:
 
 def describe(path: Path) -> tuple[str, str, str]:
     relative = path.relative_to(ROOT).as_posix()
-    data = path.read_bytes()
-    digest = hashlib.sha256(data).hexdigest()[:16]
+    hasher = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            hasher.update(chunk)
+    digest = hasher.hexdigest()[:16]
+    size_bytes = path.stat().st_size
     suffix = path.suffix.lower() or "(no extension)"
     if suffix == ".pdf":
         kind = "PDF"
@@ -47,9 +51,9 @@ def describe(path: Path) -> tuple[str, str, str]:
     else:
         kind = "file"
     details = ""
-    if kind == "text" and len(data) <= MAX_PREVIEW_BYTES:
+    if kind == "text" and size_bytes <= MAX_PREVIEW_BYTES:
         try:
-            content = data.decode("utf-8-sig")
+            content = path.read_text(encoding="utf-8-sig")
         except UnicodeDecodeError:
             kind = "binary"
         else:
@@ -66,7 +70,7 @@ def describe(path: Path) -> tuple[str, str, str]:
                 details = first[:160]
     elif kind == "text":
         details = "text preview omitted (file exceeds 1 MB)"
-    return kind, f"{len(data):,}", f"{suffix} · {digest} · {details}"
+    return kind, f"{size_bytes:,}", f"{suffix} · {digest} · {details}"
 
 
 def build_index() -> str:
