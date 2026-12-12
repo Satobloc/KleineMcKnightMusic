@@ -25,9 +25,9 @@ PDF_EXTENSION = ".pdf"
 SKIP_NAMES = {".ds_store", "thumbs.db", "desktop.ini"}
 EXCLUDED_HOPPERS = {"NO-PULL_REF_HOPPER"}
 MAX_FILE_BYTES = 25 * 1024 * 1024
-QUALIFY_RE = re.compile(r"(?:styles|genre)", re.IGNORECASE)
 WORD_RE = re.compile(r"\b[\w]+(?:['’\-][\w]+)*\b", re.UNICODE)
 EVERYNOISE_NAMES = {"every noise at once.pdf", "everynoiseintro.pdf"}
+NO_PULL_HOPPER = "NO-PULL_REF_HOPPER"
 
 
 @dataclass(frozen=True)
@@ -88,15 +88,28 @@ def load_documents(corpus: Path) -> tuple[list[Document], dict[str, list[str]]]:
             skipped["unreadable"].append(rel)
             continue
 
-        filename_match = bool(QUALIFY_RE.search(path.name))
-        everynoise_match = path.name.casefold() in EVERYNOISE_NAMES or "everynoise" in path.stem.casefold()
-        if not (filename_match or everynoise_match or QUALIFY_RE.search(text)):
+        if relative.parts and relative.parts[0] == NO_PULL_HOPPER:
             continue
         spans = tuple(WORD_RE.finditer(text))
         if not spans:
             continue
         documents.append(Document(rel, text, spans))
     return documents, skipped
+
+
+def document_weight(document: Document) -> float:
+    parts = Path(document.path).parts
+    hopper = parts[0] if parts else ""
+    if any("everynoise" in part.casefold() or "every noise" in part.casefold()
+           for part in parts):
+        return 16.0
+    if hopper == "Genre_Hopper":
+        return 8.0
+    return 1.0
+
+
+def weighted_document_choice(documents: list[Document], rng: random.Random) -> Document:
+    return rng.choices(documents, weights=[document_weight(doc) for doc in documents], k=1)[0]
 
 
 def sample_document(document: Document, rng: random.Random) -> str:
@@ -117,7 +130,7 @@ def build_report(
     provenance: list[str] = []
     output = ""
     while len(output) < max_chars:
-        document = rng.choice(documents)
+        document = weighted_document_choice(documents, rng)
         sample = sample_document(document, rng)
         separator = " " if output else ""
         remaining = max_chars - len(output) - len(separator)
@@ -131,7 +144,9 @@ def build_report(
             ]
             if not eligible:
                 break
-            document, word = rng.choice(eligible)
+            document, word = rng.choices(
+                eligible, weights=[document_weight(doc) for doc, _ in eligible], k=1
+            )[0]
             sample = word.group()
         if not sample:
             break
@@ -148,7 +163,8 @@ def build_report(
                                  or "every noise at once" in doc.path.casefold()],
         "samples": pieces,
         "sample_sources": provenance,
-        "sampling_rule": "random contiguous spans of one or two words, drawn from anywhere in qualifying documents",
+        "sampling_rule": "random contiguous spans of one or two words, drawn from every readable source-hopper document except NO-PULL_REF_HOPPER",
+        "hopper_weighting": {"Genre_Hopper": 8, "EveryNoise_content": 16, "all_other_hoppers": 1},
     }
     return output, stats
 
@@ -162,7 +178,7 @@ def wrap_field(text: str, width: int = 105) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Build a random one/two-word Styles field from style/genre documents."
+        description="Build a random one/two-word Styles field from all eligible source hoppers, weighted toward genres and EveryNoise."
     )
     parser.add_argument("--corpus", type=Path, default=Path("corpus"))
     parser.add_argument("--out", type=Path, default=Path("style_word_pulls"))
