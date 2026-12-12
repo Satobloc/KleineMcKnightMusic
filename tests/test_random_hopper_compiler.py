@@ -60,7 +60,7 @@ class HopperSelectionTests(unittest.TestCase):
         noise = compiler.Fragment("noise", "Genre_Hopper", "Genre_Hopper/EveryNoise/a.csv")
         self.assertEqual(compiler.fragment_source_weight(lyrics, True, True), 16)
         self.assertEqual(compiler.fragment_source_weight(genre, True, True), 8)
-        self.assertEqual(compiler.fragment_source_weight(noise, True, True), 128)
+        self.assertEqual(compiler.fragment_source_weight(noise, True, True), 16)
 
     def test_combined_output_folder_contains_only_prompts_file(self):
         out = self.corpus / "generations"
