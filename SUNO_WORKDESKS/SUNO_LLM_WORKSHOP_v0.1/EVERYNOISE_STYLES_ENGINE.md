@@ -73,40 +73,33 @@ Modules execute sequentially and receive the prior module's output.
 
 ### Module behavior
 
-- \`passage_replacement\`: randomly replaces the current passage with a corpus
-  paragraph or a character-bounded passage. Overlong paragraphs are reduced
-  toward 1,000 characters by randomized sentence removal, probabilistic compound /
-  black-hole compaction, and then word / punctuation removal.
-- \`everynoise_only\`: replaces the current prompt with a fresh sequence of
-  single-word Every Noise pulls.
-- \`everynoise_substitution\`: replaces a random percentage of prompt words
-  (default range 10–50%) with single-word Every Noise pulls. This operation is
-  distinct from Every Noise-only mode.
-- \`affix_mutation\`: learns frequent short prefixes and suffixes from corpus
+- `passage_replacement`: selects a source-passage fragment, replaces every word
+  in that fragment with a single-word Every Noise term, then appends the mutated
+  fragment to the current Styles prompt. Existing prompt text is never replaced.
+- `everynoise_only`: strongly dresses the existing prompt by replacing 65–85%
+  of its words with single-word Every Noise pulls; original words and prompt
+  structure remain in place.
+- `everynoise_substitution`: replaces a random percentage of prompt words
+  (default range 10–50%) with single-word Every Noise pulls.
+- `affix_mutation`: learns frequent short prefixes and suffixes from corpus
   text and randomly attaches them to selected words.
-- \`compound_black_hole\`: randomly fuses adjacent words, hollows a central vowel cluster, and draws
+- `compound_black_hole`: randomly fuses adjacent words, hollows a central vowel cluster, and draws
   boundary characters from neighboring words into the compound.
 
-The coordinate controls affect Every Noise word selection, not whether a module
-activates. No module is required to meet a quota or balance another module.
+Every module transforms the current Styles prompt; none swaps in a raw source
+passage or discards the existing prompt. The coordinate controls affect Every
+Noise word selection, not whether a module activates.
 
-## Character policy and artifacts
+## Character policy and output
 
 The ordinary target is 1,000 characters. Transformations may overflow by up to
-500 characters; the final output is hard-truncated at 1,500 characters. The
-manifest records pre-cap length and whether truncation occurred. Every Noise
-substitution and Every Noise-only pulls are word-based and are not individually
-clamped to the ordinary 1,000-character target; the final pipeline ceiling still
+500 characters; the final output is hard-truncated at 1,500 characters. Every
+Noise substitutions operate on individual words; the final pipeline ceiling
 applies to the assembled output.
 
-The pipeline writes:
-
-- \`styles.txt\`: the plain Styles prompt field
-- \`styles_manifest.json\`: initial and final material, module chances and
-  activation, execution order, per-module character counts, transformation
-  events, source references, coordinate controls, and cap/truncation record
-
-Use \`--seed\` to reproduce a run. Omit it for fresh randomness.
+The pipeline writes only `styles.txt`, containing the generated Styles prompt.
+Execution and transformation details remain available to callers for tests but
+are not written into the generation folder.
 
 ## Scope boundary
 
