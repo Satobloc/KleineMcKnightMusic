@@ -238,3 +238,61 @@ The workshop's current aesthetic attractors and prompt grammar remain the best g
 ### Guardrails reaffirmed
 
 Other projects and workdesks in this repository are outside Gracklejack's administrative remit. Their material may be consulted as source fodder with provenance, but their files, code, policies, and continuity remain untouched. Do not create a competing workshop system, normalize original material, or let continuity administration displace making and listening to music.
+
+
+---
+
+## 13. Correction and workflow requirements — 2026-12-12
+
+### Recency correction
+
+Nathan clarified that the December 11 work is the newer material to prioritize. The previous checkpoint over-weighted October/November chat exports. Correct that emphasis.
+
+The current `CONVERSATIONS/` directory listing does not contain a raw December 11 transcript; its newest narrative conversation file is still the 2026-11-16 Grumbleton's Patent Music note. The December 11 activity is strongly represented in Workbench issues, workflow runs, commits, and generated artifacts. Do not mislabel these issue/workflow records as a raw ChatGPT transcript.
+
+### Verified December 11 Workbench sequence
+
+- Issue #25, `[workbench] Run current Lyrics and Styles pullers`, produced a successful Workbench run (workflow run `48799579146`). The tests passed; the Lyrics puller generated six stanzas with ABAB rhyme-pair uniqueness and a song arrangement under the 5,000-character limit; Styles was 999 characters. Artifact `workbench-25-23` remains available until 2026-12-18.
+- Issue #35, `[workbench] final all-module Styles run`, produced a successful run (workflow run `48838321203`) with seed `20261211`, all five modules explicitly selected and ordered as passage replacement → Every Noise only → Every Noise substitution → affix mutation → compound black hole. The output was 1,294 characters. Artifact `modular-styles-35-32` remains available until 2026-12-18.
+- The associated modular pipeline regression-test issues #27–#37 completed successfully at the end of the sequence, including final activation and character-ceiling tests.
+- Earlier in the day, several puller runs exposed failures and were iteratively corrected. Preserve that history; the successful final state does not erase the useful failure sequence.
+
+### Issue #38 — Dec 12 sample, now verified
+
+Issue #38 did trigger successfully (workflow run `48932423870`), despite the earlier checkpoint saying the run had not yet been verified. All five selected modules were eligible and the run completed, but no seed or explicit module order was supplied, so the execution order was randomized and the run is not exactly reproducible. The Styles output printed in the job log was only 47 characters:
+
+`auréau, La Philosophie9w Scolastique, Ed. 1872;`
+
+The artifact `modular-styles-38-35` was uploaded and remained available until 2026-12-19 at the time of inspection. Do not treat the 47-character result as a failure without examining the manifest; do not call it a full-length sample either.
+
+### User's interaction and output preferences
+
+- Minimize chat turns and explanatory analysis during creative generation. Do the work; show the result.
+- When generating Suno prompt material, present **Styles** and **Lyrics** as separate code windows (separate code blocks/components), never merged into a generic prompt. Show only the field(s) being worked on. Commentary is optional and brief.
+- Copy/paste material belongs in code windows. Do not preface results with long explanations, process narration, or unsolicited analysis.
+- Do not second-guess the requested sampling or randomness method. Suggestions are welcome, but Nathan decides whether a pull is random, structured, curated, or filtered.
+- Preserve soft boundaries between Styles and Lyrics. Cross-contamination and unexpected field placement can be productive.
+- Do not silently exclude code, narrative, malformed fragments, or other source classes from hopper pulls unless Nathan explicitly asks. Use only Nathan's source hoppers for the user-requested random pull; keep assistant-built/reference material separate.
+- For sampling, preserve source chunking and boundaries exactly as requested. Do not insert separators or normalize spacing unless asked. Single-character lines and multiple blank lines are not meaningful samples; otherwise retain the strangeness.
+
+### Proposed repository-side bulk desk (requested; not yet implemented)
+
+The user wants one compact batch interface for both archive research and creative generation:
+1. During chat, accumulate a list of independent jobs.
+2. Submit one manifest/command to the repository.
+3. Let repository scripts do the bulk work.
+4. Produce a compact, structured result package and full artifacts where appropriate.
+5. Fetch the compact result package in one call; inspect only the necessary source material thereafter.
+
+Initial design direction:
+- Build a deterministic archive index over `corpus/` and `CONVERSATIONS/`, with TXT/CSV and useful metadata (path, hopper, type, bytes, character/line counts, encoding/read status, conversation dates/message counts where parseable). Preserve original files; index is navigation only.
+- Add small-command archive operations: literal/regex search with bounded excerpts, exact-path fetch with optional line ranges, and index refresh.
+- Add a batch manifest so multiple search/fetch/index and allowlisted generation jobs can execute in one Workbench run. The package should include machine-readable JSON/CSV plus a compact text summary and provenance.
+- Prefer a single Workbench issue and a single workflow run per batch, rather than one issue per search or generation.
+- Keep raw user material and generated lyrics private; do not commit result packages containing source text or prompts into the public repository. Use short-lived Actions artifacts for full packages, and bounded job-log output for compact results that ChatGPT can retrieve.
+- Reuse existing puller and modular Styles scripts rather than reimplementing their logic. The batch runner must not silently alter their randomness, selection, or field-separation behavior.
+- Inspect the current `workbench-command.yml`, corpus boundaries, and tool interfaces before implementation. Keep the batch interface additive and test it.
+
+### Immediate continuation
+
+The user's latest message ended mid-sentence at "Let's run the". Do not guess which job was intended or launch a duplicate run. Ask what they wanted to run first. Issue #38 is already complete; the Dec 11 issue #35 and #25 outputs are also already generated.
