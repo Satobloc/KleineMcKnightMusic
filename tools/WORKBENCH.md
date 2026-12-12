@@ -54,6 +54,25 @@ Supported modes:
 
 Patch targets must already exist inside the repository. Symlinks and paths inside `.git` are rejected. Python replacements are syntax-checked before being applied. Patches run sequentially before worker jobs, so workers see the patched workspace. The coordinator does not commit changes; review the diff and commit deliberately.
 
+
+## Repository index and document pickup
+
+`tools/index_repository.py` builds `.workbench/INDEX.md` from Git-tracked files. The index records paths, file kinds, byte sizes, content hash prefixes, and Markdown headings or a short text cue. It inventories binary files too, without embedding their contents. The repository-index workflow refreshes and commits the index after pushes; the index-only commit does not retrigger indexing.
+
+Request source material as a normal Workbench job. It is collected into the same output package as worker results:
+
+```text
+@document SUNO_WORKDESKS/README.md
+@document docs/design-notes.md --section "Open Questions"
+@document docs/design-notes.md --lines 20-60
+
+@styles --seed 42
+
+!RUN
+```
+
+A document request can include the complete UTF-8 text file, one Markdown heading section, or an inclusive line range. Each request gets its own package folder. Requests reject paths outside the repository, symlinks, non-UTF-8 files, and files larger than 5 MB. PDF and other binary document extraction is not included in this first pickup version.
+
 ## Deliberate limits in this first version
 
 - One coordinator file; worker scripts remain independent.
