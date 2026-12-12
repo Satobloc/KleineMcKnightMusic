@@ -64,6 +64,30 @@ class HopperSelectionTests(unittest.TestCase):
         self.assertEqual(compiler.fragment_source_weight(genre, True, True), 8)
         self.assertEqual(compiler.fragment_source_weight(noise, True, True), 16)
 
+    def test_each_source_document_contributes_at_most_one_pull_globally(self):
+        hoppers = {
+            "Lyrics_Hopper": [
+                compiler.Fragment("first lyric block", "Lyrics_Hopper", "Lyrics_Hopper/multi.txt"),
+                compiler.Fragment("second lyric block", "Lyrics_Hopper", "Lyrics_Hopper/multi.txt"),
+                compiler.Fragment("another lyric", "Lyrics_Hopper", "Lyrics_Hopper/other.txt"),
+            ],
+            "Research_Hopper": [
+                compiler.Fragment("research block one", "Research_Hopper", "Research_Hopper/report.txt"),
+                compiler.Fragment("research block two", "Research_Hopper", "Research_Hopper/report.txt"),
+                compiler.Fragment("notes", "Research_Hopper", "Research_Hopper/notes.txt"),
+            ],
+        }
+        _, lyrics_manifest, _, styles_manifest = compiler.compile_both(
+            hoppers, 500, 500, __import__("random").Random(23)
+        )
+        selected_sources = [
+            item["source"] for item in lyrics_manifest + styles_manifest
+        ]
+        self.assertEqual(len(selected_sources), len(set(selected_sources)))
+        self.assertNotIn("Lyrics_Hopper/multi.txt", selected_sources[1:]
+                         if selected_sources and selected_sources[0] == "Lyrics_Hopper/multi.txt"
+                         else selected_sources[1:])
+
     def test_combined_output_folder_contains_only_prompts_file(self):
         out = self.corpus / "generations"
         with patch.object(sys, "argv", [
