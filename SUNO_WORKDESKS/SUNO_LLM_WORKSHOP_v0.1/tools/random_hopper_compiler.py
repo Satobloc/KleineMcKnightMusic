@@ -204,6 +204,24 @@ def style_probability(hopper: str) -> float:
     return STYLE_BIAS.get(hopper.lower(), 0.50)
 
 
+def fragment_source_weight(
+    fragment: Fragment, lyrics_open: bool, styles_open: bool
+) -> float:
+    """Keep every source eligible while strongly favoring the requested fields."""
+    weight = 1.0
+    hopper = fragment.hopper.casefold()
+    parts = Path(fragment.source).parts
+    if lyrics_open and hopper == "lyrics_hopper":
+        weight *= 16.0
+    if styles_open:
+        if any("everynoise" in part.casefold() or "every noise" in part.casefold()
+               for part in parts):
+            weight *= 16.0
+        elif hopper == "genre_hopper":
+            weight *= 8.0
+    return weight
+
+
 def compile_both(
     hoppers: dict[str, list[Fragment]],
     lyrics_chars: int,
@@ -211,7 +229,7 @@ def compile_both(
     rng: random.Random,
     style_triage: bool = False,
 ) -> tuple[str, list[dict[str, str]], str, list[dict[str, str]]]:
-    """One shared draw stream, so each source fragment can enter only once."""
+    """Use every fragment at most once, without deduplicating repeated source text."""
     pools = {name: list(items) for name, items in hoppers.items()}
     for items in pools.values():
         rng.shuffle(items)
@@ -219,39 +237,37 @@ def compile_both(
     outputs = {"lyrics": "", "styles": ""}
     manifests: dict[str, list[dict[str, str]]] = {"lyrics": [], "styles": []}
     limits = {"lyrics": lyrics_chars, "styles": styles_chars}
-    seen: set[str] = set()
 
-    # Route each fragment according to its hopper bias; when that field is
-    # full, spill into the other field if it still has room.
     while any(len(outputs[k]) < limits[k] for k in outputs):
-        available = [name for name, items in pools.items() if items]
+        lyrics_open = len(outputs["lyrics"]) < limits["lyrics"]
+        styles_open = len(outputs["styles"]) < limits["styles"]
+        available = [
+            (hopper, fragment)
+            for hopper, items in pools.items()
+            for fragment in items
+            if not (style_triage and not fragment.style_eligible and not lyrics_open)
+        ]
         if not available:
             break
-        hopper = rng.choice(available)
-        fragment = pools[hopper].pop()
-        fingerprint = hashlib.sha256(fragment.text.encode("utf-8")).hexdigest()
-        if fingerprint in seen:
-            continue
-        seen.add(fingerprint)
+        weights = [
+            fragment_source_weight(fragment, lyrics_open, styles_open)
+            for _, fragment in available
+        ]
+        hopper, fragment = rng.choices(available, weights=weights, k=1)[0]
+        pools[hopper].remove(fragment)
 
-        p_styles = style_probability(hopper)
-        destination = "styles" if rng.random() < p_styles else "lyrics"
         if style_triage and not fragment.style_eligible:
-            # Strict triage: an unmatched file can never spill into Styles,
-            # even when the Lyrics character budget is already full.
             destination = "lyrics"
-            if len(outputs["lyrics"]) >= limits["lyrics"]:
-                continue
         else:
-            other = "lyrics" if destination == "styles" else "styles"
-            if len(outputs[destination]) >= limits[destination]:
-                destination = other
-            if len(outputs[destination]) >= limits[destination]:
-                # Both output routes are full. Leave this fragment unused.
-                continue
+            destination = "styles" if rng.random() < style_probability(hopper) else "lyrics"
+        other = "lyrics" if destination == "styles" else "styles"
+        if len(outputs[destination]) >= limits[destination]:
+            destination = other
+        if len(outputs[destination]) >= limits[destination]:
+            continue
 
         current = outputs[destination]
-        divider = ".\n" if current else ""
+        divider = ".\\n" if current else ""
         remaining = limits[destination] - len(current) - len(divider)
         if remaining <= 0:
             continue
