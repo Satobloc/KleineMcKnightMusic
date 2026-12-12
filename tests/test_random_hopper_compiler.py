@@ -31,6 +31,7 @@ class HopperSelectionTests(unittest.TestCase):
         (self.corpus / "Lyrics_Hopper" / "source.py").write_text(
             "def source_code(): return 'keep this fragment'", encoding="utf-8"
         )
+        (self.corpus / "Lyrics_Hopper" / "demo.wav").write_bytes(b"\\xff\\xfe\\x00")
 
     def tearDown(self):
         self.temp.cleanup()
@@ -53,6 +54,7 @@ class HopperSelectionTests(unittest.TestCase):
         hoppers, _ = compiler.load_hoppers(self.corpus)
         fragments = hoppers["Lyrics_Hopper"]
         self.assertTrue(any("def source_code" in fragment.text for fragment in fragments))
+        self.assertTrue(any("demo" in fragment.text for fragment in fragments))
 
     def test_field_weighting_favors_requested_hoppers_and_everynoise(self):
         lyrics = compiler.Fragment("verse", "Lyrics_Hopper", "Lyrics_Hopper/a.txt")
