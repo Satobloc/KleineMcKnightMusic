@@ -2,8 +2,8 @@
 
 Generated automatically from Git-tracked files. This is an inventory, not a copy of document contents.
 
-- Files indexed: **1109**
-- Indexed revision: `593c5a3`
+- Files indexed: **1111**
+- Indexed revision: `966c896`
 
 | Path | Kind | Bytes | Type · SHA-256 prefix · document cues |
 |---|---:|---:|---|
@@ -89,7 +89,9 @@ Generated automatically from Git-tracked files. This is an inventory, not a copy
 | `corpus/Genre_Hopper/EveryNoise/enao-genres-latest.csv` | text | 1,086,702 | .csv · 93a2608e99ae3422 · text preview omitted (file exceeds 1 MB) |
 | `corpus/Genre_Hopper/EveryNoise/README.md` | text | 891 | .md · 65d98bb4d718072a · # Every Noise genre-map source data |
 | `corpus/Genre_Hopper/EverynoiseIntro.pdf` | PDF | 165,594 | .pdf · 14d4b9643b50785f ·  |
+| `corpus/Genre_Hopper/geneclect_terminology_corpus.txt` | text | 14,128 | .txt · fb8fb97128950981 · term,source,category/basic description |
 | `corpus/Genre_Hopper/GENRE-LINGO.txt` | text | 58,953 | .txt · a33254849b7b0c21 · ## EXEMPLAR 1: LEE "SCRATCH" PERRY ON THE SOUL OF DUB; ## EXEMPLAR 2: INSAHN ON THE ESSENCE OF BLACK METAL; ## EXEMPLAR 3: kz ON THE MEANING OF VOCALOID; ## 1. イントロ・ブレスセクション（完全な人間らしさの偽装）; ## 2. Aメロ：高速16分音符の「マシンガントーク調声」; ## 3. サビ：超高域の抜けと、脳を溶かす音響処理（ミキシングエンジニアリング）; ## EXEMPLAR 5: DEUTSCHE VOLKSMUSIK; ## TONY RICE ON BLUEGRASS; ## “Church Street Blues”: what the guitar has to do; ### The groove: a pulse with breathing room; ### Crosspicking: the texture, not the exercise; ### The melody has to remain audible |
+| `corpus/Genre_Hopper/GENRELAB — .txt` | text | 763,512 | .txt · cc2626244821a1de · { |
 | `corpus/Genre_Hopper/GENRELAB — raw.txt` | text | 763,593 | .txt · f8f749853f6c1e0b · { |
 | `corpus/Genre_Hopper/GENRELAB.txt` | text | 7,553 | .txt · 018221d8437dd79c · Rock, gloom, , Blues, Classical, Baroque, Romantic, Tramp Classical, Opera, Operetta, Choral, Gregorian Chant, Minimalism, Post-Minimalism, Serialism, Spectrali |
 | `corpus/Genre_Hopper/GENRES-BOXED.txt` | text | 3,378 | .txt · 2aba410546316dc9 · Cantogloom][Hokkien gloom][Mongolian Throat Singing][Tuvan Throat Singing][Inuit Throat Singing][Nordic Folk][Joik][Fado][Celtic Folk][Breton Folk][Appalachian  |
