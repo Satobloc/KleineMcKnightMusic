@@ -41,6 +41,9 @@ def _paragraphs(corpus: Path) -> list[tuple[str, str]]:
     for p in sorted(corpus.rglob("*")):
         if not p.is_file() or p.suffix.lower() not in {".txt", ".md", ".markdown", ".rst"}:
             continue
+        relative = p.relative_to(corpus)
+        if relative.parts and relative.parts[0] == "NO-PULL_REF_HOPPER":
+            continue
         try:
             raw = p.read_text(encoding="utf-8-sig")
         except (OSError, UnicodeError):
@@ -184,6 +187,9 @@ def _affixes(corpus: Path) -> tuple[list[str], list[str]]:
     prefix_counts: Counter[str] = Counter()
     suffix_counts: Counter[str] = Counter()
     for p in corpus.rglob("*"):
+        relative = p.relative_to(corpus)
+        if relative.parts and relative.parts[0] == "NO-PULL_REF_HOPPER":
+            continue
         if p.is_file() and p.suffix.lower() in {".txt", ".md", ".markdown", ".rst", ".csv"}:
             try:
                 if p.stat().st_size > 2 * 1024 * 1024:
