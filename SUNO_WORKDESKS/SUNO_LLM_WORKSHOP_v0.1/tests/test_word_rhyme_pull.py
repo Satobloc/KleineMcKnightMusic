@@ -80,7 +80,7 @@ class SongShapedLyricsTests(unittest.TestCase):
             ]):
                 word_rhyme_pull.main()
             song = (out / "pulls.txt").read_text(encoding="utf-8")
-            manifest = json.loads((out / "pull_manifest.json").read_text(encoding="utf-8"))
+            manifest = json.loads((root / "pull_manifest.json").read_text(encoding="utf-8"))
             self.assertLessEqual(len(song), 5000)
             self.assertEqual(manifest["requested_stanza_count"], 6)
             self.assertEqual(len(manifest["stanzas"]), 6)
