@@ -2,8 +2,8 @@
 
 Generated automatically from Git-tracked files. This is an inventory, not a copy of document contents.
 
-- Files indexed: **1073**
-- Indexed revision: `e0d9f3e`
+- Files indexed: **1078**
+- Indexed revision: `cddb287`
 
 | Path | Kind | Bytes | Type · SHA-256 prefix · document cues |
 |---|---:|---:|---|
@@ -985,6 +985,11 @@ Generated automatically from Git-tracked files. This is an inventory, not a copy
 | `PROJECTS/HATCHLINGS/SCRIVENER_ARCHIVE/Hatchlings Regroup 2017.bak3.zip` | archive | 3,773,593 | .zip · 7b63e4e21059750d ·  |
 | `PROJECTS/HATCHLINGS/SCRIVENER_ARCHIVE/README.md` | text | 939 | .md · 435cede67b51391b · # DON'T RUN CODE IN THE CONVERSATION UNLESS IT'S NECESSARY FOR BUILDING NEW ARCHIVE INFRASTRUCTURE. LET THE CODE RUN IN ; # Scrivener archive |
 | `PROJECTS/HATCHLINGS/SOURCE_REGISTER.md` | text | 1,401 | .md · bea806e15a85f5f6 · # Source register; ## Version hypothesis; ## Intake rules |
+| `PROMPT_GENERATIONS/2026-12-12/run-37/lyrics.txt` | text | 1,423 | .txt · 0e7d55890b247e7d · [CHORUS] |
+| `PROMPT_GENERATIONS/2026-12-12/run-37/README.md` | text | 1,299 | .md · 21ec11c244b553af · # Prompt generation batch — Issue #40, run 37; ## Contents; ## Run result and quality note |
+| `PROMPT_GENERATIONS/2026-12-12/run-37/styles-modular.txt` | text | 1,033 | .txt · 6448ec22c894ae63 · harmé, mais c'est en vain, et, s'il en retrouve en sa pensée quelques traits épars, ils sont difformes, sans lien entre eux, et semblent être le résultat d'un c |
+| `PROMPT_GENERATIONS/2026-12-12/run-37/styles-random.txt` | text | 1,005 | .txt · 5b19cad9224bdff4 · native prompt a it of the Dans ref_index released hydrothermometer the motion, sound uploads of his Or wa |
+| `PROMPT_GENERATIONS/README.md` | text | 378 | .md · eaac46071dec5cbd · # Prompt Generations |
 | `README.md` | text | 11,328 | .md · daeecf3408bf153b · # DON'T RUN CODE IN THE CONVERSATION UNLESS IT'S NECESSARY FOR BUILDING NEW ARCHIVE INFRASTRUCTURE. LET THE CODE RUN IN ; # KleineMcKnightMusic; ## How to use the repository; ### 1. Find source material; ### 2. Run a tool; ### 2a. Run the song-shaped Lyrics and Styles pullers through the Workbench; ### 3. Configure a hopper-pull request; ## Available tools; ### Repository-level tools — `tools/`; ### Suno workdesk tools — `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/`; ### GitHub Actions workflows; ## Working conventions |
 | `SIMULATION_WORKDESKS/WELL_FUCK/.gitignore` | file | 208 | (no extension) · aecfbd2bed628ae4 ·  |
 | `SIMULATION_WORKDESKS/WELL_FUCK/ACTIVE_TRAY.md` | text | 4,740 | .md · 30e16d928cc6f916 · # Active Tray; ## Operation |
