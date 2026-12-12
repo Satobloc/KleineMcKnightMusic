@@ -20,6 +20,7 @@ jobs:
       modules: ${{ steps.parse.outputs.modules }}
       module_order: ${{ steps.parse.outputs.module_order }}
       repeats: ${{ steps.parse.outputs.repeats }}
+      max_cycles: ${{ steps.parse.outputs.max_cycles }}
       atmospheric: ${{ steps.parse.outputs.atmospheric }}
       bouncy: ${{ steps.parse.outputs.bouncy }}
       organic: ${{ steps.parse.outputs.organic }}
@@ -59,7 +60,7 @@ jobs:
               if payload.get("seed") is not None:
                   lines.append(f"seed={int(payload['seed'])}")
           elif command == "modular-styles":
-              allowed = {"command", "seed", "modules", "order", "repeats", "atmospheric",
+              allowed = {"command", "seed", "modules", "order", "repeats", "max_cycles", "atmospheric",
                          "bouncy", "organic", "mechanical", "proximity",
                          "substitution_min", "substitution_max", "chances"}
               unknown = set(payload) - allowed
@@ -76,6 +77,9 @@ jobs:
               repeats = int(payload.get("repeats", 1))
               if not 1 <= repeats <= 10:
                   raise SystemExit("repeats must be between 1 and 10.")
+              max_cycles = int(payload.get("max_cycles", 5))
+              if not 1 <= max_cycles <= 20:
+                  raise SystemExit("max_cycles must be between 1 and 20.")
               values = {key: float(payload.get(key, default)) for key, default in {
                   "atmospheric": 0.5, "bouncy": 0.5, "organic": 0.5,
                   "mechanical": 0.5, "proximity": 0.5,
@@ -91,7 +95,7 @@ jobs:
                   raise SystemExit("module chances must be between 0 and 1.")
               lines.extend([
                   "modules=" + " ".join(modules), "module_order=" + " ".join(order),
-                  f"repeats={repeats}",
+                  f"repeats={repeats}", f"max_cycles={max_cycles}",
                   f"atmospheric={values['atmospheric']}", f"bouncy={values['bouncy']}",
                   f"organic={values['organic']}", f"mechanical={values['mechanical']}",
                   f"proximity={values['proximity']}",
@@ -138,7 +142,8 @@ jobs:
             --proximity "${{ needs.parse-command.outputs.proximity }}"
             --substitution-min "${{ needs.parse-command.outputs.substitution_min }}"
             --substitution-max "${{ needs.parse-command.outputs.substitution_max }}"
-            --repeats "${{ needs.parse-command.outputs.repeats }}")
+            --repeats "${{ needs.parse-command.outputs.repeats }}"
+            --max-cycles "${{ needs.parse-command.outputs.max_cycles }}")
           if [[ -n "${{ needs.parse-command.outputs.seed }}" ]]; then args+=(--seed "${{ needs.parse-command.outputs.seed }}"); fi
           if [[ -n "${{ needs.parse-command.outputs.modules }}" ]]; then args+=(--modules ${{ needs.parse-command.outputs.modules }}); fi
           if [[ -n "${{ needs.parse-command.outputs.module_order }}" ]]; then args+=(--order ${{ needs.parse-command.outputs.module_order }}); fi
