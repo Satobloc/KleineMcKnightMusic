@@ -36,12 +36,10 @@ jobs:
             SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/requests/hopper_pull_request.json \
             --out "$RUNNER_TEMP/hopper-pull-output"
 
-      - name: Upload pull and provenance manifest
+      - name: Upload generated pull only
         uses: actions/upload-artifact@v4
         with:
           name: hopper-pull-${{ github.run_id }}-${{ github.run_attempt }}
-          path: |
-            ${{ runner.temp }}/hopper-pull-output/pulls.txt
-            ${{ runner.temp }}/hopper-pull-output/pull_manifest.json
+          path: ${{ runner.temp }}/hopper-pull-output/pulls.txt
           if-no-files-found: error
           retention-days: 30
