@@ -233,31 +233,38 @@ def compile_both(
     rng: random.Random,
     style_triage: bool = False,
 ) -> tuple[str, list[dict[str, str]], str, list[dict[str, str]]]:
-    """Use every fragment at most once, without deduplicating repeated source text."""
+    """Select at most one pull per source document across both destinations."""
     pools = {name: list(items) for name, items in hoppers.items()}
-    for items in pools.values():
-        rng.shuffle(items)
-
     outputs = {"lyrics": "", "styles": ""}
     manifests: dict[str, list[dict[str, str]]] = {"lyrics": [], "styles": []}
     limits = {"lyrics": lyrics_chars, "styles": styles_chars}
+    used_sources: set[str] = set()
 
     while any(len(outputs[k]) < limits[k] for k in outputs):
         lyrics_open = len(outputs["lyrics"]) < limits["lyrics"]
         styles_open = len(outputs["styles"]) < limits["styles"]
-        available = [
-            (hopper, fragment)
-            for hopper, items in pools.items()
-            for fragment in items
-            if not (style_triage and not fragment.style_eligible and not lyrics_open)
-        ]
-        if not available:
+        # One candidate per document prevents files with many split fragments
+        # from receiving extra chances in the random selection.
+        documents: dict[str, list[tuple[str, Fragment]]] = defaultdict(list)
+        for hopper, items in pools.items():
+            for fragment in items:
+                if fragment.source in used_sources:
+                    continue
+                if style_triage and not fragment.style_eligible and not lyrics_open:
+                    continue
+                documents[fragment.source].append((hopper, fragment))
+        if not documents:
             break
-        weights = [
-            fragment_source_weight(fragment, lyrics_open, styles_open)
-            for _, fragment in available
+
+        source_names = list(documents)
+        source_weights = [
+            max(fragment_source_weight(fragment, lyrics_open, styles_open)
+                for _, fragment in documents[source])
+            for source in source_names
         ]
-        hopper, fragment = rng.choices(available, weights=weights, k=1)[0]
+        source = rng.choices(source_names, weights=source_weights, k=1)[0]
+        hopper, fragment = rng.choice(documents[source])
+        used_sources.add(source)
         pools[hopper].remove(fragment)
 
         if style_triage and not fragment.style_eligible:
@@ -271,7 +278,7 @@ def compile_both(
             continue
 
         current = outputs[destination]
-        divider = ".\n" if current else ""
+        divider = ".\\n" if current else ""
         remaining = limits[destination] - len(current) - len(divider)
         if remaining <= 0:
             continue
@@ -289,7 +296,6 @@ def compile_both(
         outputs["lyrics"], manifests["lyrics"],
         outputs["styles"], manifests["styles"],
     )
-
 
 def main() -> None:
     parser = argparse.ArgumentParser(
