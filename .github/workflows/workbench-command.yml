@@ -251,7 +251,7 @@ jobs:
           out = Path(sys.argv[1])
           styles = (out / "styles.txt").read_text(encoding="utf-8").strip()
           lyrics = (out / "pulls.txt").read_text(encoding="utf-8").strip()
-          combined = f"[STYLES]\\n{styles}\\n\\n[LYRICS]\\n{lyrics}\\n"
+          combined = f"[STYLES]\n{styles}\n\n[LYRICS]\n{lyrics}\n"
           (out / "PROMPTS.txt").write_text(combined, encoding="utf-8")
           (out / "styles.txt").unlink()
           (out / "pulls.txt").unlink()
@@ -300,7 +300,7 @@ jobs:
           styles = (out / "styles.txt").read_text(encoding="utf-8").strip()
           lyrics = (out / "pulls.txt").read_text(encoding="utf-8").strip()
           (out / "PROMPTS.txt").write_text(
-              f"[STYLES]\\n{styles}\\n\\n[LYRICS]\\n{lyrics}\\n",
+              f"[STYLES]\n{styles}\n\n[LYRICS]\n{lyrics}\n",
               encoding="utf-8",
           )
           (out / "styles.txt").unlink()
