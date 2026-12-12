@@ -27,7 +27,7 @@ Optional `--seed INTEGER` makes a run reproducible. Omit it for fresh randomness
 
 ## Styles
 
-`random_style_word_puller.py` draws from every readable document in every corpus hopper except `NO-PULL_REF_HOPPER`; selection is not limited to documents mentioning styles or genres. `Genre_Hopper` receives eight times the weight of other hoppers, and EveryNoise content receives sixteen times the weight. The no-pull reference hopper remains excluded.
+`random_style_word_puller.py` draws from every file in every corpus hopper except `NO-PULL_REF_HOPPER`; there are no content-keyword or extension filters. Text/PDF content is read directly, and unreadable binary files contribute filename fragments. `Genre_Hopper` receives eight times the weight of other hoppers, and EveryNoise content receives sixteen times the weight. The no-pull reference hopper remains excluded.
 
 - Samples are random contiguous spans of one or two words drawn from anywhere in the eligible documents.
 - All source whitespace, including line breaks, is collapsed to single spaces; the resulting Styles field is one continuous line up to 1,000 characters.
