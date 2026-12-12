@@ -362,12 +362,13 @@ def run_pipeline(
             execution_order = next_order
         cycle_start = len(output)
         cycle_trace_start = len(executed)
-        for module in execution_order:
-            before = len(output)
-            output = TRANSFORMS[module](output, context, rng)
-            executed.append({"module": module, "cycle": cycle,
-                             "pass": len(executed) + 1,
-                             "input_characters": before, "output_characters": len(output)})
+        for _ in range(repeats):
+            for module in execution_order:
+                before = len(output)
+                output = TRANSFORMS[module](output, context, rng)
+                executed.append({"module": module, "cycle": cycle,
+                                 "pass": len(executed) + 1,
+                                 "input_characters": before, "output_characters": len(output)})
         cycle_length = len(output)
         in_range = target_min <= cycle_length <= target_max
         score = (0 if in_range else 1, abs(cycle_length - TARGET_CHARS))
