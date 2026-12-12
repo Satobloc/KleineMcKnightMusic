@@ -174,7 +174,7 @@ def load_hoppers(
             try:
                 if path.suffix.lower() == ".pdf":
                     from pypdf import PdfReader
-                    raw = "\\n".join(page.extract_text() or "" for page in PdfReader(str(path)).pages)
+                    raw = "\n".join(page.extract_text() or "" for page in PdfReader(str(path)).pages)
                 else:
                     raw = path.read_text(encoding="utf-8-sig")
             except UnicodeDecodeError:
@@ -267,7 +267,7 @@ def compile_both(
             continue
 
         current = outputs[destination]
-        divider = ".\\n" if current else ""
+        divider = ".\n" if current else ""
         remaining = limits[destination] - len(current) - len(divider)
         if remaining <= 0:
             continue
@@ -328,7 +328,7 @@ def main() -> None:
         style_triage=args.style_triage
     )
     args.out.mkdir(parents=True, exist_ok=True)
-    combined = f"[STYLES]\\n{styles}\\n\\n[LYRICS]\\n{lyrics}\\n"
+    combined = f"[STYLES]\n{styles}\n\n[LYRICS]\n{lyrics}\n"
     output_path = args.out / "PROMPTS.txt"
     output_path.write_text(combined, encoding="utf-8")
 
