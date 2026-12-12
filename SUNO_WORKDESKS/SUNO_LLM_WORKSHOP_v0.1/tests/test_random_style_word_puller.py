@@ -8,55 +8,36 @@ from pathlib import Path
 TOOLS_DIR = Path(__file__).resolve().parents[1] / "tools"
 sys.path.insert(0, str(TOOLS_DIR))
 
-from random_style_word_puller import build_report, load_documents, wrap_field
+from random_style_word_puller import build_report, document_weight, load_documents, wrap_field
 
 
 class RandomStyleWordPullerTests(unittest.TestCase):
-    def test_qualifies_on_filename_or_body(self):
+    def test_reads_all_hoppers_except_no_pull_reference(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            (root / "styles_in_name.txt").write_text("ordinary prose only", encoding="utf-8")
-            (root / "qualifies.txt").write_text(
-                "A note about genre. Random words elsewhere in this document.",
-                encoding="utf-8",
-            )
+            for hopper in ("Lyrics_Hopper", "Genre_Hopper", "Tooling_Hopper"):
+                folder = root / hopper
+                folder.mkdir()
+                (folder / "ordinary.txt").write_text(
+                    "ordinary prose with no style or genre keyword", encoding="utf-8"
+                )
+            excluded = root / "NO-PULL_REF_HOPPER"
+            excluded.mkdir()
+            (excluded / "ordinary.txt").write_text("reference material", encoding="utf-8")
             docs, _ = load_documents(root)
             self.assertEqual(
-                {doc.path for doc in docs}, {"styles_in_name.txt", "qualifies.txt"}
+                {doc.path.split("/")[0] for doc in docs},
+                {"Lyrics_Hopper", "Genre_Hopper", "Tooling_Hopper"},
             )
 
-    def test_json_property_name_does_not_qualify_but_values_do(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            (root / "metadata.json").write_text(
-                '{"styles": "not body text", "description": "ordinary text"}',
-                encoding="utf-8",
-            )
-            (root / "value.json").write_text(
-                '{"description": "A genre reference in a string value"}',
-                encoding="utf-8",
-            )
-            docs, _ = load_documents(root)
-            self.assertEqual([doc.path for doc in docs], ["value.json"])
-
-    def test_everynoise_filename_is_included(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            (root / "EverynoiseIntro.txt").write_text(
-                "Many sounds and artists appear in this index.", encoding="utf-8"
-            )
-            docs, _ = load_documents(root)
-            self.assertEqual(len(docs), 1)
-            self.assertIn("EverynoiseIntro.txt", docs[0].path)
-
-    def test_no_pull_reference_area_is_excluded(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            folder = root / "NO-PULL_REF_HOPPER"
-            folder.mkdir()
-            (folder / "styles.txt").write_text("styles genre music", encoding="utf-8")
-            docs, _ = load_documents(root)
-            self.assertEqual(docs, [])
+    def test_genre_and_everynoise_content_receive_heavy_weight(self):
+        from random_style_word_puller import Document
+        ordinary = Document("Lyrics_Hopper/a.txt", "words", ())
+        genre = Document("Genre_Hopper/a.txt", "words", ())
+        noise = Document("Genre_Hopper/EveryNoise/a.txt", "words", ())
+        self.assertEqual(document_weight(ordinary), 1)
+        self.assertEqual(document_weight(genre), 8)
+        self.assertEqual(document_weight(noise), 16)
 
     def test_samples_collapse_all_source_line_breaks_and_whitespace(self):
         with tempfile.TemporaryDirectory() as tmp:
