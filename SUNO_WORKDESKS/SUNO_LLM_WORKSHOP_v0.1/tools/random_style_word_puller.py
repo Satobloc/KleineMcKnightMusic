@@ -18,8 +18,6 @@ from typing import Iterator
 PDF_EXTENSION = ".pdf"
 EXCLUDED_HOPPERS = {"NO-PULL_REF_HOPPER"}
 WORD_RE = re.compile(r"\b[\w]+(?:['’\-][\w]+)*\b", re.UNICODE)
-EVERYNOISE_NAMES = {"every noise at once.pdf", "everynoiseintro.pdf"}
-NO_PULL_HOPPER = "NO-PULL_REF_HOPPER"
 
 
 @dataclass(frozen=True)
