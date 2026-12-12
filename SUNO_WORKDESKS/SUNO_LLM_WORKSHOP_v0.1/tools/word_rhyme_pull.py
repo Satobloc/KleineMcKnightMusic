@@ -180,6 +180,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--corpus", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--manifest-out", type=Path, default=None,
+                        help="optional separate path for a provenance manifest")
     parser.add_argument("--seed", type=int, default=None, help="Optional reproducibility seed; omitted means fresh randomness")
     parser.add_argument("--stanza-count", type=int, default=6)
     parser.add_argument("--max-chars", type=int, default=5000)
