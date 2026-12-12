@@ -332,6 +332,8 @@ def main() -> None:
         style_triage=args.style_triage
     )
     args.out.mkdir(parents=True, exist_ok=True)
+    for stale in ("lyrics_pull.txt", "styles_pull.txt", "pull_manifest.json"):
+        (args.out / stale).unlink(missing_ok=True)
     combined = f"[STYLES]\n{styles}\n\n[LYRICS]\n{lyrics}\n"
     output_path = args.out / "PROMPTS.txt"
     output_path.write_text(combined, encoding="utf-8")
