@@ -47,7 +47,7 @@ def _paragraphs(corpus: Path) -> list[tuple[str, str]]:
         try:
             if p.suffix.lower() == ".pdf":
                 from pypdf import PdfReader
-                raw = "\\n".join(page.extract_text() or "" for page in PdfReader(str(p)).pages)
+                raw = "\n".join(page.extract_text() or "" for page in PdfReader(str(p)).pages)
             else:
                 raw = p.read_text(encoding="utf-8-sig")
         except Exception:
@@ -213,7 +213,7 @@ def _affixes(corpus: Path) -> tuple[list[str], list[str]]:
             try:
                 if p.suffix.lower() == ".pdf":
                     from pypdf import PdfReader
-                    text = "\\n".join(page.extract_text() or "" for page in PdfReader(str(p)).pages)
+                    text = "\n".join(page.extract_text() or "" for page in PdfReader(str(p)).pages)
                 else:
                     text = p.read_text(encoding="utf-8-sig", errors="ignore")
             except Exception:
