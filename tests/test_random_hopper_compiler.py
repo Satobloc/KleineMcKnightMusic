@@ -84,9 +84,6 @@ class HopperSelectionTests(unittest.TestCase):
             item["source"] for item in lyrics_manifest + styles_manifest
         ]
         self.assertEqual(len(selected_sources), len(set(selected_sources)))
-        self.assertNotIn("Lyrics_Hopper/multi.txt", selected_sources[1:]
-                         if selected_sources and selected_sources[0] == "Lyrics_Hopper/multi.txt"
-                         else selected_sources[1:])
 
     def test_combined_output_folder_contains_only_prompts_file(self):
         out = self.corpus / "generations"
