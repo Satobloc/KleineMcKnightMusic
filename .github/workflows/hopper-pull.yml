@@ -28,7 +28,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install syllable-analysis dependencies
-        run: python -m pip install cmudict pyphen
+        run: python -m pip install cmudict pyphen pypdf
 
       - name: Execute bounded hopper-pull request
         run: |
