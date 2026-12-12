@@ -57,7 +57,7 @@ def load_documents(corpus: Path) -> tuple[list[Document], dict[str, list[str]]]:
     if not corpus.is_dir():
         raise SystemExit(f"Corpus directory not found: {corpus}")
     documents: list[Document] = []
-    skipped: dict[str, list[str]] = {"oversized": [], "unreadable": [], "unsupported": []}
+    skipped: dict[str, list[str]] = {"filename_fallback": []}
     for path in sorted(p for p in corpus.rglob("*") if p.is_file()):
         relative = path.relative_to(corpus)
         rel = relative.as_posix()
