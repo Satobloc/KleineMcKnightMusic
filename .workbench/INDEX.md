@@ -3,7 +3,7 @@
 Generated automatically from Git-tracked files. This is an inventory, not a copy of document contents.
 
 - Files indexed: **1102**
-- Indexed revision: `b0843ef`
+- Indexed revision: `12dc9f7`
 
 | Path | Kind | Bytes | Type · SHA-256 prefix · document cues |
 |---|---:|---:|---|
@@ -1095,7 +1095,7 @@ Generated automatically from Git-tracked files. This is an inventory, not a copy
 | `SUNO_WORKDESKS/WORKSHOP_INDEX.md` | text | 19,843 | .md · 23e5768cc432fef5 · # KleineMcKnightMusic Workshop Index; ## 1. Start here; ## 2. Existing indexes and index-like documents; ## 3. Repository map by major work area; ### 3.1 Core music workshop; ### 3.2 Other workdesks and project areas; ### 3.3 Source archives and research; ### 3.4 Tools, tests, and documentation; ## 4. Suno LLM Workshop document directory; ## 5. Existing source-mining and hopper architecture; ## 6. Indexing layers — keep their jobs distinct; ## 7. Coverage, confidence, and known gaps |
 | `SUNO_WORKDESKS/WORKSHOP_SCRATCHPAD.md` | text | 21,929 | .md · c453e7a251868292 · # Workshop Scratchpad; ## Working principles; ## Entry 001 — Clinamen / deterministic reinterpretation of image-prompt residue; ### Source string; ### Core proposal; ### Illustrative direct readings; ### Other possible readings of `3:2`; ### Other tokens: `--q 2`; ### Ratios and malformed or extreme values; ### Literal, impossible, and intentionally awkward musical instructions; ### Multi-line and cross-sectional transformations; ### Weighted interpretation and selection framework |
 | `TASKHEAD.md` | text | 17,295 | .md · 1b274c2a076c70a0 · # TASKHEAD — CORE GRAMMAR & RESERVED SETS; ## 1. PURPOSE / GOVERNANCE; ## 2. TOKEN GRAMMAR; ## 3. CORE HEAD / POINTER OPERATORS; ## 4. CURSORS / STATE / CHECKPOINTS; ## 5. RECOMMENDED SEMANTIC PRINCIPLES; ## 6. COMPOSITIONAL ICONOGRAPHY; ## 7. SPECIFIC DESIGNATORS / CANDIDATE RESERVED SETS; ## 8. ADDRESSING / DIRECTORY STRUCTURE; ## 9. CREDENZA / WORKFLOW IMPLEMENTATION; ## 10. ADOPTION PRINCIPLE; ## 11. WORKING BRANCH AND PROMPT DELIVERY RULES |
-| `tests/test_random_hopper_compiler.py` | text | 3,481 | .py · ee6c0cab9f38dda5 · import importlib.util |
+| `tests/test_random_hopper_compiler.py` | text | 3,480 | .py · b1face213db04400 · import importlib.util |
 | `tests/test_source_hopper.py` | text | 4,136 | .py · 0a3e3552d25a9e8f · from __future__ import annotations |
 | `tests/test_well_fuck_browser_regression.py` | text | 6,073 | .py · 38797ecc8184be3a · #!/usr/bin/env python3; # Restart Chromium per seed to bound memory in longer suites. |
 | `tests/test_well_fuck_continuity.py` | text | 4,194 | .py · e7c84f8b61e20b6b · # Equality with the threshold is stale: the restart condition is >= 36 hours. |
