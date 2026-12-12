@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Random cross-hopper rhyme sampler that drafts short, single-line ABAB stanzas.
+"""Random cross-hopper rhyme sampler that drafts short, single-line stanzas using six distinct two-rhyme schemes.
 
 Rhyme detection uses CMU pronunciation keys. Excerpt construction is deliberately
 character-based: it ignores sentence/line boundaries, slices a randomized window
