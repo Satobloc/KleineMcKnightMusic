@@ -49,7 +49,7 @@ def weighted_hopper_pair(hopper_names, rng):
     remaining = list(hopper_names)
     selected = []
     while remaining and len(selected) < 2:
-        weights = [8.0 if name == "Lyrics_Hopper" else 1.0 for name in remaining]
+        weights = [16.0 if name == "Lyrics_Hopper" else 1.0 for name in remaining]
         chosen = rng.choices(remaining, weights=weights, k=1)[0]
         selected.append(chosen)
         remaining.remove(chosen)
@@ -407,7 +407,7 @@ def main():
             ],
             "available_templates": arrangements,
         },
-        "hopper_weighting": {"Lyrics_Hopper": 8, "all_other_hoppers": 1},
+        "hopper_weighting": {"Lyrics_Hopper": 16, "all_other_hoppers": 1},
         "fallback_notes": [],
         "limitations": [
             "Rhyme detection still requires recognizable words in cmudict; character-based extraction applies to the source window.",
