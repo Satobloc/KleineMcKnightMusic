@@ -29,8 +29,7 @@ WORKERS = {
                "--corpus", str(ROOT / "corpus")],
     "modular-styles": [sys.executable, str(TOOLS / "modular_styles_pipeline.py"),
                        "--corpus", str(ROOT / "corpus")],
-    "analyze": [sys.executable, str(ROOT_TOOLS / "analyze_suno_corpus.py"),
-                str(ROOT / "corpus")],
+    "analyze": [sys.executable, str(ROOT_TOOLS / "analyze_suno_corpus.py")],
 }
 BEGIN = "[[CODE]]"
 END = "[[/CODE]]"
