@@ -134,7 +134,18 @@ def passage_replacement(current: str, context: dict, rng: random.Random) -> str:
             "module": "passage_replacement", "skipped": "no_word_tokens_in_source_passages"
         })
         return current
-    source, paragraph = rng.choice(eligible_passages)
+    def passage_weight(item: tuple[str, str]) -> float:
+        source_path = Path(item[0]).parts
+        if any("everynoise" in part.casefold() or "every noise" in part.casefold()
+               for part in source_path):
+            return 16.0
+        if source_path and source_path[0] == "Genre_Hopper":
+            return 8.0
+        return 1.0
+
+    source, paragraph = rng.choices(
+        eligible_passages, weights=[passage_weight(item) for item in eligible_passages], k=1
+    )[0]
     max_fragment = min(220, max(40, TARGET_CHARS // 4))
     if len(paragraph) > max_fragment:
         start = rng.randrange(max(1, len(paragraph) - max_fragment + 1))
@@ -145,6 +156,8 @@ def passage_replacement(current: str, context: dict, rng: random.Random) -> str:
     mutated = everynoise_substitution(paragraph, passage_context, rng)
     context["events"].append({
         "module": "passage_replacement", "source": source,
+        "source_weight": passage_weight((source, paragraph)),
+        "source_weighting": {"Genre_Hopper": 8, "EveryNoise_content": 16, "all_other_hoppers": 1},
         "selection": "passage_fragment_appended_after_full_everynoise_word_substitution",
         "source_fragment_characters": len(paragraph),
         "mutated_fragment_characters": len(mutated),
