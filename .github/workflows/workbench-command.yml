@@ -182,12 +182,14 @@ jobs:
           python -m py_compile SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/everynoise_style_engine.py
           python -m py_compile SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/random_style_word_puller.py
           python -m py_compile SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/modular_styles_pipeline.py
+          python -m py_compile SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/random_hopper_compiler.py
       - name: Run Every Noise and modular pipeline tests
         run: |
           python -m unittest discover -s SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tests -p "test_word_rhyme_pull.py" -v
           python -m unittest discover -s SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tests -p "test_random_style_word_puller.py" -v
           python -m unittest discover -s SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tests -p "test_everynoise_style_engine.py" -v
           python -m unittest discover -s SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tests -p "test_modular_styles_pipeline.py" -v
+          python -m unittest discover -s tests -p "test_random_hopper_compiler.py" -v
 
   run-hopper:
     needs: parse-command
