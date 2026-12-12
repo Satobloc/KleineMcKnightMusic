@@ -3,7 +3,7 @@
 Generated automatically from Git-tracked files. This is an inventory, not a copy of document contents.
 
 - Files indexed: **1072**
-- Indexed revision: `739fc2f`
+- Indexed revision: `28d9110`
 
 | Path | Kind | Bytes | Type · SHA-256 prefix · document cues |
 |---|---:|---:|---|
@@ -13,7 +13,7 @@ Generated automatically from Git-tracked files. This is an inventory, not a copy
 | `.github/workflows/source-hopper-checks.yml` | text | 742 | .yml · 35792f3f19bbdb18 · name: Source Hopper Checks |
 | `.github/workflows/well-fuck-continuity.yml` | text | 1,529 | .yml · 6bf46d8d1989c4f3 · name: Well, Fuck. Continuity |
 | `.github/workflows/well-fuck-corpus-acquire.yml` | text | 2,010 | .yml · bdffb41c982827fb · name: Well, Fuck. Corpus Acquisition |
-| `.github/workflows/workbench-command.yml` | text | 13,392 | .yml · 3d0bda1a9376e963 · name: KMcKM Workbench Command |
+| `.github/workflows/workbench-command.yml` | text | 15,678 | .yml · 841c9f79a1264fd8 · name: KMcKM Workbench Command |
 | `ARCHIVE_ACCESS/README.md` | text | 6,300 | .md · 31e8077f024eaab3 · # DON'T RUN CODE IN THE CONVERSATION UNLESS IT'S NECESSARY FOR BUILDING NEW ARCHIVE INFRASTRUCTURE. LET THE CODE RUN IN ; # Music Archive Access Layer; ## Cold start; ## Existing architecture (preserve it); ## Retrieval rules; ## First-order source routes; ## Search/report contract; ## Initial inventory; ## Cross-repository research integration; ## Next infrastructure work |
 | `ARCHIVE_ACCESS/REPOSITORY_MAP.yaml` | text | 1,422 | .yaml · 310b56a3642978ac · schema_version: 1 |
 | `ARCHIVE_ACCESS/SEARCH_CONTRACT.yaml` | text | 1,179 | .yaml · b37dca6dba996e0a · schema_version: 1 |
