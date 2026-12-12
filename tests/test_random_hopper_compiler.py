@@ -31,7 +31,7 @@ class HopperSelectionTests(unittest.TestCase):
         (self.corpus / "Lyrics_Hopper" / "source.py").write_text(
             "def source_code(): return 'keep this fragment'", encoding="utf-8"
         )
-        (self.corpus / "Lyrics_Hopper" / "demo.wav").write_bytes(b"\\xff\\xfe\\x00")
+        (self.corpus / "Lyrics_Hopper" / "demo.wav").write_bytes(b"\xff\xfe\x00")
 
     def tearDown(self):
         self.temp.cleanup()
