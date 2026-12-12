@@ -62,11 +62,9 @@ def load_docs(corpus, json_mode="structured"):
                          if p.is_dir() and p.name not in EXCLUDED):
         docs = []
         for path in sorted(hopper.rglob("*")):
-            if not path.is_file() or path.name.lower() in SKIP:
+            if not path.is_file():
                 continue
             try:
-                if path.stat().st_size > MAX_BYTES:
-                    continue
                 suffix = path.suffix.lower()
                 if suffix in {".json", ".jsonl"} and json_mode == "structured":
                     raw = path.read_text(encoding="utf-8-sig")
@@ -79,9 +77,7 @@ def load_docs(corpus, json_mode="structured"):
                                 segments.extend(json_string_segments(
                                     json.loads(line), f"$[line:{line_no}]"))
                 else:
-                    raw = (path.read_text(encoding="utf-8-sig")
-                           if suffix in TEXT_EXTENSIONS
-                           else path.stem.replace("_", " ").replace("-", " "))
+                    raw = path.read_text(encoding="utf-8-sig")
                     segments = [{"field_path": None, "text": raw}] if raw.strip() else []
             except (OSError, UnicodeError):
                 continue
@@ -418,8 +414,6 @@ def main():
             "If fewer than two shared rhyme classes are found, output is a partial paired draft or empty, not unrelated random filler.",
         ],
     }
-    (args.out / "pull_manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({
         "selected_hoppers": selected_hoppers,
         "documents": [doc["path"] for doc in docs],
