@@ -27,9 +27,22 @@ class SongShapedLyricsTests(unittest.TestCase):
             self.assertEqual(len(lengths), 4)
             self.assertTrue(all(27 <= length <= 64 for length in lengths))
 
-    def test_every_stanza_uses_abab_and_requires_unique_rhyme_pairs(self):
-        self.assertEqual(word_rhyme_pull.RHYME_SCHEME, "ABAB")
+    def test_six_distinct_two_rhyme_schemes_are_used(self):
+        self.assertEqual(
+            set(word_rhyme_pull.RHYME_SCHEMES),
+            {"ABAB", "AABB", "ABBA", "BBAA", "BAAB", "BABA"},
+        )
         self.assertEqual(word_rhyme_pull.RHYME_CLASSES_REQUIRED, 12)
+
+    def test_lyrics_hopper_receives_heavy_selection_weight(self):
+        rng = random.Random(7)
+        selections = [
+            word_rhyme_pull.weighted_hopper_pair(
+                ["Lyrics_Hopper", "Genre_Hopper", "Grab_Bag"], rng
+            )[0]
+            for _ in range(1000)
+        ]
+        self.assertGreater(selections.count("Lyrics_Hopper"), 700)
 
     def test_full_run_creates_six_stanzas_and_song_arrangement_under_limit(self):
         try:
@@ -59,7 +72,7 @@ class SongShapedLyricsTests(unittest.TestCase):
             self.assertEqual(len(manifest["stanzas"]), 6)
             schemes = [stanza["rhyme_scheme"] for stanza in manifest["stanzas"]]
             self.assertTrue(all(len(stanza["lines"]) == 4 for stanza in manifest["stanzas"]))
-            self.assertEqual(set(schemes), {"ABAB"})
+            self.assertEqual(set(schemes), set(word_rhyme_pull.RHYME_SCHEMES))
             rhyme_pairs = [tuple(stanza["line_trace"][i]["rhyme_phonemes"]) for stanza in manifest["stanzas"] for i in (0, 1)]
             self.assertEqual(len(set(rhyme_pairs)), 12)
             self.assertNotEqual(
