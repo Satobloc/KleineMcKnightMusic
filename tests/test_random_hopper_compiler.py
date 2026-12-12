@@ -3,6 +3,7 @@ import tempfile
 import unittest
 import sys
 from pathlib import Path
+from unittest.mock import patch
 
 MODULE_PATH = (
     Path(__file__).parents[1]
@@ -27,6 +28,9 @@ class HopperSelectionTests(unittest.TestCase):
             (folder / "sample.txt").write_text(
                 f"Eligible sample material from {name}.", encoding="utf-8"
             )
+        (self.corpus / "Lyrics_Hopper" / "source.py").write_text(
+            "def source_code(): return 'keep this fragment'", encoding="utf-8"
+        )
 
     def tearDown(self):
         self.temp.cleanup()
@@ -44,6 +48,32 @@ class HopperSelectionTests(unittest.TestCase):
         )
         self.assertIn("NO-PULL_REF_HOPPER", hoppers)
         self.assertEqual(selection["excluded_hoppers"], [])
+
+    def test_readable_code_files_are_included_without_extension_filters(self):
+        hoppers, _ = compiler.load_hoppers(self.corpus)
+        fragments = hoppers["Lyrics_Hopper"]
+        self.assertTrue(any("def source_code" in fragment.text for fragment in fragments))
+
+    def test_field_weighting_favors_requested_hoppers_and_everynoise(self):
+        lyrics = compiler.Fragment("verse", "Lyrics_Hopper", "Lyrics_Hopper/a.txt")
+        genre = compiler.Fragment("genre", "Genre_Hopper", "Genre_Hopper/a.txt")
+        noise = compiler.Fragment("noise", "Genre_Hopper", "Genre_Hopper/EveryNoise/a.csv")
+        self.assertEqual(compiler.fragment_source_weight(lyrics, True, True), 16)
+        self.assertEqual(compiler.fragment_source_weight(genre, True, True), 8)
+        self.assertEqual(compiler.fragment_source_weight(noise, True, True), 128)
+
+    def test_combined_output_folder_contains_only_prompts_file(self):
+        out = self.corpus / "generations"
+        with patch.object(sys, "argv", [
+            "random_hopper_compiler.py", "--corpus", str(self.corpus),
+            "--out", str(out), "--lyrics-chars", "40", "--styles-chars", "40",
+            "--seed", "7",
+        ]):
+            compiler.main()
+        self.assertEqual({path.name for path in out.iterdir()}, {"PROMPTS.txt"})
+        prompts = (out / "PROMPTS.txt").read_text(encoding="utf-8")
+        self.assertIn("[STYLES]", prompts)
+        self.assertIn("[LYRICS]", prompts)
 
     def test_other_hoppers_are_not_filtered(self):
         hoppers, _ = compiler.load_hoppers(self.corpus)
