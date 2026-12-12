@@ -107,10 +107,13 @@ def parse(text: str) -> list[dict]:
 
 
 def safe_target(relative: str) -> Path:
-    path = (ROOT / relative).resolve()
+    unresolved = ROOT / relative
+    if unresolved.is_symlink():
+        raise ValueError("Symlinks cannot be patched.")
+    path = unresolved.resolve()
     if ROOT not in path.parents or not path.is_file():
         raise ValueError(f"Patch target must be an existing file inside the repository: {relative}")
-    if ".git" in path.parts or path.is_symlink():
+    if ".git" in path.parts:
         raise ValueError("Symlinks and .git paths cannot be patched.")
     return path
 
@@ -138,9 +141,9 @@ def patched_content(job: dict, path: Path) -> str:
     return result
 
 
-def run_worker(job: dict, output: Path) -> tuple[str, int, str]:
+def run_worker(job: dict, output: Path, index: int) -> tuple[str, int, str]:
     address = job["address"]
-    folder = output / address
+    folder = output / f"{index:02d}-{address}"
     folder.mkdir(parents=True, exist_ok=True)
     argv = list(WORKERS[address])
     argv += job["args"]
@@ -190,13 +193,19 @@ def main() -> int:
     output = args.out.resolve()
     output.mkdir(parents=True, exist_ok=True)
     results = []
+    # Apply code edits first, in input order, before workers read the workspace.
+    worker_jobs = []
+    for index, job in enumerate(jobs, 1):
+        if job["kind"] == "patch":
+            try:
+                results.append(run_patch(job, output))
+            except Exception as exc:
+                results.append(("patch-error", 1, f"{type(exc).__name__}: {exc}"))
+        else:
+            worker_jobs.append((index, job))
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futures = []
-        for job in jobs:
-            if job["kind"] == "patch":
-                futures.append(pool.submit(run_patch, job, output))
-            else:
-                futures.append(pool.submit(run_worker, job, output))
+        futures = [pool.submit(run_worker, job, output, index)
+                   for index, job in worker_jobs]
         for future in concurrent.futures.as_completed(futures):
             try:
                 results.append(future.result())
