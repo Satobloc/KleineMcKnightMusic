@@ -1,0 +1,41 @@
+name: Repository Index
+
+on:
+  push:
+    paths-ignore:
+      - ".workbench/INDEX.md"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repository-index-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  refresh-index:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out pushed revision
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build repository index
+        run: python tools/index_repository.py
+      - name: Commit index when it changed
+        run: |
+          if git diff --quiet -- .workbench/INDEX.md; then
+            echo "Repository index is already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .workbench/INDEX.md
+          git commit -m "Refresh repository index"
+          git push
