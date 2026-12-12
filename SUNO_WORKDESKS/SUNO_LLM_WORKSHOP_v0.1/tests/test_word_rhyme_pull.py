@@ -55,7 +55,7 @@ class SongShapedLyricsTests(unittest.TestCase):
             (excluded / "reference.py").write_text("def should_not_appear(): pass", encoding="utf-8")
             loaded = word_rhyme_pull.load_docs(corpus)
             self.assertEqual(set(loaded), {"Lyrics_Hopper"})
-            self.assertIn("snippet.py", [doc["path"] for doc in loaded["Lyrics_Hopper"]])
+            self.assertIn("Lyrics_Hopper/snippet.py", [doc["path"] for doc in loaded["Lyrics_Hopper"]])
 
     def test_full_run_creates_six_stanzas_and_song_arrangement_under_limit(self):
         try:
