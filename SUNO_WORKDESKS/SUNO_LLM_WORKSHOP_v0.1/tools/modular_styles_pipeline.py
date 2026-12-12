@@ -127,9 +127,14 @@ def passage_replacement(current: str, context: dict, rng: random.Random) -> str:
     fragment is appended.
     """
     paragraphs = context["paragraphs"]
-    if not paragraphs:
+    eligible_passages = [(source, passage) for source, passage in paragraphs
+                         if WORD_RE.search(passage)]
+    if not eligible_passages:
+        context["events"].append({
+            "module": "passage_replacement", "skipped": "no_word_tokens_in_source_passages"
+        })
         return current
-    source, paragraph = rng.choice(paragraphs)
+    source, paragraph = rng.choice(eligible_passages)
     max_fragment = min(220, max(40, TARGET_CHARS // 4))
     if len(paragraph) > max_fragment:
         start = rng.randrange(max(1, len(paragraph) - max_fragment + 1))
