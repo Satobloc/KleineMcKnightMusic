@@ -6,7 +6,7 @@ The Workbench's `hopper-trial` command runs two independent repository-side pull
 
 ## Lyrics
 
-`word_rhyme_pull.py` produces six raw four-line stanzas from randomly selected cross-hopper documents. Each stanza receives a different two-rhyme scheme; the six schemes ABAB, AABB, ABBA, BBAA, BAAB, and BABA are each used once per run. `Lyrics_Hopper` receives eight times the hopper-selection weight of each other eligible hopper.
+`word_rhyme_pull.py` produces six raw four-line stanzas from randomly selected cross-hopper documents. Each stanza receives a different two-rhyme scheme; the six schemes ABAB, AABB, ABBA, BBAA, BAAB, and BABA are each used once per run. `Lyrics_Hopper` receives sixteen times the hopper-selection weight of each other eligible hopper.
 
 - Rhyme classes are identified with the CMU Pronouncing Dictionary.
 - Each line is a randomized raw character window ending at a rhyme-bearing word. Source sentence, punctuation, and line boundaries do not stop the window.
