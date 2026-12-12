@@ -152,7 +152,7 @@ jobs:
           echo "::group::Styles"
           cat "$out/styles.txt"
           echo "::endgroup::"
-      - name: Upload Styles and provenance
+      - name: Upload Styles generation
         uses: actions/upload-artifact@v4
         with:
           name: modular-styles-${{ github.event.issue.number }}-${{ github.run_number }}
@@ -237,7 +237,7 @@ jobs:
       - name: Generate the Styles field
         shell: bash
         run: |
-          out="$RUNNER_TEMP/hopper_pulls"
+          out="$RUNNER_TEMP/generations"
           args=(--corpus corpus --out "$out" --max-chars 1000)
           if [[ -n "${{ needs.parse-command.outputs.seed }}" ]]; then args+=(--seed "${{ needs.parse-command.outputs.seed }}"); fi
           python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/random_style_word_puller.py "${args[@]}"
@@ -261,7 +261,7 @@ jobs:
           print(combined)
           PY
 
-      - name: Upload Lyrics, Styles, and provenance
+      - name: Upload combined prompt generations
         uses: actions/upload-artifact@v4
         with:
           name: generations-${{ github.event.issue.number }}-${{ github.run_number }}
