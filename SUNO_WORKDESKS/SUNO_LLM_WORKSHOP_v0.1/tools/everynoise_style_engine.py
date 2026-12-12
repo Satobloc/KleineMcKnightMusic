@@ -9,10 +9,9 @@ from __future__ import annotations
 
 import argparse
 import csv
-import json
 import random
 import re
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Sequence
 
@@ -179,19 +178,6 @@ def main() -> None:
     words, trace = pull_words(genres, args.count, poles, args.proximity, rng)
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "styles_everynoise.txt").write_text(" ".join(words), encoding="utf-8")
-    manifest = {
-        "source_csv": str(args.csv), "source_genres": len(genres), "word_count": len(words),
-        "seed": args.seed, "pole_weights": asdict(poles), "proximity_pairing": args.proximity,
-        "coordinate_interpretation": {
-            "x": "left=atmospheric, right=bouncy",
-            "y": "top=organic, bottom=mechanical",
-            "caveat": "Map coordinates are used as layout relationships, not formal taxonomy.",
-        },
-        "pulls": trace,
-    }
-    (args.out / "styles_everynoise_manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
     print(f"Every Noise words: {len(words)}")
 
 
