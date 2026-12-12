@@ -2,8 +2,8 @@
 
 Generated automatically from Git-tracked files. This is an inventory, not a copy of document contents.
 
-- Files indexed: **1107**
-- Indexed revision: `6ce3a0c`
+- Files indexed: **1109**
+- Indexed revision: `593c5a3`
 
 | Path | Kind | Bytes | Type · SHA-256 prefix · document cues |
 |---|---:|---:|---|
@@ -116,9 +116,11 @@ Generated automatically from Git-tracked files. This is an inventory, not a copy
 | `corpus/Genre_Hopper/MOZIK.txt` | text | 2,299,777 | .txt · c7d2a14e25e25cca · text preview omitted (file exceeds 1 MB) |
 | `corpus/Genre_Hopper/MURSEK.txt` | text | 1,748,261 | .txt · 64f3cf82e95295b6 · text preview omitted (file exceeds 1 MB) |
 | `corpus/Genre_Hopper/MUSIC THEORY.txt` | text | 92,305 | .txt · b3990495951f8137 · MUSIC THEORY |
+| `corpus/Genre_Hopper/OOTEN GENRES.txt` | text | 41,887 | .txt · cbd84374a0beeced · Consolidated Genre Taxonomy and Structural Collision Analysis of Meat Day Esqussie |
 | `corpus/Genre_Hopper/README.md` | text | 2,035 | .md · 8ea254192a39defa · # DON'T RUN CODE IN THE CONVERSATION UNLESS IT'S NECESSARY FOR BUILDING NEW ARCHIVE INFRASTRUCTURE. LET THE CODE RUN IN ; # Genre_Hopper; ## Purpose; ## Intake rules; ## Later mining |
 | `corpus/Genre_Hopper/SO_GENRES.txt` | text | 3,463,299 | .txt · 5de9951e80a002bb · text preview omitted (file exceeds 1 MB) |
 | `corpus/Genre_Hopper/soGenres2.txt` | text | 3,575,523 | .txt · be6acc3bf7936bbd · text preview omitted (file exceeds 1 MB) |
+| `corpus/Genre_Hopper/STYLES_GEN.txt` | text | 3,055 | .txt · 816947a3a0d5ce21 · descriptive terms: lục Nhịp everynoise_spotify-genre-map this clear balalaika bulgarian |
 | `corpus/Grab_Bag/[A].txt` | text | 93,349 | .txt · 10ca5ddfb4b9c39a · [A] |
 | `corpus/Grab_Bag/Alice.txt` | text | 35,114 | .txt · 5eaa0726501ef4d4 · CORE MECHANISM — ALICE AS A GENERATIVE CHARACTER |
 | `corpus/Grab_Bag/ArchivalAbsurdism.txt` | text | 28,074 | .txt · 1a79964486fea960 · Worksheet: Crafting Deadpan Archival Absurdism |
