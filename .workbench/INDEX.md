@@ -2,8 +2,8 @@
 
 Generated automatically from Git-tracked files. This is an inventory, not a copy of document contents.
 
-- Files indexed: **1097**
-- Indexed revision: `1779987`
+- Files indexed: **1098**
+- Indexed revision: `a2a119e`
 
 | Path | Kind | Bytes | Type · SHA-256 prefix · document cues |
 |---|---:|---:|---|
@@ -26,6 +26,7 @@ Generated automatically from Git-tracked files. This is an inventory, not a copy
 | `CONVERSATIONS/ND Analyze surreal music description - raw (1).json` | text | 619,098 | .json · d0ca41312be7af43 · { |
 | `CONVERSATIONS/ND Analyze surreal music description - raw (2).json` | text | 2,189,720 | .json · 2541fce2a38cc429 · text preview omitted (file exceeds 1 MB) |
 | `CONVERSATIONS/ND Archive Context Reconstruction.txt` | text | 171,222 | .txt · daee2906ac612d4c · ## 1. The archive's operating instructions; ## 2. Reconstituted project identity; ## 3. Important recovered creative context; ### Grumbleton's Patent Music; ## 4. Recovered methodological corrections; ## 5. Current technical capabilities; ## 6. Where we stand; ## 7. Working agreement from this point; ## What the December conversations establish; ### 1. KleineMcKnightMusic: the actual creative workflow; ### 2. The repository README; ### 3. The Credenza and TASKHEAD |
+| `CONVERSATIONS/ND Continue GitHub Discussion.txt` | text | 79,505 | .txt · 8fec6bb5beccaeee · ### The working agreements; ### What we've built and established; ### The exact point where we stopped; ### What I think we should do next; ## 1. Batch results; ### What the generators actually produced; ## 2. Permanent prompt storage directory; ## 3. What I recommend fixing next |
 | `CONVERSATIONS/ND Conversation Reconstruction.txt` | text | 1,781,831 | .txt · b656433e425e0725 · text preview omitted (file exceeds 1 MB) |
 | `CONVERSATIONS/ND Conversation Summary.txt` | text | 192,340 | .txt · 2d9f28d84a16810e · ## Where the work actually stands; ## Branch audit; ## Batch Desk: proposed backend; ### 1. The architecture; ### 2. Manifest format; ### 3. The dispatcher; ### 4. Archive indexing and retrieval; ### 5. Results and delivery; ### 6. Consolidated implementation plan; ## One important question before implementation; ## The flow; ## The addressing system |
 | `CONVERSATIONS/ND Extract Credenza Model.txt` | text | 422,209 | .txt · 5fc9d961afb1e280 · ## A practical guide to experimenting with a modular research workspace; ### 1. The basic idea; ### 2. The two cooperating parts; #### A. Tock-Tick: the continuity heartbeat; #### B. The Memory Credenza: the organizational architecture; ### 3. Start with a very small implementation; ### 4. Give each cubby a consistent structure; ### 5. Establish the working rhythm; ### 6. Protect the larger picture from rabbit holes; ### 7. Develop a compact runner bar; ### 8. Add automation gradually; ### 9. Design for the worker as the user |
