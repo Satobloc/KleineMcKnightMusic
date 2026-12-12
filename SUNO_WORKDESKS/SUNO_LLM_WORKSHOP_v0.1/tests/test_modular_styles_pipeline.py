@@ -23,6 +23,72 @@ class ModularStylesPipelineTests(unittest.TestCase):
         self.assertEqual(len(over), HARD_MAX_CHARS)
         self.assertTrue(over_truncated)
 
+    def test_pipeline_retries_until_output_enters_target_range(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            corpus = root / "corpus"
+            corpus.mkdir()
+            (corpus / "styles.txt").write_text("styles genre ambient pop", encoding="utf-8")
+            csv_path = root / "genres.csv"
+            with csv_path.open("w", newline="", encoding="utf-8") as handle:
+                writer = csv.DictWriter(handle, fieldnames=[
+                    "genre", "preview_url", "preview_track", "color",
+                    "top", "left", "font_size", "run_date"
+                ])
+                writer.writeheader()
+                writer.writerow({"genre": "ambient", "top": "0", "left": "0"})
+            import modular_styles_pipeline as pipeline
+            original = pipeline.TRANSFORMS["everynoise_only"]
+            calls = []
+            def staged_transform(current, context, rng):
+                calls.append(1)
+                return "x" * (1700 if len(calls) == 1 else 800)
+            pipeline.TRANSFORMS["everynoise_only"] = staged_transform
+            try:
+                output, manifest = run_pipeline(
+                    corpus, csv_path, seed=11, selected_modules=["everynoise_only"],
+                    module_chances={name: 0.0 for name in MODULES}, max_cycles=4,
+                )
+            finally:
+                pipeline.TRANSFORMS["everynoise_only"] = original
+            self.assertEqual(len(calls), 2)
+            self.assertEqual(len(output), 800)
+            self.assertTrue(manifest["retry_policy"]["target_met"])
+            self.assertEqual(manifest["retry_policy"]["cycles_run"], 2)
+
+    def test_pipeline_stops_at_cycle_limit_and_keeps_best_candidate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            corpus = root / "corpus"
+            corpus.mkdir()
+            (corpus / "styles.txt").write_text("styles genre ambient pop", encoding="utf-8")
+            csv_path = root / "genres.csv"
+            with csv_path.open("w", newline="", encoding="utf-8") as handle:
+                writer = csv.DictWriter(handle, fieldnames=[
+                    "genre", "preview_url", "preview_track", "color",
+                    "top", "left", "font_size", "run_date"
+                ])
+                writer.writeheader()
+                writer.writerow({"genre": "ambient", "top": "0", "left": "0"})
+            import modular_styles_pipeline as pipeline
+            original = pipeline.TRANSFORMS["everynoise_only"]
+            calls = []
+            def oversized(current, context, rng):
+                calls.append(1)
+                return "z" * (1700 + len(calls))
+            pipeline.TRANSFORMS["everynoise_only"] = oversized
+            try:
+                output, manifest = run_pipeline(
+                    corpus, csv_path, seed=12, selected_modules=["everynoise_only"],
+                    module_chances={name: 0.0 for name in MODULES}, max_cycles=3,
+                )
+            finally:
+                pipeline.TRANSFORMS["everynoise_only"] = original
+            self.assertEqual(len(calls), 3)
+            self.assertEqual(manifest["retry_policy"]["cycles_run"], 3)
+            self.assertFalse(manifest["retry_policy"]["target_met"])
+            self.assertEqual(len(output), 1701)
+
     def test_modular_pipeline_default_csv_is_bundled(self):
         self.assertTrue(DEFAULT_CSV_PATH.is_file())
 
