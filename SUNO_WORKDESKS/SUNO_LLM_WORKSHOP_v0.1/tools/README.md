@@ -2,7 +2,7 @@
 
 # Song-Shaped Lyrics and Random Styles Pullers
 
-The Workbench's `hopper-trial` command runs two independent repository-side pullers. Their generated text files are the two requested fields; manifests are retained only as provenance artifacts.
+The Workbench's `hopper-trial` command runs two repository-side pullers and combines the Styles and Lyrics fields into one `PROMPTS.txt` generation. The output folder contains generations only.
 
 ## Lyrics
 
@@ -23,7 +23,7 @@ python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/word_rhyme_pull.py \
   --corpus corpus --out ./hopper_pulls --stanza-count 6 --max-chars 5000
 ```
 
-Optional `--seed INTEGER` makes a run reproducible. Omit it for fresh randomness. The output is `pulls.txt`; the manifest records the six source stanzas, line lengths, section roles, arrangement, and exact character count.
+Optional `--seed INTEGER` makes a run reproducible. Omit it for fresh randomness. The output folder contains only `pulls.txt`. An optional `--manifest-out PATH` writes provenance separately when explicitly requested.
 
 ## Styles
 
@@ -40,7 +40,7 @@ python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/random_style_word_puller.py \
   --corpus corpus --out ./hopper_pulls --max-chars 1000
 ```
 
-Optional `--seed INTEGER` makes the selection reproducible. The output is `styles.txt`; `styles_manifest.json` records source paths and the exact character count. PDF text extraction uses `pypdf`.
+Optional `--seed INTEGER` makes the selection reproducible. The output folder contains only `styles.txt`. All readable files are eligible regardless of extension; PDF text extraction uses `pypdf`.
 
 ## Repository Workbench execution
 
@@ -54,7 +54,7 @@ The chat-driven route is `.github/workflows/workbench-command.yml`. Open a GitHu
 }
 ```
 
-The workflow checks out the exact issue-event revision, installs `cmudict` and `pypdf`, checks both pullers, runs the Styles tests, generates both fields on the GitHub runner, prints only Styles, Lyrics, and the Lyrics character count in job logs, and uploads the text files plus manifests as a seven-day artifact. Generated pulls are not committed to the corpus.
+The workflow checks out the exact issue-event revision, installs `cmudict` and `pypdf`, runs the puller tests, generates both fields on the GitHub runner, combines them into one `PROMPTS.txt` file under a single `generations/` folder, and uploads only that file. No README, manifest, index, or other supporting file is placed in the generation output. Generated pulls are not committed to the corpus.
 
 ## Prompt-residue interpretation prototype
 
@@ -245,9 +245,7 @@ that range, it runs the eligible modules again in a newly shuffled order, up to
 five cycles by default. The best candidate is retained if no cycle reaches the
 range; it is not silently truncated. Set `--max-cycles N` to change the bound
 (1–20 in the Workbench), and `--target-min` / `--target-max` to change the
-range. The manifest records each cycle, its module order, character count, and
-whether the target was met. The output directory contains `styles.txt` and a
-provenance-rich `styles_manifest.json`.
+range. Execution and transformation details are returned to callers for tests. The output directory contains only `styles.txt`.
 See `EVERYNOISE_STYLES_ENGINE.md` for full behavior and controls.
 
 The focused Workbench test command is a `[workbench]` issue with body:
