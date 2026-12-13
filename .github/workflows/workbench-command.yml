@@ -5,7 +5,7 @@ on:
     types: [opened]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   parse-command:
@@ -327,6 +327,25 @@ jobs:
               manifest.unlink()
           PY
           done
+      - name: Publish prompt files to PROMPT_GENERATIONS
+        shell: bash
+        run: |
+          day=$(date -u +%Y-%m-%d)
+          batch="PROMPT_GENERATIONS/$day/run-${{ github.event.issue.number }}"
+          mkdir -p "$batch"
+          for n in $(seq 1 ${{ needs.parse-command.outputs.runs }}); do
+            src="$RUNNER_TEMP/generations/run-$n"
+            dest="$batch/run-$(printf '%02d' "$n")"
+            mkdir -p "$dest"
+            cp "$src/styles.txt" "$dest/styles-random.txt"
+            cp "$src/pulls.txt" "$dest/lyrics.txt"
+            printf '# Prompt pair %s\n' "$n" > "$dest/README.md"
+          done
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add "$batch"
+          git commit -m "Publish prompt generation batch #${{ github.event.issue.number }}"
+          git push
       - name: Upload prompt batch
         uses: actions/upload-artifact@v4
         with:
