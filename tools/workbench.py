@@ -194,12 +194,10 @@ def run_edit(job: dict, output: Path) -> tuple[str, int, str]:
     path.parent.mkdir(parents=True, exist_ok=True)
     before = path.read_text(encoding="utf-8") if path.exists() else ""
     path.write_text(result, encoding="utf-8")
-    diff = subprocess.run(["git", "diff", "--no-index", "--", "/dev/null" if job["kind"] == "create" else str(path), str(path)],
-                          cwd=ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT).stdout if job["kind"] == "create" else ""
-    if job["kind"] == "patch":
-        import difflib
-        diff = "".join(difflib.unified_diff(before.splitlines(True), result.splitlines(True),
-                                           fromfile=relative, tofile=relative))
+    import difflib
+    diff = "".join(difflib.unified_diff(before.splitlines(True), result.splitlines(True),
+                                       fromfile=relative if before else "/dev/null",
+                                       tofile=relative))
     folder = output / job["id"]
     folder.mkdir(parents=True, exist_ok=True)
     (folder / (Path(relative).name + ".diff")).write_text(diff, encoding="utf-8")
@@ -279,10 +277,17 @@ def main() -> int:
     args = parser.parse_args()
     if not 1 <= args.workers <= 8:
         parser.error("--workers must be between 1 and 8")
-    jobs = parse(args.instruction_file.read_text(encoding="utf-8"))
     output = args.out.resolve()
     output.mkdir(parents=True, exist_ok=True)
-    by_id = {j["id"]: j for j in jobs}
+    try:
+        jobs = parse(args.instruction_file.read_text(encoding="utf-8"))
+    except Exception as exc:
+        failure = (f"# Workbench Pickup\\n\\n- Status: FAILED BEFORE EXECUTION\\n"
+                   f"- Error: {type(exc).__name__}: {exc}\\n")
+        (output / "PICKUP.md").write_text(failure, encoding="utf-8")
+        (output / "PACKAGE.txt").write_text(failure, encoding="utf-8")
+        print(failure)
+        return 2
     pending, completed, results = jobs[:], set(), {}
     while pending:
         ready = [j for j in pending if set(j["needs"]) <= completed]
