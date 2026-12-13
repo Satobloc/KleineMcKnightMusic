@@ -46,6 +46,7 @@ def main() -> None:
     if not 1 <= args.runs <= 10:
         parser.error("--runs must be between 1 and 10")
 
+    args.output = args.output.resolve()
     args.output.mkdir(parents=True, exist_ok=True)
     for index in range(args.runs):
         work = args.output / f".generation-{index + 1:02d}"
