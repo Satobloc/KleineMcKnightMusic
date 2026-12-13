@@ -2,7 +2,7 @@
 
 # Song-Shaped Lyrics and Random Styles Pullers
 
-The Workbench's `hopper-trial` command runs two repository-side pullers and combines the Styles and Lyrics fields into one `PROMPTS.txt` generation. The output folder contains generations only.
+The unified Workbench can run the Lyrics and Styles pullers as one task package alongside retrieval, analysis, tests, index maintenance, and architecture edits. The hosted route returns one compiled pickup artifact.
 
 ## Lyrics
 
