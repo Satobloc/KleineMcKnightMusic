@@ -2,8 +2,8 @@
 
 Generated automatically from Git-tracked files. This is an inventory, not a copy of document contents.
 
-- Files indexed: **1121**
-- Indexed revision: `5805f3f`
+- Files indexed: **1122**
+- Indexed revision: `90af2d3`
 
 | Path | Kind | Bytes | Type · SHA-256 prefix · document cues |
 |---|---:|---:|---|
@@ -13,7 +13,7 @@ Generated automatically from Git-tracked files. This is an inventory, not a copy
 | `.github/workflows/source-hopper-checks.yml` | text | 742 | .yml · 35792f3f19bbdb18 · name: Source Hopper Checks |
 | `.github/workflows/well-fuck-continuity.yml` | text | 1,529 | .yml · 6bf46d8d1989c4f3 · name: Well, Fuck. Continuity |
 | `.github/workflows/well-fuck-corpus-acquire.yml` | text | 2,010 | .yml · bdffb41c982827fb · name: Well, Fuck. Corpus Acquisition |
-| `.github/workflows/workbench-command.yml` | text | 17,484 | .yml · c7b18e69d4ffb445 · name: KMcKM Workbench Command |
+| `.github/workflows/workbench-command.yml` | text | 15,971 | .yml · 3f4c304850b83019 · name: KMcKM Workbench Command |
 | `ARCHIVE_ACCESS/README.md` | text | 6,300 | .md · 31e8077f024eaab3 · # DON'T RUN CODE IN THE CONVERSATION UNLESS IT'S NECESSARY FOR BUILDING NEW ARCHIVE INFRASTRUCTURE. LET THE CODE RUN IN ; # Music Archive Access Layer; ## Cold start; ## Existing architecture (preserve it); ## Retrieval rules; ## First-order source routes; ## Search/report contract; ## Initial inventory; ## Cross-repository research integration; ## Next infrastructure work |
 | `ARCHIVE_ACCESS/REPOSITORY_MAP.yaml` | text | 1,422 | .yaml · 310b56a3642978ac · schema_version: 1 |
 | `ARCHIVE_ACCESS/SEARCH_CONTRACT.yaml` | text | 1,179 | .yaml · b37dca6dba996e0a · schema_version: 1 |
@@ -1101,6 +1101,7 @@ Generated automatically from Git-tracked files. This is an inventory, not a copy
 | `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tests/test_random_style_word_puller.py` | text | 4,811 | .py · 74caf3e49c40df18 · import random |
 | `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tests/test_word_rhyme_pull.py` | text | 5,643 | .py · 4465ffd19aff6b37 · import json |
 | `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/everynoise_style_engine.py` | text | 7,155 | .py · fc7f88e3bc8c3885 · #!/usr/bin/env python3; # CSV x increases from left to right; y increases from top to bottom.; # Additive pole influences stay independent: raising both opposing; # poles increases the likelihood of both ends rather than favoring the center.; # 0 means nearby; 1 means maximally opposed across both map axes.; # 0 is neutral; 0.5 is strongest clustering; 1 is strongest opposition.; # ENAO is a word-level source: multiword names become separate tokens. |
+| `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/generate_prompt_batch.py` | text | 3,594 | .py · 3389ed95d5d85acf · #!/usr/bin/env python3 |
 | `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/interpret_prompt_residue.py` | text | 5,976 | .py · 871629b4d68a3550 · #!/usr/bin/env python3; # Preserve the entire string as a candidate vocal/textural source.; # Find image-style parameter/value pairs, while retaining all unmatched text.; # Always provide a generic whole-input fallback, even when no known flag exists.; # Remove exact duplicate readings while preserving order. |
 | `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/modular_styles_pipeline.py` | text | 22,520 | .py · f3de1739083aa021 · #!/usr/bin/env python3; # Prefer removable whitespace/punctuation and shorter words, but randomize ties.; # Reconstruct in source order; replacement words map to selected token positions.; # Re-scan because prior edits may have shifted offsets.; # The hollow compound draws one boundary character from each neighbor.; # Characters are moved into the compound; they are not duplicated. |
 | `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/prompt_fodder_stats.py` | text | 3,789 | .py · c92712b237663f28 · #!/usr/bin/env python3 |
