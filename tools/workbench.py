@@ -93,7 +93,9 @@ def parse(source: str) -> list[dict]:
             continue
         if current is None:
             raise ValueError(f"Line {number}: text must belong to an @task block.")
-        if line.startswith("NEEDS:"):
+        if current["kind"] in {"patch", "create"} and current["in_code"] and line != END:
+            current["code"].append(raw)
+        elif line.startswith("NEEDS:"):
             if current["needs"]:
                 raise ValueError(f"Task {current['id']}: duplicate NEEDS declaration.")
             current["needs"] = [x.strip() for x in line.split(":", 1)[1].split(",") if x.strip()]
@@ -144,8 +146,11 @@ def parse(source: str) -> list[dict]:
 
 def safe_path(relative: str, must_exist: bool = True) -> Path:
     candidate = ROOT / relative
-    if candidate.is_symlink():
-        raise ValueError("Symlink paths are not permitted.")
+    cursor = candidate
+    while cursor != ROOT:
+        if cursor.is_symlink():
+            raise ValueError("Symlink paths are not permitted.")
+        cursor = cursor.parent
     path = candidate.resolve()
     if ROOT not in path.parents or ".git" in path.parts:
         raise ValueError(f"Path must remain inside the repository: {relative}")
