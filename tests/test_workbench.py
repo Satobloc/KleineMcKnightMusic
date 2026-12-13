@@ -53,8 +53,8 @@ class WorkbenchParserTests(unittest.TestCase):
 
     def test_needs_text_inside_code_block_is_literal(self):
         jobs = workbench.parse(
-            "@new create docs/code-note.md\\n"
-            "[[CODE]]\\nNEEDS: this is literal document text\\n[[/CODE]]\\n!RUN"
+            "@new create docs/code-note.md\n"
+            "[[CODE]]\nNEEDS: this is literal document text\n[[/CODE]]\n!RUN"
         )
         self.assertEqual(jobs[0]["code"], ["NEEDS: this is literal document text"])
 
