@@ -249,8 +249,4 @@ range; it is not silently truncated. Set `--max-cycles N` to change the bound
 range. Execution and transformation details are returned to callers for tests. The output directory contains only `styles.txt`.
 See `EVERYNOISE_STYLES_ENGINE.md` for full behavior and controls.
 
-The focused Workbench test command is a `[workbench]` issue with body:
-
-```json
-{"command": "modular-styles-test"}
-```
+Run the focused test profile in any Workbench task package with `@test music-pullers`. Parser regression tests use `@test workbench`.
