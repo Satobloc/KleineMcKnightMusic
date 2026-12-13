@@ -17,7 +17,7 @@ This directory contains the Suno-focused music workspaces and their supporting t
 
 ## Execution
 
-For the Lyrics/Styles random hopper compiler, use the issue-driven Workbench command documented in the [repository README](../README.md#2a-run-the-lyricsstyles-compiler-through-the-workbench). The workflow runs against an exact repository revision, validates bounded inputs, uses all immediate corpus hoppers except the explicitly marked `NO-PULL_REF_HOPPER` by default, writes generated output to an isolated runner directory, displays the two fields in job logs, and uploads the output plus provenance manifest. That hopper can be opted into explicitly. Generated pulls are not committed to source directories.
+For Lyrics/Styles generation and all other repository-backed tasks, use the unified two-touch Workbench documented in the [repository README](../README.md#2a-run-repository-work-through-the-unified-workbench) and [`tools/WORKBENCH.md`](../tools/WORKBENCH.md). Drop one plain-text task package in one `[workbench]` issue; retrieve the single compiled pickup artifact. The package parser supports generation, analysis, document retrieval, tests, index maintenance, and architecture edits, with task dependencies. Generated outputs are returned in the pickup package, not committed to corpus source directories.
 
 ## Scope boundary
 
