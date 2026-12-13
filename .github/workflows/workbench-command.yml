@@ -1,4 +1,4 @@
-name: KMcKM Workbench Command
+name: KMcKM Workbench Batch
 
 on:
   issues:
@@ -7,315 +7,115 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: workbench-main
+  cancel-in-progress: false
+
 jobs:
-  parse-command:
+  execute-batch:
     if: startsWith(github.event.issue.title, '[workbench]') && github.event.issue.user.login == 'Satobloc'
     runs-on: ubuntu-latest
-    outputs:
-      command: ${{ steps.parse.outputs.command }}
-      lyrics_chars: ${{ steps.parse.outputs.lyrics_chars }}
-      styles_chars: ${{ steps.parse.outputs.styles_chars }}
-      seed: ${{ steps.parse.outputs.seed }}
-      include_no_pull: ${{ steps.parse.outputs.include_no_pull }}
-      modules: ${{ steps.parse.outputs.modules }}
-      module_order: ${{ steps.parse.outputs.module_order }}
-      repeats: ${{ steps.parse.outputs.repeats }}
-      max_cycles: ${{ steps.parse.outputs.max_cycles }}
-      atmospheric: ${{ steps.parse.outputs.atmospheric }}
-      bouncy: ${{ steps.parse.outputs.bouncy }}
-      organic: ${{ steps.parse.outputs.organic }}
-      mechanical: ${{ steps.parse.outputs.mechanical }}
-      proximity: ${{ steps.parse.outputs.proximity }}
-      substitution_min: ${{ steps.parse.outputs.substitution_min }}
-      substitution_max: ${{ steps.parse.outputs.substitution_max }}
-      chances: ${{ steps.parse.outputs.chances }}
-      runs: ${{ steps.parse.outputs.runs }}
+    timeout-minutes: 45
     steps:
-      - id: parse
+      - name: Check out the exact revision that received the task package
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install registered worker dependencies
+        run: python -m pip install cmudict pypdf
+
+      - name: Drop the issue body as the batch instruction file
         env:
-          ISSUE_BODY: ${{ github.event.issue.body }}
+          TASK_BODY: ${{ github.event.issue.body }}
         run: |
           python - <<'PY'
-          import json, os
-
-          payload = json.loads(os.environ.get("ISSUE_BODY", ""))
-          command = payload.get("command")
-          if command not in {"hopper-trial", "well-fuck-corpus-acquire", "modular-styles-test", "modular-styles", "prompt-batch"}:
-              raise SystemExit("Unsupported workbench command.")
-
-          lines = [f"command={command}"]
-          if command == "hopper-trial":
-              allowed = {"command", "lyrics_chars", "styles_chars", "seed", "include_no_pull"}
-              unknown = set(payload) - allowed
-              if unknown:
-                  raise SystemExit(f"Unknown hopper-trial fields: {sorted(unknown)}")
-              lyrics = int(payload.get("lyrics_chars", 5000))
-              styles = int(payload.get("styles_chars", 1000))
-              if not (1 <= lyrics <= 5000 and 1 <= styles <= 1000):
-                  raise SystemExit("Character limits outside allowed range.")
-              lines.extend([f"lyrics_chars={lyrics}", f"styles_chars={styles}"])
-              include_no_pull = payload.get("include_no_pull", False)
-              if not isinstance(include_no_pull, bool):
-                  raise SystemExit("include_no_pull must be true or false.")
-              lines.append(f"include_no_pull={str(include_no_pull).lower()}")
-              if payload.get("seed") is not None:
-                  lines.append(f"seed={int(payload['seed'])}")
-          elif command == "modular-styles":
-              allowed = {"command", "seed", "modules", "order", "repeats", "max_cycles", "atmospheric",
-                         "bouncy", "organic", "mechanical", "proximity",
-                         "substitution_min", "substitution_max", "chances"}
-              unknown = set(payload) - allowed
-              if unknown:
-                  raise SystemExit(f"Unknown modular-styles fields: {sorted(unknown)}")
-              known = {"passage_replacement", "everynoise_only", "everynoise_substitution",
-                       "affix_mutation", "compound_black_hole"}
-              modules = payload.get("modules", [])
-              order = payload.get("order", [])
-              if not isinstance(modules, list) or not set(modules) <= known:
-                  raise SystemExit("modules must be a list of known module names.")
-              if not isinstance(order, list) or not set(order) <= known or len(order) != len(set(order)):
-                  raise SystemExit("order must be a unique list of known module names.")
-              repeats = int(payload.get("repeats", 1))
-              if not 1 <= repeats <= 10:
-                  raise SystemExit("repeats must be between 1 and 10.")
-              max_cycles = int(payload.get("max_cycles", 5))
-              if not 1 <= max_cycles <= 20:
-                  raise SystemExit("max_cycles must be between 1 and 20.")
-              values = {key: float(payload.get(key, default)) for key, default in {
-                  "atmospheric": 0.5, "bouncy": 0.5, "organic": 0.5,
-                  "mechanical": 0.5, "proximity": 0.5,
-                  "substitution_min": 0.10, "substitution_max": 0.50}.items()}
-              if any(not 0 <= values[k] <= 1 for k in values):
-                  raise SystemExit("coordinate and substitution controls must be between 0 and 1.")
-              if values["substitution_min"] > values["substitution_max"]:
-                  raise SystemExit("substitution_min must not exceed substitution_max.")
-              chances = payload.get("chances", {})
-              if not isinstance(chances, dict) or not set(chances) <= known:
-                  raise SystemExit("chances must map known module names to probabilities.")
-              if any(not 0 <= float(v) <= 1 for v in chances.values()):
-                  raise SystemExit("module chances must be between 0 and 1.")
-              lines.extend([
-                  "modules=" + " ".join(modules), "module_order=" + " ".join(order),
-                  f"repeats={repeats}", f"max_cycles={max_cycles}",
-                  f"atmospheric={values['atmospheric']}", f"bouncy={values['bouncy']}",
-                  f"organic={values['organic']}", f"mechanical={values['mechanical']}",
-                  f"proximity={values['proximity']}",
-                  f"substitution_min={values['substitution_min']}",
-                  f"substitution_max={values['substitution_max']}",
-                  "chances=" + " ".join(f"{k}={float(v)}" for k, v in chances.items()),
-              ])
-              if payload.get("seed") is not None:
-                  lines.append(f"seed={int(payload['seed'])}")
-          elif command == "prompt-batch":
-              allowed = {"command", "runs"}
-              unknown = set(payload) - allowed
-              if unknown:
-                  raise SystemExit(f"Unknown prompt-batch fields: {sorted(unknown)}")
-              runs = int(payload.get("runs", 1))
-              if not 1 <= runs <= 10:
-                  raise SystemExit("prompt-batch runs must be between 1 and 10.")
-              lines.append(f"runs={runs}")
-          elif set(payload) != {"command"}:
-              raise SystemExit("well-fuck-corpus-acquire accepts only the command field.")
-
-          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
-              f.write("\n".join(lines) + "\n")
-          PY
-
-
-
-  run-modular-styles:
-    needs: parse-command
-    if: needs.parse-command.outputs.command == 'modular-styles'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - name: Check out the exact repository revision
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Install text extraction dependency
-        run: python -m pip install pypdf
-      - name: Run modular Styles pipeline
-        shell: bash
-        run: |
-          out="$RUNNER_TEMP/generations"
-          args=(--corpus corpus --out "$out"
-            --atmospheric "${{ needs.parse-command.outputs.atmospheric }}"
-            --bouncy "${{ needs.parse-command.outputs.bouncy }}"
-            --organic "${{ needs.parse-command.outputs.organic }}"
-            --mechanical "${{ needs.parse-command.outputs.mechanical }}"
-            --proximity "${{ needs.parse-command.outputs.proximity }}"
-            --substitution-min "${{ needs.parse-command.outputs.substitution_min }}"
-            --substitution-max "${{ needs.parse-command.outputs.substitution_max }}"
-            --repeats "${{ needs.parse-command.outputs.repeats }}"
-            --max-cycles "${{ needs.parse-command.outputs.max_cycles }}")
-          if [[ -n "${{ needs.parse-command.outputs.seed }}" ]]; then args+=(--seed "${{ needs.parse-command.outputs.seed }}"); fi
-          if [[ -n "${{ needs.parse-command.outputs.modules }}" ]]; then args+=(--modules ${{ needs.parse-command.outputs.modules }}); fi
-          if [[ -n "${{ needs.parse-command.outputs.module_order }}" ]]; then args+=(--order ${{ needs.parse-command.outputs.module_order }}); fi
-          for pair in ${{ needs.parse-command.outputs.chances }}; do args+=(--chance "$pair"); done
-          python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/modular_styles_pipeline.py "${args[@]}"
-          echo "::group::Styles"
-          cat "$out/styles.txt"
-          echo "::endgroup::"
-      - name: Upload Styles generation
-        uses: actions/upload-artifact@v4
-        with:
-          name: modular-styles-${{ github.event.issue.number }}-${{ github.run_number }}
-          path: ${{ runner.temp }}/generations/styles.txt
-          if-no-files-found: error
-          retention-days: 7
-
-  run-modular-styles-tests:
-    needs: parse-command
-    if: needs.parse-command.outputs.command == 'modular-styles-test'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check out the exact repository revision
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Install puller test dependencies
-        run: python -m pip install cmudict pypdf
-      - name: Compile Workbench and modular Styles tools
-        run: |
-          python -m py_compile tools/workbench.py
-          python -m py_compile tools/index_repository.py
-          python -m py_compile SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/everynoise_style_engine.py
-          python -m py_compile SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/random_style_word_puller.py
-          python -m py_compile SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/modular_styles_pipeline.py
-          python -m py_compile SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/random_hopper_compiler.py
-      - name: Run Every Noise and modular pipeline tests
-        run: |
-          python -m unittest discover -s SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tests -p "test_word_rhyme_pull.py" -v
-          python -m unittest discover -s SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tests -p "test_random_style_word_puller.py" -v
-          python -m unittest discover -s SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tests -p "test_everynoise_style_engine.py" -v
-          python -m unittest discover -s SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tests -p "test_modular_styles_pipeline.py" -v
-          python -m unittest discover -s tests -p "test_random_hopper_compiler.py" -v
-
-  run-hopper:
-    needs: parse-command
-    if: needs.parse-command.outputs.command == 'hopper-trial'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - name: Check out the exact repository revision
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Install puller dependencies
-        run: python -m pip install cmudict pypdf
-
-      - name: Check puller syntax and command lines
-        run: |
-          python -m py_compile SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/word_rhyme_pull.py
-          python -m py_compile SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/random_style_word_puller.py
-          python -m py_compile SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/everynoise_style_engine.py
-          python -m py_compile SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/modular_styles_pipeline.py
-          python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/word_rhyme_pull.py --help
-          python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/random_style_word_puller.py --help
-          python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/modular_styles_pipeline.py --help
-
-      - name: Run Lyrics and Styles puller tests
-        run: |
-          python -m unittest discover \
-            -s SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tests \
-            -p "test_word_rhyme_pull.py" -v
-          python -m unittest discover \
-            -s SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tests \
-            -p "test_random_style_word_puller.py" -v
-          python -m unittest discover -s SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tests -p "test_everynoise_style_engine.py" -v
-          python -m unittest discover -s SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tests -p "test_modular_styles_pipeline.py" -v
-
-      - name: Generate the six-stanza Lyrics field
-        shell: bash
-        run: |
-          out="$RUNNER_TEMP/generations"
-          mkdir -p "$out"
-          args=(--corpus corpus --out "$out" --stanza-count 6 --max-chars 5000)
-          if [[ -n "${{ needs.parse-command.outputs.seed }}" ]]; then args+=(--seed "${{ needs.parse-command.outputs.seed }}"); fi
-          python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/word_rhyme_pull.py "${args[@]}"
-
-      - name: Generate the Styles field
-        shell: bash
-        run: |
-          out="$RUNNER_TEMP/generations"
-          args=(--corpus corpus --out "$out" --max-chars 1000)
-          if [[ -n "${{ needs.parse-command.outputs.seed }}" ]]; then args+=(--seed "${{ needs.parse-command.outputs.seed }}"); fi
-          python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/random_style_word_puller.py "${args[@]}"
-
-      - name: Combine the generated fields
-        shell: bash
-        run: |
-          python - "$RUNNER_TEMP/generations" <<'PY'
+          import os
           from pathlib import Path
-          import sys
-          out = Path(sys.argv[1])
-          styles = (out / "styles.txt").read_text(encoding="utf-8").strip()
-          lyrics = (out / "pulls.txt").read_text(encoding="utf-8").strip()
-          combined = f"[STYLES]\n{styles}\n\n[LYRICS]\n{lyrics}\n"
-          (out / "PROMPTS.txt").write_text(combined, encoding="utf-8")
-          (out / "styles.txt").unlink()
-          (out / "pulls.txt").unlink()
-          for manifest in out.glob("*manifest*.json"):
-              manifest.unlink()
-          print(combined)
+          body = os.environ.get("TASK_BODY", "")
+          if not body.strip():
+              raise SystemExit("The workbench issue body is empty.")
+          Path("${{ runner.temp }}/workbench-instructions.txt").write_text(body, encoding="utf-8")
           PY
 
-      - name: Upload combined prompt generations
-        uses: actions/upload-artifact@v4
-        with:
-          name: generations-${{ github.event.issue.number }}-${{ github.run_number }}
-          path: ${{ runner.temp }}/generations/PROMPTS.txt
-          if-no-files-found: error
-          retention-days: 7
-
-
-  run-prompt-batch:
-    needs: parse-command
-    if: needs.parse-command.outputs.command == 'prompt-batch'
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    steps:
-      - name: Check out the exact repository revision
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Install generation dependencies
-        run: python -m pip install cmudict pypdf
-      - name: Generate complete prompt files directly into PROMPT_GENERATIONS
+      - name: Validate coordinator and parser
         run: |
-          python -m py_compile SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/generate_prompt_batch.py
-          python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/generate_prompt_batch.py \
-            --corpus corpus \
-            --runs "${{ needs.parse-command.outputs.runs }}" \
-            --output PROMPT_GENERATIONS
-      - name: Commit generated prompt files
+          python -m py_compile tools/workbench.py tools/index_repository.py
+          python -m unittest discover -s tests -p "test_workbench.py" -v
+
+      - name: Execute the complete task package
+        id: workbench
+        shell: bash
+        run: |
+          set +e
+          python tools/workbench.py "${{ runner.temp }}/workbench-instructions.txt" \
+            --out "${{ runner.temp }}/workbench-package"
+          status=$?
+          echo "exit_code=$status" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Commit requested repository changes and refresh the index
+        id: commit
+        shell: bash
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add PROMPT_GENERATIONS/*.txt
-          if git diff --cached --quiet; then
-            echo "No new prompt files to commit."
+          git add -A
+          if ! git diff --cached --quiet; then
+            python tools/index_repository.py
+            git add .workbench/INDEX.md
+            git commit -m "Execute Workbench batch #${{ github.event.issue.number }}"
+            git push origin HEAD:main
+            echo "commit_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          else
+            echo "commit_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+            echo "No repository changes to commit."
+          fi
+
+      - name: Add hosted pickup receipt
+        env:
+          COMMIT_SHA: ${{ steps.commit.outputs.commit_sha }}
+          WORKBENCH_EXIT: ${{ steps.workbench.outputs.exit_code }}
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          package = Path("${{ runner.temp }}/workbench-package")
+          package.mkdir(parents=True, exist_ok=True)
+          receipt = (
+              "\\n## Hosted receipt\\n"
+              f"- Issue: #${{ github.event.issue.number }}\\n"
+              f"- Workflow run: ${{ github.run_id }}\\n"
+              f"- Task revision: ${{ github.sha }}\\n"
+              f"- Resulting main commit: {os.environ.get('COMMIT_SHA', '')}\\n"
+              f"- Workbench exit code: {os.environ.get('WORKBENCH_EXIT', '')}\\n"
+          )
+          for name in ("PICKUP.md", "PACKAGE.txt"):
+              path = package / name
+              with path.open("a", encoding="utf-8") as handle:
+                  handle.write(receipt)
+          PY
+
+      - name: Upload the single compiled pickup package
+        uses: actions/upload-artifact@v4
+        with:
+          name: workbench-pickup-${{ github.event.issue.number }}-${{ github.run_number }}
+          path: ${{ runner.temp }}/workbench-package/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Report task failures after preserving the pickup package
+        if: always()
+        env:
+          WORKBENCH_EXIT: ${{ steps.workbench.outputs.exit_code }}
+        run: |
+          if [[ "${WORKBENCH_EXIT}" != "0" ]]; then
+            echo "One or more tasks failed. Inspect PICKUP.md in the uploaded package."
             exit 1
           fi
-          git commit -m "Add generated prompt batch #${{ github.event.issue.number }}"
-          git push
