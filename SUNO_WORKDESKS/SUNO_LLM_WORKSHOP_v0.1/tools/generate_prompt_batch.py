@@ -2,7 +2,7 @@
 """Generate complete, flat prompt files in PROMPT_GENERATIONS.
 
 Each output is one UTF-8 text file containing labeled STYLES and LYRICS
-fields. Filenames use [DDMONYY_HH.MM]-First_Three_Words.txt.
+fields. Filenames use [DDMONYY_HH.MM] First_Three_Words.txt.
 """
 from __future__ import annotations
 
@@ -72,7 +72,7 @@ def main() -> None:
         lyrics = (work / "pulls.txt").read_text(encoding="utf-8").strip()
         title = first_three_words(lyrics)
         stamp = datetime.now(TZ) + timedelta(minutes=index)
-        filename = f"[{stamp.strftime('%d%b%y_%H.%M').upper()}]-{title}.txt"
+        filename = f"[{stamp.strftime('%d%b%y_%H.%M').upper()}] {title}.txt"
         destination = args.output / filename
         while destination.exists():
             stamp += timedelta(minutes=1)
