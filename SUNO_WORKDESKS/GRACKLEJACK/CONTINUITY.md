@@ -306,7 +306,7 @@ The user's latest message ended mid-sentence at "Let's run the". Do not guess wh
 - **Pickup:** retrieve the one `workbench-pickup-<issue>-<run>` artifact. Read `PICKUP.md` first; task-specific folders hold the requested outputs, logs, and diffs.
 - **Architecture work:** express it as ordinary tasks in the same package. Use `@patch` for existing files and `@create` for new files; follow edits with registered tests and document/spec updates in the same dependency graph.
 - **No parallel system:** extend `tools/workbench.py`, its registry, tests, and `tools/WORKBENCH.md`; do not create another broker, queue, manifest format, or chat-side command router.
-- **Index:** the existing Repository Index workflow refreshes `.workbench/INDEX.md` after repository edits. The indexer includes tracked and non-ignored untracked files; Workbench batches serialize with each other; pushes rebase over concurrent indexer commits.
+- **Index:** hosted Workbench commits refresh `.workbench/INDEX.md` in the same commit as task edits because `GITHUB_TOKEN` pushes do not trigger other workflows. The Repository Index workflow handles ordinary user pushes. The indexer includes tracked and non-ignored untracked files.
 - **Privacy:** pickup artifacts are accessible to repository readers. Do not put private or rights-restricted material in public-repository task outputs.
 
 The parser remains text-addressed and rejects arbitrary shell commands. Task IDs are optional; `NEEDS: id1,id2` expresses prerequisites; `!RUN` is the final trigger. Existing legacy addresses remain valid.
