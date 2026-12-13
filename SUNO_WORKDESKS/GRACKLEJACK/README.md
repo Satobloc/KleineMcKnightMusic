@@ -24,3 +24,11 @@ At meaningful stopping points, update `CONTINUITY.md` with what actually changed
 - Repository-wide workshop index: [WORKSHOP_INDEX.md](../WORKSHOP_INDEX.md)
 - Conversation archive: [CONVERSATIONS](../../CONVERSATIONS/)
 - Corpus hoppers: [corpus](../../corpus/)
+
+## Archive interaction
+
+Use the unified repository Workbench for archive-backed tasks. Compile the complete request as one plain-text task package, drop it in one `[workbench]` issue, and retrieve the single compiled pickup artifact. Do not manually dispatch or collect individual jobs.
+
+Task packages can combine generation, analysis, source retrieval, tests, index maintenance, and architecture edits. Use task IDs and `NEEDS:` to express dependencies. Use `@patch` for existing files and `@create` for new files. The repository parser validates the complete package before execution; independent tasks run concurrently and dependent tasks wait for their prerequisites.
+
+Read `tools/WORKBENCH.md` for the task grammar and safety boundaries. The pickup artifact contains `PICKUP.md` plus task-specific outputs. Because the repository is public, keep private or rights-restricted material out of pickup packages.
