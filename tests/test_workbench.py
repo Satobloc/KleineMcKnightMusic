@@ -58,6 +58,16 @@ class WorkbenchParserTests(unittest.TestCase):
         )
         self.assertEqual(jobs[0]["code"], ["NEEDS: this is literal document text"])
 
+    def test_command_tokens_inside_code_block_are_literal(self):
+        jobs = workbench.parse(
+            "@new create docs/literal-commands.md\\n"
+            "[[CODE]]\\n@lyrics this is literal\\n!RUN\\n[[/CODE]]\\n!RUN"
+        )
+        self.assertEqual(jobs[0]["code"], [
+            "@lyrics this is literal",
+            "!RUN",
+        ])
+
     def test_absolute_paths_are_rejected(self):
         with self.assertRaisesRegex(ValueError, "repository-relative"):
             workbench.safe_path(str(ROOT / "README.md"))
