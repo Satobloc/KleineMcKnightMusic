@@ -75,7 +75,7 @@ Worker arguments are passed as argument vectors, never shell strings. Consult ea
 
 ## Index
 
-`tools/index_repository.py` builds `.workbench/INDEX.md` from Git-tracked and non-ignored untracked files. It records paths, file kinds, byte sizes, content hash prefixes, and Markdown headings or a short text cue; it inventories binary files without embedding their contents. The hosted workflow refreshes and commits the index after repository edits. An index-only commit does not recursively trigger another Workbench run.
+`tools/index_repository.py` builds `.workbench/INDEX.md` from Git-tracked and non-ignored untracked files. It records paths, file kinds, byte sizes, content hash prefixes, and Markdown headings or a short text cue; it inventories binary files without embedding their contents. The existing Repository Index workflow refreshes and commits the index after repository edits. An index-only commit is excluded from its own trigger.
 
 ## Local execution
 
