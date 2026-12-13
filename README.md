@@ -48,7 +48,7 @@ NEEDS: review
 
 The parser validates all task addresses and dependencies before execution. Independent tasks run concurrently; `NEEDS:` makes a task wait for its prerequisites. Code changes use bounded `@patch` or `@create` blocks; arbitrary shell commands are not accepted.
 
-The issue body is the single drop. The hosted workflow checks out the exact issue-event revision, runs the repository coordinator, commits requested source changes to `main`, refreshes the repository index, and uploads one compiled pickup artifact. Retrieve that artifact for `PICKUP.md` and all requested outputs. No per-task issues or manual script invocations are required.
+The issue body is the single drop. The hosted workflow checks out the exact issue-event revision, runs the repository coordinator, commits requested source changes to `main`, and uploads one compiled pickup artifact. The existing Repository Index workflow refreshes the index after source changes. Retrieve that artifact for `PICKUP.md` and all requested outputs. No per-task issues or manual script invocations are required.
 
 The workflow is authorized only for issues opened by repository owner `Satobloc`. The artifact is available to repository readers; do not place private or rights-restricted material in a public-repository pickup package. See [the Workbench specification](tools/WORKBENCH.md) for task syntax, supported task types, safety boundaries, and pickup contents.
 
