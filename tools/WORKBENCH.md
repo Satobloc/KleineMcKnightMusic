@@ -5,7 +5,7 @@ The Workbench is the repository's single batch coordinator. A task package is pl
 ## Drop / pickup loop
 
 1. Create one GitHub issue titled `[workbench] <short purpose>`; put the complete task package in its body.
-2. The hosted workflow checks out the exact issue-event revision, runs the package, commits requested repository edits to `main`, and uploads one `workbench-pickup-<issue>-<run>` artifact. The existing Repository Index workflow refreshes `.workbench/INDEX.md` after source changes; Workbench batches serialize with each other; pushes rebase over concurrent indexer commits.
+2. The hosted workflow checks out the exact issue-event revision, runs the package, commits requested repository edits to `main`, and uploads one `workbench-pickup-<issue>-<run>` artifact. The hosted Workbench refreshes `.workbench/INDEX.md` inside the same commit as task edits (GitHub's `GITHUB_TOKEN` push does not retrigger other workflows). The Repository Index workflow continues to handle ordinary user pushes. Workbench batches serialize with each other and rebase over concurrent indexer commits.
 3. Retrieve that single artifact. `PICKUP.md` is the concise handoff; task folders contain requested documents, worker outputs, logs, and diffs.
 
 The issue body is the drop. The compiled artifact is the pickup. No per-task issues, manual script calls, or separate archive browsing are needed.
