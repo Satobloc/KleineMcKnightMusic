@@ -30,26 +30,27 @@ A new seed is a simple way to request a different randomized sample. The workflo
 
 [Open repository Actions](../../actions)
 
-### 2a. Run the song-shaped Lyrics and Styles pullers through the Workbench
+### 2a. Run repository work through the unified Workbench
 
-For chat-driven execution, open a GitHub Issue with a title beginning `[workbench]` and this JSON body:
+For chat-driven repository work, open one GitHub Issue titled `[workbench] <short purpose>` and put a complete plain-text task package in its body. The Workbench accepts mixed task types in one package: generation, analysis, document retrieval, tests, index maintenance, and architecture edits.
 
-```json
-{
-  "command": "hopper-trial",
-  "lyrics_chars": 5000,
-  "styles_chars": 1000
-}
+Example:
+
+```text
+@lyrics lyrics --max-chars 5000
+@styles styles --max-chars 1000
+@review document tools/WORKBENCH.md
+@parser-test test workbench
+NEEDS: review
+
+!RUN
 ```
 
-The repository-owner authorization guard requires the issue author to be `Satobloc`. The workflow checks out the exact issue-event revision, installs `cmudict` and `pypdf`, and runs two separate pullers on the GitHub runner:
+The parser validates all task addresses and dependencies before execution. Independent tasks run concurrently; `NEEDS:` makes a task wait for its prerequisites. Code changes use bounded `@patch` or `@create` blocks; arbitrary shell commands are not accepted.
 
-- **Lyrics:** six four-line stanzas from random character windows ending at CMU-rhyming words. Each stanza uses a different two-rhyme scheme (ABAB, AABB, ABBA, BAAB, BABA, or BBAA), with all six schemes used once per run. Sentence and source-line boundaries are ignored; whitespace inside each line is flattened. Line lengths use random equal or patterned variation. The shortest stanza is the Chorus, the longest is the Bridge, and a randomly chosen song arrangement places the verses and repeats the Chorus. One concatenated song-shaped field, maximum 5,000 characters.
-- **Styles:** documents whose filename or readable body contains `style(s)` or `genre(s)`, plus the Every Noise at Once / Everynoise documents. Random contiguous one- or two-word samples are concatenated into one continuous line, with source line breaks collapsed to spaces, maximum 1,000 characters.
+The issue body is the single drop. The hosted workflow checks out the exact issue-event revision, runs the repository coordinator, commits requested source changes to `main`, refreshes the repository index, and uploads one compiled pickup artifact. Retrieve that artifact for `PICKUP.md` and all requested outputs. No per-task issues or manual script invocations are required.
 
-No editorial cleanup, semantic classification, or content filtering is performed beyond the specified source qualification and structural forcing. The workflow prints only the Styles field, Lyrics field, and actual Lyrics character count in the job logs. It uploads both text files and their provenance manifests as a seven-day artifact. Generated pulls are not committed to corpus sources.
-
-Omit `seed` for fresh randomness; add an integer `seed` to reproduce a run against the same repository revision. Detailed tool behavior is documented in [the tools README](SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/README.md). The separate `.github/workflows/hopper-compiler-trial.yml` remains a prototype route and is not the default Workbench command path.
+The workflow is authorized only for issues opened by repository owner `Satobloc`. The artifact is available to repository readers; do not place private or rights-restricted material in a public-repository pickup package. See [the Workbench specification](tools/WORKBENCH.md) for task syntax, supported task types, safety boundaries, and pickup contents.
 
 ### 3. Configure a hopper-pull request
 
