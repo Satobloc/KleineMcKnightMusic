@@ -63,9 +63,13 @@ def parse(source: str) -> list[dict]:
 
     for number, raw in enumerate(source.splitlines(), 1):
         line = raw.strip()
-        if not line or line.startswith("#"):
-            if current and current["kind"] in {"patch", "create"} and current["in_code"]:
+        if current and current["kind"] in {"patch", "create"} and current["in_code"]:
+            if line == END:
+                current["in_code"] = False
+            else:
                 current["code"].append(raw)
+            continue
+        if not line or line.startswith("#"):
             continue
         if line == "!RUN":
             finish(current)
@@ -93,9 +97,7 @@ def parse(source: str) -> list[dict]:
             continue
         if current is None:
             raise ValueError(f"Line {number}: text must belong to an @task block.")
-        if current["kind"] in {"patch", "create"} and current["in_code"] and line != END:
-            current["code"].append(raw)
-        elif line.startswith("NEEDS:"):
+        if line.startswith("NEEDS:"):
             if current["needs"]:
                 raise ValueError(f"Task {current['id']}: duplicate NEEDS declaration.")
             current["needs"] = [x.strip() for x in line.split(":", 1)[1].split(",") if x.strip()]
