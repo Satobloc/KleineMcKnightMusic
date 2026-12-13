@@ -60,28 +60,41 @@ jobs:
           echo "exit_code=$status" >> "$GITHUB_OUTPUT"
           exit 0
 
-      - name: Commit requested repository changes and refresh the index
+      - name: Commit requested repository changes to main
         id: commit
+        continue-on-error: true
         shell: bash
         run: |
+          set -e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if ! git diff --cached --quiet; then
-            python tools/index_repository.py
-            git add .workbench/INDEX.md
             git commit -m "Execute Workbench batch #${{ github.event.issue.number }}"
-            git push origin HEAD:main
-            echo "commit_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              echo "commit_status=conflict" >> "$GITHUB_OUTPUT"
+              exit 1
+            fi
+            if ! git push origin HEAD:main; then
+              echo "commit_status=push-failed" >> "$GITHUB_OUTPUT"
+              exit 1
+            fi
+            echo "commit_status=committed" >> "$GITHUB_OUTPUT"
           else
-            echo "commit_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-            echo "No repository changes to commit."
+            echo "commit_status=no-changes" >> "$GITHUB_OUTPUT"
           fi
+          echo "commit_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Add hosted pickup receipt
         env:
           COMMIT_SHA: ${{ steps.commit.outputs.commit_sha }}
+          COMMIT_STATUS: ${{ steps.commit.outputs.commit_status }}
           WORKBENCH_EXIT: ${{ steps.workbench.outputs.exit_code }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          RUN_ID: ${{ github.run_id }}
+          TASK_SHA: ${{ github.sha }}
         run: |
           python - <<'PY'
           import os
@@ -89,12 +102,13 @@ jobs:
           package = Path("${{ runner.temp }}/workbench-package")
           package.mkdir(parents=True, exist_ok=True)
           receipt = (
-              "\\n## Hosted receipt\\n"
-              f"- Issue: #${{ github.event.issue.number }}\\n"
-              f"- Workflow run: ${{ github.run_id }}\\n"
-              f"- Task revision: ${{ github.sha }}\\n"
-              f"- Resulting main commit: {os.environ.get('COMMIT_SHA', '')}\\n"
-              f"- Workbench exit code: {os.environ.get('WORKBENCH_EXIT', '')}\\n"
+              "\n## Hosted receipt\n"
+              f"- Issue: #{os.environ.get('ISSUE_NUMBER', '')}\n"
+              f"- Workflow run: {os.environ.get('RUN_ID', '')}\n"
+              f"- Task revision: {os.environ.get('TASK_SHA', '')}\n"
+              f"- Resulting main commit: {os.environ.get('COMMIT_SHA', '')}\n"
+              f"- Commit status: {os.environ.get('COMMIT_STATUS', 'not attempted')}\n"
+              f"- Workbench exit code: {os.environ.get('WORKBENCH_EXIT', '')}\n"
           )
           for name in ("PICKUP.md", "PACKAGE.txt"):
               path = package / name
@@ -110,12 +124,13 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Report task failures after preserving the pickup package
+      - name: Report task or commit failures after preserving the pickup package
         if: always()
         env:
           WORKBENCH_EXIT: ${{ steps.workbench.outputs.exit_code }}
+          COMMIT_OUTCOME: ${{ steps.commit.outcome }}
         run: |
-          if [[ "${WORKBENCH_EXIT}" != "0" ]]; then
-            echo "One or more tasks failed. Inspect PICKUP.md in the uploaded package."
+          if [[ "${WORKBENCH_EXIT}" != "0" || "${COMMIT_OUTCOME}" != "success" ]]; then
+            echo "Workbench tasks or repository commit failed. Inspect PICKUP.md in the uploaded package."
             exit 1
           fi
