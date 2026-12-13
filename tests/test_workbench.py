@@ -51,6 +51,13 @@ class WorkbenchParserTests(unittest.TestCase):
                 "@b create docs/a.md\n[[CODE]]\nb\n[[/CODE]]\n!RUN"
             )
 
+    def test_needs_text_inside_code_block_is_literal(self):
+        jobs = workbench.parse(
+            "@new create docs/code-note.md\\n"
+            "[[CODE]]\\nNEEDS: this is literal document text\\n[[/CODE]]\\n!RUN"
+        )
+        self.assertEqual(jobs[0]["code"], ["NEEDS: this is literal document text"])
+
     def test_unregistered_test_profile_rejected(self):
         with self.assertRaisesRegex(ValueError, "registered profile"):
             workbench.parse("@check test arbitrary-shell\n!RUN")
