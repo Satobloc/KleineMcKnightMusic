@@ -2,8 +2,8 @@
 
 Generated automatically from Git-tracked files. This is an inventory, not a copy of document contents.
 
-- Files indexed: **1124**
-- Indexed revision: `f0f4c38`
+- Files indexed: **1129**
+- Indexed revision: `77dbd69`
 
 | Path | Kind | Bytes | Type · SHA-256 prefix · document cues |
 |---|---:|---:|---|
@@ -1014,6 +1014,11 @@ Generated automatically from Git-tracked files. This is an inventory, not a copy
 | `PROMPT_GENERATIONS/20261212-102326-Oure-Doing-Real.txt` | text | 2,483 | .txt · 4b5130d94f3a476a · [STYLES] |
 | `PROMPT_GENERATIONS/20261212-102336-Slow-Performance-And.txt` | text | 2,478 | .txt · 84446546306863da · [STYLES] |
 | `PROMPT_GENERATIONS/20261212-102422-E-Must-Mathematically.txt` | text | 2,299 | .txt · b60f33f8c7162bff · [STYLES] |
+| `PROMPT_GENERATIONS/20261213-033227-Direct-Artifact-Suno.txt` | text | 2,154 | .txt · 3995fa9156459128 · [STYLES] |
+| `PROMPT_GENERATIONS/20261213-033227-My-Credibility-Is.txt` | text | 2,510 | .txt · 97e94e88a937e5cc · # Import rule KMcKM receives **derived |
+| `PROMPT_GENERATIONS/20261213-033227-R-Chord-Arpeggios.txt` | text | 2,409 | .txt · 61f95bea2422f1e8 · #Makes ascending; #CONFIGURATION c = 0 #counter s = 0 #step time - set; #Makes ascending; #CONFIGURATION c = 0 #counter s = 0 #step time - set; #Makes ascending MAJOR chord arpeggios from; #Makes ascending; #CONFIGURATION c = 0 #counter s = 0 #step time - set |
+| `PROMPT_GENERATIONS/20261213-033227-Said-The-Switching-Loco.txt` | text | 2,320 | .txt · 4f9799614459524e · [STYLES] |
+| `PROMPT_GENERATIONS/20261213-033227-Vision-The-Special.txt` | text | 2,485 | .txt · 2c85dd58e29f5067 · [STYLES] |
 | `PROMPT_GENERATIONS/README.md` | text | 424 | .md · 6349344a0b649d1c · # Prompt Generations |
 | `README.md` | text | 10,831 | .md · f6a08b9243736260 · # DON'T RUN CODE IN THE CONVERSATION UNLESS IT'S NECESSARY FOR BUILDING NEW ARCHIVE INFRASTRUCTURE. LET THE CODE RUN IN ; # KleineMcKnightMusic; ## How to use the repository; ### 1. Find source material; ### 2. Run a tool; ### 2a. Run repository work through the unified Workbench; ### 3. Configure a hopper-pull request; ## Available tools; ### Repository-level tools — `tools/`; ### Suno workdesk tools — `SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/`; ### GitHub Actions workflows; ## Working conventions |
 | `RESEARCH_WORKDESKS/MEDIATLAS/ACTIVE_TRAY.md` | text | 3,213 | .md · 39b5416e57a13751 · # Active Tray; ## Current operation; ## Working plan; ## First question set; ## Completed design work; ## Immediate procedure; ## Handoff |
