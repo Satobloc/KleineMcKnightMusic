@@ -44,17 +44,16 @@ Optional `--seed INTEGER` makes the selection reproducible. The output folder co
 
 ## Repository Workbench execution
 
-The chat-driven route is `.github/workflows/workbench-command.yml`. Open a GitHub Issue titled with the `[workbench]` prefix and use this body:
+The chat-facing route is the unified repository Workbench documented in [tools/WORKBENCH.md](../../../../tools/WORKBENCH.md). Open one GitHub Issue titled `[workbench] <purpose>` and put the complete plain-text task package in its body. Legacy worker addresses remain available; for example:
 
-```json
-{
-  "command": "hopper-trial",
-  "lyrics_chars": 5000,
-  "styles_chars": 1000
-}
+```text
+@lyrics lyrics --max-chars 5000
+@styles styles --max-chars 1000
+
+!RUN
 ```
 
-The workflow checks out the exact issue-event revision, installs `cmudict` and `pypdf`, runs the puller tests, generates both fields on the GitHub runner, combines them into one `PROMPTS.txt` file under a single `generations/` folder, and uploads only that file. No README, manifest, index, or other supporting file is placed in the generation output. Generated pulls are not committed to the corpus.
+The hosted workflow delegates to `tools/workbench.py`, which validates the full task graph, runs independent jobs concurrently, respects `NEEDS:` dependencies, and returns one compiled pickup artifact. The same batch can combine generation, analysis, document retrieval, tests, index maintenance, and bounded architecture edits. Use `@patch` for existing files and `@create` for new files. Arbitrary shell commands are not accepted. The issue body is the drop; retrieve the single `PICKUP.md` artifact for results. See the Workbench specification for complete syntax and safety boundaries.
 
 ## Prompt-residue interpretation prototype
 
