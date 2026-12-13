@@ -296,3 +296,20 @@ Initial design direction:
 ### Immediate continuation
 
 The user's latest message ended mid-sentence at "Let's run the". Do not guess which job was intended or launch a duplicate run. Ask what they wanted to run first. Issue #38 is already complete; the Dec 11 issue #35 and #25 outputs are also already generated.
+
+## 9. Unified archive interaction — two-touch Workbench
+
+**Operating decision (2026-12-13):** Gracklejack's normal archive interaction is a single batch drop followed by one compiled pickup. Do not manually browse, invoke, or collect individual archive tasks when the Workbench can do it.
+
+- **Drop:** compile the complete task list as one plain-text Workbench package and open one `[workbench]` issue with that package as its body.
+- **Repository execution:** `.github/workflows/workbench-command.yml` checks out the exact issue-event revision and delegates parsing/execution to `tools/workbench.py`. The parser validates the complete task graph, executes independent tasks concurrently, honors `NEEDS:` dependencies, and supports workers, document retrieval, bounded code edits, registered tests, and index maintenance.
+- **Pickup:** retrieve the one `workbench-pickup-<issue>-<run>` artifact. Read `PICKUP.md` first; task-specific folders hold the requested outputs, logs, and diffs.
+- **Architecture work:** express it as ordinary tasks in the same package. Use `@patch` for existing files and `@create` for new files; follow edits with registered tests and document/spec updates in the same dependency graph.
+- **No parallel system:** extend `tools/workbench.py`, its registry, tests, and `tools/WORKBENCH.md`; do not create another broker, queue, manifest format, or chat-side command router.
+- **Index:** the hosted workflow refreshes `.workbench/INDEX.md` after repository edits. The indexer includes tracked and non-ignored untracked files.
+- **Privacy:** pickup artifacts are accessible to repository readers. Do not put private or rights-restricted material in public-repository task outputs.
+
+The parser remains text-addressed and rejects arbitrary shell commands. Task IDs are optional; `NEEDS: id1,id2` expresses prerequisites; `!RUN` is the final trigger. Existing legacy addresses remain valid.
+
+Current implementation commits: Workbench coordinator `fc59a3c` plus hardening `5d296d8`; parser tests `747388c`; indexer `e577ba6`; hosted workflow `835442a`; Workbench specification `f1a23fc`; root README `cf2a987`. Verify current main and latest workflow state before relying on these short hashes.
+
