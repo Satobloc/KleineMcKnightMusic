@@ -58,6 +58,14 @@ class WorkbenchParserTests(unittest.TestCase):
         )
         self.assertEqual(jobs[0]["code"], ["NEEDS: this is literal document text"])
 
+    def test_absolute_paths_are_rejected(self):
+        with self.assertRaisesRegex(ValueError, "repository-relative"):
+            workbench.safe_path(str(ROOT / "README.md"))
+
+    def test_parent_escape_paths_are_rejected(self):
+        with self.assertRaisesRegex(ValueError, "inside the repository"):
+            workbench.safe_path("../outside.txt", must_exist=False)
+
     def test_unregistered_test_profile_rejected(self):
         with self.assertRaisesRegex(ValueError, "registered profile"):
             workbench.parse("@check test arbitrary-shell\n!RUN")
