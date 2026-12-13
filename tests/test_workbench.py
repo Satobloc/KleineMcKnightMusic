@@ -60,8 +60,8 @@ class WorkbenchParserTests(unittest.TestCase):
 
     def test_command_tokens_inside_code_block_are_literal(self):
         jobs = workbench.parse(
-            "@new create docs/literal-commands.md\\n"
-            "[[CODE]]\\n@lyrics this is literal\\n!RUN\\n[[/CODE]]\\n!RUN"
+            "@new create docs/literal-commands.md\n"
+            "[[CODE]]\n@lyrics this is literal\n!RUN\n[[/CODE]]\n!RUN"
         )
         self.assertEqual(jobs[0]["code"], [
             "@lyrics this is literal",
