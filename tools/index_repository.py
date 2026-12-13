@@ -19,7 +19,7 @@ MAX_PREVIEW_BYTES = 1_000_000
 
 def tracked_files() -> list[Path]:
     raw = subprocess.run(
-        ["git", "ls-files", "-z"], cwd=ROOT, check=True, capture_output=True
+        ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"], cwd=ROOT, check=True, capture_output=True
     ).stdout
     return sorted(
         (ROOT / item.decode("utf-8", errors="surrogateescape") for item in raw.split(b"\0") if item),
