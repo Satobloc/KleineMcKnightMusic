@@ -8,7 +8,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: repository-index-${{ github.ref }}
+  group: workbench-batches
   cancel-in-progress: false
 
 jobs:
@@ -71,14 +71,22 @@ jobs:
           git add -A
           if ! git diff --cached --quiet; then
             git commit -m "Execute Workbench batch #${{ github.event.issue.number }}"
-            git fetch origin main
-            if ! git rebase origin/main; then
+            pushed=false
+            for attempt in 1 2 3; do
+              git fetch origin main
+              if ! git rebase origin/main; then
+                git rebase --abort || true
+                echo "commit_status=conflict" >> "$GITHUB_OUTPUT"
+                exit 1
+              fi
+              if git push origin HEAD:main; then
+                pushed=true
+                break
+              fi
               git rebase --abort || true
-              echo "commit_status=conflict" >> "$GITHUB_OUTPUT"
-              exit 1
-            fi
-            if ! git push origin HEAD:main; then
-              echo "commit_status=push-failed" >> "$GITHUB_OUTPUT"
+            done
+            if [[ "$pushed" != "true" ]]; then
+              echo "commit_status=push-failed-after-retries" >> "$GITHUB_OUTPUT"
               exit 1
             fi
             echo "commit_status=committed" >> "$GITHUB_OUTPUT"
