@@ -2,8 +2,8 @@
 
 Generated automatically from Git-tracked files. This is an inventory, not a copy of document contents.
 
-- Files indexed: **1129**
-- Indexed revision: `2815e65`
+- Files indexed: **1130**
+- Indexed revision: `a27ad73`
 
 | Path | Kind | Bytes | Type · SHA-256 prefix · document cues |
 |---|---:|---:|---|
@@ -39,6 +39,7 @@ Generated automatically from Git-tracked files. This is an inventory, not a copy
 | `CONVERSATIONS/ND Predict Suno’s Sound - raw (3).json` | text | 6,289,880 | .json · 104881df9c5b6209 · text preview omitted (file exceeds 1 MB) |
 | `CONVERSATIONS/ND Reboot KleineMcKnightMusik - raw (1).json` | text | 17,819,072 | .json · 9fb1b7a7e6e14d62 · text preview omitted (file exceeds 1 MB) |
 | `CONVERSATIONS/ND Reboot Music Research - raw (1).json` | text | 7,290,044 | .json · 21c9f0ff7dfb0fd2 · text preview omitted (file exceeds 1 MB) |
+| `CONVERSATIONS/ND Repository status summary.txt` | text | 727,366 | .txt · 4c67b04eea0acb8c · ### 🔰 Current position — December 12; ### 🎯 Main outstanding work; ### One thing I need from you; # Exit inner loop after 1 iteration; # BRIDGE Section bridge_chords = [[5, :major], [3, :minor; # Exit inner loop after 1 iteration; # Exit inner loop after 1 iteration; ## The operating loop; ## What it supports; ## Verification; ## Canonical instructions; # Import rule KMcKM receives **derived |
 | `CONVERSATIONS/ND Repository Workflow Setup.txt` | text | 236,599 | .txt · bb37d3302b816698 · ## GitHub continuity located; ## Current continuity snapshot; ## My initial architectural assessment; ## How I'll work; ## What the newer material actually says; ## Continuity updated and verified; ### My current understanding; ### One operational promise; ## The December 11 work is now in continuity; ## The batch system; ## The working arrangement; ## What Batch Desk needs to support |
 | `CONVERSATIONS/ND Review and reboot conversation - raw (2).json` | text | 9,113,901 | .json · 5cec88ac6c9ef179 · text preview omitted (file exceeds 1 MB) |
 | `CONVERSATIONS/ND Summarize Project Status.txt` | text | 137,069 | .txt · 656ab14ab745594d · ## 1. The original project; ## 2. What has been implemented; ## 3. The experimental work; ## 4. Where I would resume; ## Review: repository introduction files; ### Findings; ### Recommended correction order; # Community Prompt Patterns — Research Notes 2026-11-10.; # Prompt Examples Hopper.; ### Run 1; ### Run 2 |
