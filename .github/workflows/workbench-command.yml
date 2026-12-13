@@ -301,55 +301,21 @@ jobs:
           python-version: "3.12"
       - name: Install generation dependencies
         run: python -m pip install cmudict pypdf
-      - name: Generate requested Lyrics and Styles pairs
-        shell: bash
+      - name: Generate complete prompt files directly into PROMPT_GENERATIONS
         run: |
-          root="$RUNNER_TEMP/generations"
-          mkdir -p "$root"
-          for n in $(seq 1 ${{ needs.parse-command.outputs.runs }}); do
-            out="$root/run-$n"
-            mkdir -p "$out"
-            python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/word_rhyme_pull.py --corpus corpus --out "$out" --stanza-count 6 --max-chars 5000
-            python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/random_style_word_puller.py --corpus corpus --out "$out" --max-chars 1000
-            python - "$out" <<'PY'
-          from pathlib import Path
-          import sys
-          out = Path(sys.argv[1])
-          styles = (out / "styles.txt").read_text(encoding="utf-8").strip()
-          lyrics = (out / "pulls.txt").read_text(encoding="utf-8").strip()
-          (out / "PROMPTS.txt").write_text(
-              f"[STYLES]\\n{styles}\\n\\n[LYRICS]\\n{lyrics}\\n",
-              encoding="utf-8",
-          )
-          (out / "styles.txt").unlink()
-          (out / "pulls.txt").unlink()
-          for manifest in out.glob("*manifest*.json"):
-              manifest.unlink()
-          PY
-          done
-      - name: Publish prompt files to PROMPT_GENERATIONS
-        shell: bash
+          python -m py_compile SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/generate_prompt_batch.py
+          python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/generate_prompt_batch.py \
+            --corpus corpus \
+            --runs "${{ needs.parse-command.outputs.runs }}" \
+            --output PROMPT_GENERATIONS
+      - name: Commit generated prompt files
         run: |
-          day=$(date -u +%Y-%m-%d)
-          batch="PROMPT_GENERATIONS/$day/run-${{ github.event.issue.number }}"
-          mkdir -p "$batch"
-          for n in $(seq 1 ${{ needs.parse-command.outputs.runs }}); do
-            src="$RUNNER_TEMP/generations/run-$n"
-            dest="$batch/run-$(printf '%02d' "$n")"
-            mkdir -p "$dest"
-            cp "$src/styles.txt" "$dest/styles-random.txt"
-            cp "$src/pulls.txt" "$dest/lyrics.txt"
-            printf '# Prompt pair %s\n' "$n" > "$dest/README.md"
-          done
-          git config user.name github-actions[bot]
-          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add "$batch"
-          git commit -m "Publish prompt generation batch #${{ github.event.issue.number }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add PROMPT_GENERATIONS/*.txt
+          if git diff --cached --quiet; then
+            echo "No new prompt files to commit."
+            exit 1
+          fi
+          git commit -m "Add generated prompt batch #${{ github.event.issue.number }}"
           git push
-      - name: Upload prompt batch
-        uses: actions/upload-artifact@v4
-        with:
-          name: generations-${{ github.event.issue.number }}-${{ github.run_number }}
-          path: ${{ runner.temp }}/generations/run-*/PROMPTS.txt
-          if-no-files-found: error
-          retention-days: 7
