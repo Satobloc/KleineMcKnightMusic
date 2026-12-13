@@ -29,6 +29,7 @@ jobs:
       substitution_min: ${{ steps.parse.outputs.substitution_min }}
       substitution_max: ${{ steps.parse.outputs.substitution_max }}
       chances: ${{ steps.parse.outputs.chances }}
+      runs: ${{ steps.parse.outputs.runs }}
     steps:
       - id: parse
         env:
@@ -105,6 +106,15 @@ jobs:
               ])
               if payload.get("seed") is not None:
                   lines.append(f"seed={int(payload['seed'])}")
+          elif command == "prompt-batch":
+              allowed = {"command", "runs"}
+              unknown = set(payload) - allowed
+              if unknown:
+                  raise SystemExit(f"Unknown prompt-batch fields: {sorted(unknown)}")
+              runs = int(payload.get("runs", 1))
+              if not 1 <= runs <= 10:
+                  raise SystemExit("prompt-batch runs must be between 1 and 10.")
+              lines.append(f"runs={runs}")
           elif set(payload) != {"command"}:
               raise SystemExit("well-fuck-corpus-acquire accepts only the command field.")
 
@@ -291,21 +301,24 @@ jobs:
           python-version: "3.12"
       - name: Install generation dependencies
         run: python -m pip install cmudict pypdf
-      - name: Generate Lyrics and Styles together
+      - name: Generate requested Lyrics and Styles pairs
         shell: bash
         run: |
-          out="$RUNNER_TEMP/generations"
-          mkdir -p "$out"
-          python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/word_rhyme_pull.py --corpus corpus --out "$out" --stanza-count 6 --max-chars 5000
-          python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/random_style_word_puller.py --corpus corpus --out "$out" --max-chars 1000
-          python - "$out" <<'PY'
+          root="$RUNNER_TEMP/generations"
+          mkdir -p "$root"
+          for n in $(seq 1 ${{ needs.parse-command.outputs.runs }}); do
+            out="$root/run-$n"
+            mkdir -p "$out"
+            python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/word_rhyme_pull.py --corpus corpus --out "$out" --stanza-count 6 --max-chars 5000
+            python SUNO_WORKDESKS/SUNO_LLM_WORKSHOP_v0.1/tools/random_style_word_puller.py --corpus corpus --out "$out" --max-chars 1000
+            python - "$out" <<'PY'
           from pathlib import Path
           import sys
           out = Path(sys.argv[1])
           styles = (out / "styles.txt").read_text(encoding="utf-8").strip()
           lyrics = (out / "pulls.txt").read_text(encoding="utf-8").strip()
           (out / "PROMPTS.txt").write_text(
-              f"[STYLES]\n{styles}\n\n[LYRICS]\n{lyrics}\n",
+              f"[STYLES]\\n{styles}\\n\\n[LYRICS]\\n{lyrics}\\n",
               encoding="utf-8",
           )
           (out / "styles.txt").unlink()
@@ -313,10 +326,11 @@ jobs:
           for manifest in out.glob("*manifest*.json"):
               manifest.unlink()
           PY
-      - name: Upload generations only
+          done
+      - name: Upload prompt batch
         uses: actions/upload-artifact@v4
         with:
           name: generations-${{ github.event.issue.number }}-${{ github.run_number }}
-          path: ${{ runner.temp }}/generations/PROMPTS.txt
+          path: ${{ runner.temp }}/generations/run-*/PROMPTS.txt
           if-no-files-found: error
           retention-days: 7
