@@ -145,15 +145,18 @@ def parse(source: str) -> list[dict]:
 
 
 def safe_path(relative: str, must_exist: bool = True) -> Path:
-    candidate = ROOT / relative
+    relative_path = Path(relative)
+    if relative_path.is_absolute():
+        raise ValueError("Task paths must be repository-relative.")
+    candidate = ROOT / relative_path
+    path = candidate.resolve()
+    if ROOT not in path.parents or ".git" in path.parts:
+        raise ValueError(f"Path must remain inside the repository: {relative}")
     cursor = candidate
     while cursor != ROOT:
         if cursor.is_symlink():
             raise ValueError("Symlink paths are not permitted.")
         cursor = cursor.parent
-    path = candidate.resolve()
-    if ROOT not in path.parents or ".git" in path.parts:
-        raise ValueError(f"Path must remain inside the repository: {relative}")
     if must_exist and not path.is_file():
         raise ValueError(f"Expected an existing repository file: {relative}")
     if not must_exist and path.exists():
